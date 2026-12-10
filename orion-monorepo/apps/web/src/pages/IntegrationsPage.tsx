@@ -3,7 +3,7 @@ import { Link, useSearchParams } from "react-router-dom";
 import type { CapabilityConnector, Integration } from "@orion/types";
 import { NeuralRing } from "../components/visual/NeuralRing.js";
 import { StatusDot } from "../components/visual/StatusDot.js";
-import { api, ApiClientError } from "../lib/api.js";
+import { api, ApiClientError, BASE_URL } from "../lib/api.js";
 
 /* ═══════════════════════════════════════════════════════════════════
    Página de Integrações.
@@ -178,13 +178,12 @@ export function IntegrationsPage(): JSX.Element {
 
 
   const connectOAuth = (provider: string): void => {
-    const apiUrl = import.meta.env.VITE_API_URL ?? "http://localhost:3001";
-    window.location.href = `${apiUrl}/v1/integrations/oauth/${provider}/connect?returnTo=/integrations`;
+    window.location.href = `${BASE_URL}/v1/integrations/oauth/${provider}/connect?returnTo=/integrations`;
   };
 
   const disconnectOAuth = async (provider: string): Promise<void> => {
     try {
-      await fetch(`${import.meta.env.VITE_API_URL ?? "http://localhost:3001"}/v1/integrations/oauth/${provider}`, {
+      await fetch(`${BASE_URL}/v1/integrations/oauth/${provider}`, {
         method: "DELETE",
         credentials: "include",
       });
