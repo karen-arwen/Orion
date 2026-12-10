@@ -47,3 +47,16 @@ IA proativa). O NEXUS entra por cima: uma camada de jogo e um visual novo.
 - Streak: dias seguidos com pelo menos uma missão concluída. O multiplicador sobe 5% por dia, até no máximo 1,5×.
 - Tarefa: prioridade 1/2/3 vale 60/40/25 XP (+10 se a energia for alta). Hábito: 20 XP. Missão do Sistema
   (3 missões no dia): 50 XP.
+
+## Status (10/12/2026)
+- [x] Fase 1: motor do jogo, sincronia com hábitos e tarefas, 27 testes novos (53/53 passando)
+- [x] Fase 2: página de Missões, janela [ Sistema ], Lumi e toasts de XP
+- [~] Fase 3: tokens, fontes e paletas prontos. Só a página de Missões e a camada do Sistema usam o tema;
+      o shell (OrionLayout, Sidebar, TopBar), o dashboard e os 24 módulos ainda estão no HUD antigo
+- [ ] Fase 4: bibliotecas (o vitest 3 entrou; os majors de React, Vite, Tailwind e Prisma ficam para depois,
+      um por vez)
+- [~] Fase 5: Vite na rede local + proxy prontos; falta revisar o layout mobile das outras telas
+- [x] Fase 6: INICIAR.bat
+
+Pendências conhecidas: 129 erros de `tsc` antigos na API; outros serviços (momentum, habit-intelligence)
+ainda usam a data em UTC nos logs de hábito.
