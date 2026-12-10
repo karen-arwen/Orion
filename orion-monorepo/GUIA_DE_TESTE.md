@@ -1,3 +1,34 @@
+# NEXUS — como testar (novo)
+
+## Subir tudo
+Dê dois cliques em **INICIAR.bat** (na raiz do `orion-monorepo`). Ele:
+1. confere Node, Docker e se `apps/api/.env` existe (não cria nem altera o `.env`)
+2. abre o Docker Desktop se precisar e sobe Postgres + Redis
+3. roda `npm install` na primeira vez e aplica o schema (`prisma db push`), que é obrigatório
+   desta vez porque o NEXUS adicionou colunas em `Quest` e `XPEvent`
+4. abre a API e o web em janelas minimizadas e abre `http://localhost:5173/m/quest`
+
+## No celular
+- PC e celular na mesma rede Wi-Fi; use o endereço que o INICIAR.bat mostra (`http://<ip-do-pc>:5173`).
+- O Vite repassa `/v1` para a API, então não precisa mudar `VITE_API_URL`.
+- Se o Windows perguntar sobre o firewall do Node, permita em **rede privada**.
+- Login (Clerk) por IP local pode exigir liberar o domínio no painel do Clerk. Instalar como PWA no
+  celular exige HTTPS (um túnel tipo `cloudflared` resolve isso).
+
+## Loop de missões
+- [ ] Criar 2–3 hábitos e uma tarefa para hoje → aparecem em **Missões** (`/m/quest`)
+- [ ] Concluir uma missão de hábito → o hábito fica marcado em `/m/habits`, mais toast de XP
+- [ ] Marcar um hábito em `/m/habits` → a missão correspondente conclui sozinha
+- [ ] Desmarcar → o XP daquela missão é estornado
+- [ ] Concluir 3 missões → **Treinamento Diário** completa (+50 XP) e a janela **[ Sistema ]** abre
+      com as conquistas
+- [ ] Subir de nível → janela **[ Sistema ]** com "Nível N"
+- [ ] Trocar a paleta no fim da página (Espresso Elegance, Bordeaux, Mocha Noite)
+
+Testes automáticos: `cd apps/api && npm test` (inclui `game-rules` e `game-loop`).
+
+---
+
 # O.R.I.O.N — Guia Completo de Setup, Teste e Instalacao como App
 
 ## 1. Setup inicial (fazer 1 vez)
