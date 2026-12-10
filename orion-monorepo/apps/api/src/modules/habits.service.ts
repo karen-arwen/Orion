@@ -1,4 +1,6 @@
 import { prisma } from "../db/prisma.js";
+import { shiftDay } from "../game/rules.js";
+import { userToday } from "../game/tz.js";
 
 /* ═══════════════════════════════════════════════════════════════════
    HÁBITOS — CRUD + streak counter + recent logs (heatmap GitHub-style).
@@ -8,18 +10,11 @@ import { prisma } from "../db/prisma.js";
    - recentLogs(habit, days): retorna map { date: true } pros últimos N dias
 ═══════════════════════════════════════════════════════════════════ */
 
-function todayISO(): string {
-  return new Date().toISOString().slice(0, 10);
-}
-
-function isoDaysAgo(n: number): string {
-  const d = new Date();
-  d.setDate(d.getDate() - n);
-  return d.toISOString().slice(0, 10);
-}
+/* Datas dos logs são "YYYY-MM-DD" no fuso do usuário (antes era UTC, e
+   depois das 21h em Brasília o check caía no dia seguinte). */
 
 /** Calcula streak atual contando dias consecutivos a partir de hoje. */
-async function recalcStreak(habitId: string): Promise<{ streak: number; bestStreak: number }> {
+async function recalcStreak(habitId: string, today: string): Promise<{ streak: number; bestStreak: number }> {
   const logs = await prisma.habitLog.findMany({
     where: { habitId },
     orderBy: { date: "desc" },
@@ -28,14 +23,11 @@ async function recalcStreak(habitId: string): Promise<{ streak: number; bestStre
   const set = new Set(logs.map((l) => l.date));
 
   let streak = 0;
-  let cursor = new Date();
   // Se não marcou hoje, streak começa a partir de ontem
-  if (!set.has(cursor.toISOString().slice(0, 10))) {
-    cursor.setDate(cursor.getDate() - 1);
-  }
-  while (set.has(cursor.toISOString().slice(0, 10))) {
+  let cursor = set.has(today) ? today : shiftDay(today, -1);
+  while (set.has(cursor)) {
     streak++;
-    cursor.setDate(cursor.getDate() - 1);
+    cursor = shiftDay(cursor, -1);
   }
 
   const current = await prisma.habit.findUnique({
@@ -70,7 +62,8 @@ export async function listHabits(userId: string): Promise<Array<{
   });
 
   // 30 dias de logs por hábito
-  const since = isoDaysAgo(30);
+  const today = await userToday(userId);
+  const since = shiftDay(today, -30);
   const habitIds = habits.map((h) => h.id);
   const logs = await prisma.habitLog.findMany({
     where: { habitId: { in: habitIds }, date: { gte: since } },
@@ -87,7 +80,7 @@ export async function listHabits(userId: string): Promise<Array<{
     const dates = byHabit.get(h.id) ?? new Set<string>();
     const recentLogs: Record<string, boolean> = {};
     for (let i = 0; i < 30; i++) {
-      const date = isoDaysAgo(i);
+      const date = shiftDay(today, -i);
       recentLogs[date] = dates.has(date);
     }
     return {
@@ -136,20 +129,20 @@ export async function toggleToday(
   const owned = await prisma.habit.findFirst({ where: { id, userId } });
   if (!owned) throw new Error("Hábito não encontrado");
 
-  const date = todayISO();
+  const date = await userToday(userId);
   const existing = await prisma.habitLog.findUnique({
     where: { habitId_date: { habitId: id, date } },
   });
 
   if (existing) {
     await prisma.habitLog.delete({ where: { id: existing.id } });
-    const stats = await recalcStreak(id);
+    const stats = await recalcStreak(id, date);
     return { checked: false, ...stats };
   }
 
   await prisma.habitLog.create({
     data: { habitId: id, date },
   });
-  const stats = await recalcStreak(id);
+  const stats = await recalcStreak(id, date);
   return { checked: true, ...stats };
 }

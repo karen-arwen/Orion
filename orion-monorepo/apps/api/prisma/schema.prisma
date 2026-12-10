@@ -1108,9 +1108,16 @@ model Quest {
   expiresAt   DateTime?
   createdAt   DateTime @default(now())
   completedAt DateTime?
+  // ── NEXUS ──
+  stat        String?  // forca | foco | vontade | intelecto | vitalidade | carisma
+  day         String?  // YYYY-MM-DD (fuso do usuário) para missões diárias
+  sourceType  String?  // habit | task | system
+  sourceId    String?
   user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
 
+  @@unique([userId, day, sourceType, sourceId])
   @@index([userId, completed, type])
+  @@index([userId, day])
 }
 
 model Achievement {
@@ -1133,10 +1140,13 @@ model XPEvent {
   amount    Int
   source    String   // habit_complete, task_done, focus_session, quest_complete, etc.
   detail    String?
+  stat      String?  // NEXUS: stat que recebeu o XP
+  questId   String?  // NEXUS: missão que gerou o XP (para estorno)
   createdAt DateTime @default(now())
   user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@index([userId, createdAt])
+  @@index([userId, questId])
 }
 
 // ── UNIVERSAL INBOX ───────────────────────────────────────────────
