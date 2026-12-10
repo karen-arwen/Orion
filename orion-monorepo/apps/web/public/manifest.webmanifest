@@ -1,56 +1,69 @@
 {
-  "name": "O.R.I.O.N — Assistente Autonomo",
-  "short_name": "ORION",
-  "description": "Omni-Responsive Intelligent Operating Nexus. Seu assistente de vida autonomo com IA.",
-  "start_url": "/",
+  "name": "NEXUS",
+  "short_name": "NEXUS",
+  "description": "Sua vida como missões: hábitos, tarefas, XP e ranks, com a Lumi ao seu lado.",
+  "start_url": "/m/quest",
   "scope": "/",
   "display": "standalone",
-  "display_override": ["window-controls-overlay", "standalone"],
-  "background_color": "#030509",
-  "theme_color": "#00D4FF",
-  "orientation": "any",
+  "display_override": [
+    "window-controls-overlay",
+    "standalone"
+  ],
+  "background_color": "#1B1310",
+  "theme_color": "#1B1310",
+  "orientation": "portrait",
   "lang": "pt-BR",
   "dir": "ltr",
   "prefer_related_applications": false,
   "icons": [
     {
-      "src": "/orion.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
+      "src": "/nexus-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/orion.svg",
+      "src": "/nexus-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/nexus-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/nexus.svg",
       "sizes": "any",
       "type": "image/svg+xml",
-      "purpose": "maskable"
+      "purpose": "any"
     }
   ],
-  "categories": ["productivity", "utilities", "lifestyle"],
+  "categories": [
+    "productivity",
+    "utilities",
+    "lifestyle"
+  ],
   "shortcuts": [
     {
-      "name": "Chat com ORION",
+      "name": "Missões",
+      "short_name": "Missões",
+      "url": "/m/quest",
+      "description": "Missões de hoje, XP e rank"
+    },
+    {
+      "name": "Chat",
       "short_name": "Chat",
       "url": "/?tab=chat",
-      "description": "Abrir o chat do assistente"
+      "description": "Conversar com o assistente"
     },
     {
-      "name": "Dashboard",
-      "short_name": "Painel",
-      "url": "/?tab=dash",
-      "description": "Ver seu momentum e resumo do dia"
-    },
-    {
-      "name": "Decision Inbox",
-      "short_name": "Decisoes",
-      "url": "/decisions",
-      "description": "Aprovar ou rejeitar acoes pendentes"
-    },
-    {
-      "name": "Habitos",
-      "short_name": "Habitos",
+      "name": "Hábitos",
+      "short_name": "Hábitos",
       "url": "/m/habits",
-      "description": "Registrar e acompanhar habitos"
+      "description": "Registrar e acompanhar hábitos"
     }
   ],
   "launch_handler": {
