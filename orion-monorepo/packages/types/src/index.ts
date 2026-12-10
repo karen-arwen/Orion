@@ -32,3 +32,4 @@ export * from "./finance.js";
 export * from "./security.js";
 export * from "./dev.js";
 export * from "./api.js";
+export * from "./game.js";
