@@ -1,504 +1,481 @@
-import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { useQuestProfile } from "../../hooks/modules/useQuest.js";
+import { useMemo, useState } from "react";
+import { Link } from "react-router-dom";
+import { AnimatePresence, motion } from "framer-motion";
+import { ArrowLeft, Check, Flame, Lock, Palette as PaletteIcon, Sparkles } from "lucide-react";
+import type { GameProfile, GameQuest, StatKey } from "@orion/types";
+import { useQuestBoard, useToggleQuest } from "../../hooks/modules/useQuest.js";
+import { Lumi, LumiSays } from "../../components/nexus/Lumi.js";
+import { Medallion } from "../../components/nexus/SystemLayer.js";
+import { RARITY_LABEL, STAT_META, STAT_ORDER, lumiLine } from "../../lib/game.js";
+import { PALETTES, useThemeStore } from "../../stores/theme.store.js";
 
-const CYAN = "#00D4FF";
-const GOLD = "#F59E0B";
-const PURPLE = "#7C3AED";
-const GREEN = "#10B981";
+/* ═══════════════════════════════════════════════════════════════════
+   NEXUS · Missões
+   Hábitos e tarefas do ORION viram missões. Concluir aqui marca o hábito
+   ou fecha a tarefa — e vice-versa.
+═══════════════════════════════════════════════════════════════════ */
 
-const RARITY_COLORS: Record<string, string> = {
-  common: "#6B7280",
-  rare: "#3B82F6",
-  epic: "#8B5CF6",
-  legendary: "#F59E0B",
-};
-
-const RARITY_LABELS: Record<string, string> = {
-  common: "COMUM",
-  rare: "RARO",
-  epic: "ÉPICO",
-  legendary: "LENDÁRIO",
-};
-
-const LEVEL_HEXAGONS = [
-  "RECRUIT", "OPERATIVE", "SPECIALIST", "AGENT",
-  "COMMANDER", "DIRECTOR", "ELITE", "LEGEND", "APEX",
-];
-
-interface AchievementCardProps {
-  ach: {
-    id: string; title: string; description: string;
-    icon: string; rarity: string; xpReward: number; unlockedAt?: string;
-  };
-}
-
-function AchievementCard({ ach }: AchievementCardProps): JSX.Element {
-  const unlocked = !!ach.unlockedAt;
-  const color = RARITY_COLORS[ach.rarity] ?? "#6B7280";
-  return (
-    <motion.div
-      initial={{ opacity: 0, scale: 0.9 }}
-      animate={{ opacity: 1, scale: 1 }}
-      whileHover={unlocked ? { scale: 1.03, y: -2 } : {}}
-      style={{
-        padding: "16px 14px",
-        background: unlocked
-          ? `linear-gradient(135deg, ${color}12, rgba(255,255,255,0.02))`
-          : "rgba(255,255,255,0.015)",
-        border: `1px solid ${unlocked ? color + "40" : "rgba(255,255,255,0.05)"}`,
-        borderRadius: 10,
-        display: "flex",
-        flexDirection: "column",
-        alignItems: "center",
-        gap: 8,
-        textAlign: "center",
-        position: "relative",
-        overflow: "hidden",
-        opacity: unlocked ? 1 : 0.45,
-        cursor: "default",
-        filter: unlocked ? "none" : "grayscale(1)",
-        transition: "all 0.2s ease",
-      }}
-    >
-      {/* Rarity top bar */}
-      <div style={{ position: "absolute", top: 0, left: 0, right: 0, height: 2, background: color, opacity: unlocked ? 1 : 0.3 }} />
-      <div style={{
-        width: 46, height: 46, borderRadius: "50%",
-        background: `${color}18`,
-        border: `1.5px solid ${color}50`,
-        display: "flex", alignItems: "center", justifyContent: "center",
-        fontSize: 22, color,
-        boxShadow: unlocked ? `0 0 14px ${color}30` : "none",
-      }}>
-        {unlocked ? ach.icon : "⬡"}
-      </div>
-      <div style={{ fontSize: 11, fontFamily: "'Share Tech Mono', monospace", color: "rgba(255,255,255,0.85)", fontWeight: 600, letterSpacing: "0.04em" }}>
-        {ach.title}
-      </div>
-      <div style={{ fontSize: 9, color: "rgba(255,255,255,0.4)", fontFamily: "'Rajdhani', sans-serif", lineHeight: 1.4 }}>
-        {ach.description}
-      </div>
-      <div style={{ display: "flex", alignItems: "center", gap: 8, marginTop: 2 }}>
-        <span style={{ fontSize: 8, color, fontFamily: "'Share Tech Mono', monospace", background: `${color}15`, padding: "2px 6px", borderRadius: 4 }}>
-          {RARITY_LABELS[ach.rarity] ?? ach.rarity.toUpperCase()}
-        </span>
-        <span style={{ fontSize: 8, color: GOLD, fontFamily: "'Share Tech Mono', monospace" }}>
-          +{ach.xpReward} XP
-        </span>
-      </div>
-      {unlocked && ach.unlockedAt && (
-        <div style={{ fontSize: 8, color: "rgba(255,255,255,0.25)", fontFamily: "'Share Tech Mono', monospace" }}>
-          {new Date(ach.unlockedAt).toLocaleDateString("pt-BR")}
-        </div>
-      )}
-    </motion.div>
-  );
-}
-
-interface QuestCardProps {
-  quest: {
-    id: string; title: string; description: string; icon: string;
-    xpReward: number; type: string; progress: number; target: number;
-    completed: boolean; expiresAt?: string;
-  };
-}
-
-function QuestCard({ quest }: QuestCardProps): JSX.Element {
-  const pct = Math.round((quest.progress / quest.target) * 100);
-  const typeColor = quest.type === "daily" ? CYAN : quest.type === "weekly" ? PURPLE : GOLD;
-  const typeLabel = quest.type === "daily" ? "DIÁRIA" : quest.type === "weekly" ? "SEMANAL" : "HISTÓRIA";
-
-  let timeLeft = "";
-  if (quest.expiresAt) {
-    const diff = new Date(quest.expiresAt).getTime() - Date.now();
-    const h = Math.floor(diff / 3600000);
-    const d = Math.floor(h / 24);
-    timeLeft = d > 0 ? `${d}d restantes` : h > 0 ? `${h}h restantes` : "expirando";
-  }
-
-  return (
-    <motion.div
-      initial={{ opacity: 0, x: -10 }}
-      animate={{ opacity: 1, x: 0 }}
-      style={{
-        padding: "14px 16px",
-        background: quest.completed
-          ? `linear-gradient(135deg, ${GREEN}08, rgba(255,255,255,0.02))`
-          : "rgba(255,255,255,0.02)",
-        border: `1px solid ${quest.completed ? GREEN + "30" : "rgba(255,255,255,0.06)"}`,
-        borderRadius: 10,
-        display: "flex",
-        gap: 14,
-        alignItems: "flex-start",
-      }}
-    >
-      <div style={{
-        width: 42, height: 42, borderRadius: 10, flexShrink: 0,
-        background: `${typeColor}14`, border: `1px solid ${typeColor}40`,
-        display: "flex", alignItems: "center", justifyContent: "center",
-        fontSize: 20, color: typeColor,
-      }}>
-        {quest.completed ? "✓" : quest.icon}
-      </div>
-      <div style={{ flex: 1, minWidth: 0 }}>
-        <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 4 }}>
-          <span style={{ fontSize: 11, fontFamily: "'Share Tech Mono', monospace", color: "rgba(255,255,255,0.9)", fontWeight: 600 }}>
-            {quest.title}
-          </span>
-          <span style={{ fontSize: 8, color: typeColor, background: `${typeColor}18`, padding: "1px 6px", borderRadius: 4, fontFamily: "'Share Tech Mono', monospace" }}>
-            {typeLabel}
-          </span>
-          {quest.completed && (
-            <span style={{ fontSize: 8, color: GREEN, background: `${GREEN}18`, padding: "1px 6px", borderRadius: 4, fontFamily: "'Share Tech Mono', monospace" }}>
-              CONCLUÍDA
-            </span>
-          )}
-        </div>
-        <div style={{ fontSize: 10, color: "rgba(255,255,255,0.4)", fontFamily: "'Rajdhani', sans-serif", marginBottom: 10 }}>
-          {quest.description}
-        </div>
-        {/* Progress bar */}
-        <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-          <div style={{ flex: 1, height: 4, background: "rgba(255,255,255,0.06)", borderRadius: 2, overflow: "hidden" }}>
-            <motion.div
-              initial={{ width: 0 }}
-              animate={{ width: `${pct}%` }}
-              transition={{ duration: 0.8, ease: "easeOut" }}
-              style={{ height: "100%", background: quest.completed ? GREEN : typeColor, borderRadius: 2 }}
-            />
-          </div>
-          <span style={{ fontSize: 9, color: "rgba(255,255,255,0.5)", fontFamily: "'Share Tech Mono', monospace", whiteSpace: "nowrap" }}>
-            {quest.progress}/{quest.target}
-          </span>
-          <span style={{ fontSize: 9, color: GOLD, fontFamily: "'Share Tech Mono', monospace", whiteSpace: "nowrap" }}>
-            +{quest.xpReward} XP
-          </span>
-        </div>
-        {timeLeft && (
-          <div style={{ fontSize: 8, color: "rgba(255,255,255,0.2)", fontFamily: "'Share Tech Mono', monospace", marginTop: 6 }}>
-            ◌ {timeLeft}
-          </div>
-        )}
-      </div>
-    </motion.div>
-  );
-}
-
-type TabKey = "quests" | "achievements" | "log";
+const EASE = [0.22, 1, 0.36, 1] as const;
 
 export function QuestPage(): JSX.Element {
-  const { data, isLoading, error } = useQuestProfile();
-  const [tab, setTab] = useState<TabKey>("quests");
-  const [achFilter, setAchFilter] = useState<"all" | "unlocked" | "locked">("all");
-
-  const profile = data;
-
-  const tabs: { key: TabKey; label: string; icon: string }[] = [
-    { key: "quests",       label: "MISSÕES",      icon: "◈" },
-    { key: "achievements", label: "CONQUISTAS",   icon: "✦" },
-    { key: "log",          label: "XP LOG",       icon: "◎" },
-  ];
-
-  const filteredAch = (profile?.achievements ?? []).filter(a => {
-    if (achFilter === "unlocked") return !!a.unlockedAt;
-    if (achFilter === "locked")   return !a.unlockedAt;
-    return true;
-  });
+  const { data, isLoading, error, refetch } = useQuestBoard();
 
   return (
-    <div style={{
-      padding: "28px 32px",
-      minHeight: "100vh",
-      background: "#030509",
-      color: "rgba(255,255,255,0.85)",
-      fontFamily: "'Rajdhani', sans-serif",
-    }}>
-      {/* Header */}
-      <div style={{ marginBottom: 28 }}>
-        <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 4 }}>
-          <span style={{ color: CYAN, fontSize: 20 }}>◉</span>
-          <h1 style={{ margin: 0, fontSize: 22, fontFamily: "'Share Tech Mono', monospace", color: CYAN, letterSpacing: "0.15em", textShadow: `0 0 20px ${CYAN}50` }}>
-            ORION NEXUS
-          </h1>
-          <span style={{ fontSize: 10, color: "rgba(255,255,255,0.3)", fontFamily: "'Share Tech Mono', monospace", marginLeft: 4 }}>
-            / PERFIL & MISSÕES
-          </span>
-        </div>
-        <p style={{ margin: 0, fontSize: 12, color: "rgba(255,255,255,0.35)", fontFamily: "'Share Tech Mono', monospace" }}>
-          Seu progresso, conquistas e missões ativas no ORION
-        </p>
+    <div className="nx-root">
+      <div style={{ maxWidth: 720, margin: "0 auto", padding: "calc(16px + var(--nx-safe-top)) 18px calc(120px + var(--nx-safe-bottom))" }}>
+        <TopBar />
+        {isLoading && <Skeleton />}
+        {error && !data && (
+          <div className="nx-card" style={{ padding: 24, textAlign: "center", marginTop: 40 }}>
+            <p className="nx-serif" style={{ fontSize: 22, margin: "0 0 6px" }}>O Sistema não respondeu.</p>
+            <p className="nx-muted" style={{ fontSize: 13, margin: "0 0 16px" }}>
+              {error instanceof Error ? error.message : "Verifique se a API está rodando."}
+            </p>
+            <button type="button" className="nx-btn" onClick={() => void refetch()}>Tentar de novo</button>
+          </div>
+        )}
+        {data && (
+          <>
+            <Hero profile={data.profile} />
+            <Quests quests={data.quests} profile={data.profile} />
+            <Stats stats={data.profile.stats} />
+            <Achievements profile={data.profile} />
+            <Appearance />
+          </>
+        )}
+      </div>
+    </div>
+  );
+}
+
+// ── Topo ─────────────────────────────────────────────────────────
+
+function TopBar(): JSX.Element {
+  return (
+    <header style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 8 }}>
+      <Link to="/" className="nx-btn" style={{ width: 44, padding: 0 }} aria-label="Voltar">
+        <ArrowLeft size={18} />
+      </Link>
+      <span className="nx-eyebrow" style={{ letterSpacing: "0.5em" }}>NEXUS</span>
+      <a href="#aparencia" className="nx-btn" style={{ width: 44, padding: 0 }} aria-label="Aparência">
+        <PaletteIcon size={17} />
+      </a>
+    </header>
+  );
+}
+
+function Hero({ profile }: { profile: GameProfile }): JSX.Element {
+  const pct = Math.round(profile.progress * 100);
+  return (
+    <motion.section
+      initial={{ opacity: 0, y: 10 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.7, ease: EASE }}
+      style={{ textAlign: "center", padding: "8px 0 4px" }}
+    >
+      <Lumi rank={profile.rank} size={176} mood={profile.today.completed > 0 ? "happy" : "idle"} style={{ margin: "0 auto" }} />
+
+      <div style={{ display: "inline-flex", alignItems: "center", gap: 10, marginTop: 4 }}>
+        <RankBadge rank={profile.rank} />
+        <span className="nx-serif" style={{ fontSize: 20, fontStyle: "italic", color: "rgb(var(--nx-muted))" }}>{profile.title}</span>
       </div>
 
-      {isLoading && (
-        <div style={{ textAlign: "center", padding: 80, color: CYAN, fontFamily: "'Share Tech Mono', monospace", fontSize: 12 }}>
-          ◌ CARREGANDO PERFIL…
+      <h1 className="nx-display" style={{ fontSize: "clamp(48px, 12vw, 68px)", margin: "6px 0 14px" }}>
+        Nível <span className="nx-gold-text">{profile.level}</span>
+      </h1>
+
+      <div style={{ maxWidth: 420, margin: "0 auto" }}>
+        <div className="nx-progress" role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100} aria-label="Progresso do nível">
+          <i style={{ width: `${Math.max(2, pct)}%` }} />
         </div>
-      )}
-
-      {error && (
-        <div style={{ padding: 20, background: "rgba(239,68,68,0.08)", border: "1px solid rgba(239,68,68,0.2)", borderRadius: 10, color: "#EF4444", fontFamily: "'Share Tech Mono', monospace", fontSize: 11 }}>
-          ✕ Erro ao carregar perfil. Tente novamente.
+        <div style={{ display: "flex", justifyContent: "space-between", marginTop: 8, fontSize: 12 }} className="nx-muted">
+          <span>{profile.xpIntoLevel.toLocaleString("pt-BR")} / {profile.xpForNext.toLocaleString("pt-BR")} XP</span>
+          <span>
+            {profile.nextRank ? `Rank ${profile.nextRank.rank} no nível ${profile.nextRank.level}` : "Rank máximo"}
+          </span>
         </div>
-      )}
+      </div>
 
-      {profile && (
-        <>
-          {/* ═══ PLAYER CARD ═══ */}
-          <motion.div
-            initial={{ opacity: 0, y: -16 }}
-            animate={{ opacity: 1, y: 0 }}
-            style={{
-              background: `linear-gradient(135deg, rgba(0,212,255,0.06), rgba(124,58,237,0.08), rgba(3,5,9,0.9))`,
-              border: `1px solid ${CYAN}25`,
-              borderRadius: 16,
-              padding: "24px 28px",
-              marginBottom: 24,
-              position: "relative",
-              overflow: "hidden",
-            }}
-          >
-            {/* Background grid */}
-            <div style={{
-              position: "absolute", inset: 0,
-              backgroundImage: `radial-gradient(circle at 1px 1px, ${CYAN}08 1px, transparent 0)`,
-              backgroundSize: "28px 28px",
-              pointerEvents: "none",
-            }} />
+      <div style={{ display: "flex", justifyContent: "center", flexWrap: "wrap", gap: 8, marginTop: 16 }}>
+        <span className={`nx-chip ${profile.streak.activeToday ? "nx-chip-gold" : ""}`}>
+          <Flame size={12} /> {profile.streak.current} {profile.streak.current === 1 ? "dia" : "dias"}
+        </span>
+        {profile.multiplier > 1 && <span className="nx-chip nx-chip-gold"><Sparkles size={12} /> ×{profile.multiplier.toFixed(2)} XP</span>}
+        <span className="nx-chip">Hoje · {profile.today.completed}/{profile.today.total}</span>
+        <span className="nx-chip">{profile.totalXp.toLocaleString("pt-BR")} XP total</span>
+      </div>
 
-            <div style={{ position: "relative", display: "flex", gap: 32, alignItems: "center", flexWrap: "wrap" }}>
-              {/* Level hexagon */}
-              <div style={{ flexShrink: 0, textAlign: "center" }}>
-                <div style={{
-                  width: 90, height: 90, borderRadius: "50%",
-                  background: `conic-gradient(${CYAN} ${profile.xpProgress * 3.6}deg, rgba(255,255,255,0.05) 0deg)`,
-                  display: "flex", alignItems: "center", justifyContent: "center",
-                  boxShadow: `0 0 30px ${CYAN}30`,
-                  position: "relative",
-                }}>
-                  <div style={{
-                    width: 72, height: 72, borderRadius: "50%",
-                    background: "#030509",
-                    display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center",
-                    gap: 2,
-                  }}>
-                    <span style={{ fontSize: 26, fontFamily: "'Share Tech Mono', monospace", color: CYAN, lineHeight: 1 }}>
-                      {profile.level}
-                    </span>
-                    <span style={{ fontSize: 7, color: "rgba(255,255,255,0.4)", fontFamily: "'Share Tech Mono', monospace", letterSpacing: "0.08em" }}>
-                      NÍV.
-                    </span>
-                  </div>
-                </div>
-                <div style={{ marginTop: 8, fontSize: 9, color: CYAN, fontFamily: "'Share Tech Mono', monospace", letterSpacing: "0.12em" }}>
-                  {profile.levelName}
-                </div>
-              </div>
+      <div style={{ maxWidth: 460, margin: "18px auto 0", textAlign: "left" }}>
+        <LumiSays>
+          {lumiLine({
+            hour: new Date().getHours(),
+            done: profile.today.completed,
+            total: profile.today.total,
+            streak: profile.streak.current,
+            activeToday: profile.streak.activeToday,
+          })}
+        </LumiSays>
+      </div>
+    </motion.section>
+  );
+}
 
-              {/* XP info */}
-              <div style={{ flex: 1, minWidth: 200 }}>
-                <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 8 }}>
-                  <span style={{ fontSize: 13, fontFamily: "'Share Tech Mono', monospace", color: "rgba(255,255,255,0.7)", letterSpacing: "0.06em" }}>
-                    EXPERIÊNCIA TOTAL
-                  </span>
-                  <span style={{ fontSize: 14, fontFamily: "'Share Tech Mono', monospace", color: GOLD, letterSpacing: "0.06em" }}>
-                    {profile.totalXp.toLocaleString("pt-BR")} XP
-                  </span>
-                </div>
-                {/* XP bar */}
-                <div style={{ height: 8, background: "rgba(255,255,255,0.06)", borderRadius: 4, overflow: "hidden", marginBottom: 6, position: "relative" }}>
-                  <motion.div
-                    initial={{ width: 0 }}
-                    animate={{ width: `${profile.xpProgress}%` }}
-                    transition={{ duration: 1.2, ease: "easeOut" }}
-                    style={{
-                      height: "100%",
-                      background: `linear-gradient(90deg, ${CYAN}, ${PURPLE})`,
-                      borderRadius: 4,
-                      boxShadow: `0 0 8px ${CYAN}50`,
-                    }}
-                  />
-                  {/* Scan line */}
-                  <motion.div
-                    animate={{ left: ["0%", "100%"] }}
-                    transition={{ duration: 2, repeat: Infinity, ease: "linear" }}
-                    style={{ position: "absolute", top: 0, bottom: 0, width: 2, background: "rgba(255,255,255,0.4)", borderRadius: 2 }}
-                  />
-                </div>
-                <div style={{ display: "flex", justifyContent: "space-between", fontSize: 9, color: "rgba(255,255,255,0.3)", fontFamily: "'Share Tech Mono', monospace" }}>
-                  <span>{profile.xpProgress}% para próximo nível</span>
-                  {profile.xpToNext > 0 && <span>{profile.xpToNext.toLocaleString("pt-BR")} XP restantes</span>}
-                </div>
+function RankBadge({ rank }: { rank: string }): JSX.Element {
+  return (
+    <span
+      className="nx-frame"
+      style={{
+        display: "inline-grid", placeItems: "center", minWidth: 34, height: 30, padding: "0 9px",
+        fontFamily: "var(--nx-serif)", fontWeight: 700, fontSize: 18, letterSpacing: "0.06em",
+        color: "rgb(var(--nx-gold-hi))", background: "rgb(var(--nx-gold) / 0.08)",
+      }}
+    >
+      {rank}
+    </span>
+  );
+}
 
-                {/* Level ladder */}
-                <div style={{ display: "flex", gap: 4, marginTop: 16, flexWrap: "wrap" }}>
-                  {LEVEL_HEXAGONS.map((lvlName, i) => {
-                    const reached = profile.level > i + 1;
-                    const current = profile.level === i + 1;
-                    return (
-                      <div
-                        key={lvlName}
-                        title={lvlName}
-                        style={{
-                          width: 22, height: 22, borderRadius: 4,
-                          background: reached ? `${CYAN}30` : current ? `${PURPLE}30` : "rgba(255,255,255,0.04)",
-                          border: `1px solid ${reached ? CYAN + "60" : current ? PURPLE + "60" : "rgba(255,255,255,0.08)"}`,
-                          display: "flex", alignItems: "center", justifyContent: "center",
-                          fontSize: 7, color: reached ? CYAN : current ? PURPLE : "rgba(255,255,255,0.2)",
-                          fontFamily: "'Share Tech Mono', monospace",
-                          transition: "all 0.2s ease",
-                          boxShadow: current ? `0 0 8px ${PURPLE}50` : "none",
-                        }}
-                      >
-                        {reached ? "✓" : i + 1}
-                      </div>
-                    );
-                  })}
-                </div>
-              </div>
+// ── Missões ──────────────────────────────────────────────────────
 
-              {/* Stats */}
-              <div style={{ display: "flex", flexDirection: "column", gap: 10, flexShrink: 0 }}>
-                {[
-                  { label: "CONQUISTAS", value: `${(profile.achievements ?? []).filter(a => !!a.unlockedAt).length}/${(profile.achievements ?? []).length}`, color: GOLD },
-                  { label: "MISSÕES ATIVAS", value: String((profile.activeQuests ?? []).filter(q => !q.completed).length), color: CYAN },
-                  { label: "COMPLETAS HOJE", value: String((profile.activeQuests ?? []).filter(q => q.completed && q.type === "daily").length), color: GREEN },
-                ].map(s => (
-                  <div key={s.label} style={{ textAlign: "right" }}>
-                    <div style={{ fontSize: 8, color: "rgba(255,255,255,0.3)", fontFamily: "'Share Tech Mono', monospace", marginBottom: 2 }}>{s.label}</div>
-                    <div style={{ fontSize: 18, fontFamily: "'Share Tech Mono', monospace", color: s.color, lineHeight: 1 }}>{s.value}</div>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </motion.div>
+function Quests({ quests, profile }: { quests: GameQuest[]; profile: GameProfile }): JSX.Element {
+  const system = quests.find((q) => q.type === "system");
+  const rituals = quests.filter((q) => q.source?.type === "habit");
+  const missions = quests.filter((q) => q.source?.type === "task");
+  const doneNonSystem = quests.filter((q) => q.type !== "system" && q.completed).length;
 
-          {/* ═══ TABS ═══ */}
-          <div style={{ display: "flex", gap: 4, marginBottom: 20 }}>
-            {tabs.map(t => (
-              <button
-                key={t.key}
-                onClick={() => setTab(t.key)}
-                style={{
-                  padding: "8px 20px",
-                  background: tab === t.key ? `${CYAN}18` : "transparent",
-                  border: `1px solid ${tab === t.key ? CYAN + "50" : "rgba(255,255,255,0.06)"}`,
-                  borderRadius: 8,
-                  color: tab === t.key ? CYAN : "rgba(255,255,255,0.4)",
-                  fontFamily: "'Share Tech Mono', monospace",
-                  fontSize: 10,
-                  cursor: "pointer",
-                  letterSpacing: "0.08em",
-                  display: "flex", alignItems: "center", gap: 6,
-                  transition: "all 0.2s ease",
-                }}
-              >
-                <span>{t.icon}</span> {t.label}
-              </button>
-            ))}
+  return (
+    <Section eyebrow="Hoje" title="Missões">
+      {system && <SystemQuest quest={system} progress={Math.min(doneNonSystem, 3)} />}
+
+      {rituals.length === 0 && missions.length === 0 ? (
+        <div className="nx-card" style={{ padding: 22, textAlign: "center" }}>
+          <p className="nx-serif" style={{ fontSize: 21, margin: "0 0 6px" }}>Nenhuma missão por enquanto.</p>
+          <p className="nx-muted" style={{ fontSize: 13.5, margin: "0 0 16px" }}>
+            Seus hábitos viram rituais diários, e as tarefas do dia viram missões.
+          </p>
+          <div style={{ display: "flex", gap: 10, justifyContent: "center", flexWrap: "wrap" }}>
+            <Link to="/m/habits" className="nx-btn nx-btn-gold">Criar hábito</Link>
+            <Link to="/m/life" className="nx-btn">Criar tarefa</Link>
           </div>
-
-          <AnimatePresence mode="wait">
-            {/* MISSÕES */}
-            {tab === "quests" && (
-              <motion.div key="quests" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
-                <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12 }}>
-                  {(profile.activeQuests ?? []).length === 0 ? (
-                    <div style={{ gridColumn: "1 / -1", textAlign: "center", padding: 60, color: "rgba(255,255,255,0.2)", fontFamily: "'Share Tech Mono', monospace", fontSize: 11 }}>
-                      ◌ Nenhuma missão ativa — elas serão geradas automaticamente
-                    </div>
-                  ) : (
-                    (profile.activeQuests ?? []).map(q => <QuestCard key={q.id} quest={q} />)
-                  )}
-                </div>
-              </motion.div>
-            )}
-
-            {/* CONQUISTAS */}
-            {tab === "achievements" && (
-              <motion.div key="achievements" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
-                {/* Filter */}
-                <div style={{ display: "flex", gap: 6, marginBottom: 16 }}>
-                  {(["all", "unlocked", "locked"] as const).map(f => (
-                    <button
-                      key={f}
-                      onClick={() => setAchFilter(f)}
-                      style={{
-                        padding: "5px 14px",
-                        background: achFilter === f ? "rgba(255,255,255,0.06)" : "transparent",
-                        border: `1px solid ${achFilter === f ? "rgba(255,255,255,0.15)" : "rgba(255,255,255,0.05)"}`,
-                        borderRadius: 6,
-                        color: achFilter === f ? "rgba(255,255,255,0.7)" : "rgba(255,255,255,0.25)",
-                        fontFamily: "'Share Tech Mono', monospace",
-                        fontSize: 9,
-                        cursor: "pointer",
-                        letterSpacing: "0.06em",
-                      }}
-                    >
-                      {f === "all" ? `TODAS (${(profile.achievements ?? []).length})` : f === "unlocked" ? `DESBLOQUEADAS (${(profile.achievements ?? []).filter(a => !!a.unlockedAt).length})` : `BLOQUEADAS (${(profile.achievements ?? []).filter(a => !a.unlockedAt).length})`}
-                    </button>
-                  ))}
-                </div>
-                <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(180px, 1fr))", gap: 12 }}>
-                  {filteredAch.map(a => <AchievementCard key={a.id} ach={a} />)}
-                </div>
-              </motion.div>
-            )}
-
-            {/* XP LOG */}
-            {tab === "log" && (
-              <motion.div key="log" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
-                <div style={{
-                  background: "rgba(255,255,255,0.015)",
-                  border: "1px solid rgba(255,255,255,0.05)",
-                  borderRadius: 12,
-                  overflow: "hidden",
-                }}>
-                  <div style={{ padding: "10px 16px", borderBottom: "1px solid rgba(255,255,255,0.05)", display: "flex", alignItems: "center", gap: 8 }}>
-                    <span style={{ color: GOLD, fontSize: 12 }}>◎</span>
-                    <span style={{ fontSize: 10, fontFamily: "'Share Tech Mono', monospace", color: "rgba(255,255,255,0.5)", letterSpacing: "0.08em" }}>
-                      HISTÓRICO DE XP — ÚLTIMAS {(profile.recentXpLog ?? []).length} ENTRADAS
-                    </span>
-                  </div>
-                  {(profile.recentXpLog ?? []).length === 0 ? (
-                    <div style={{ padding: 40, textAlign: "center", color: "rgba(255,255,255,0.2)", fontFamily: "'Share Tech Mono', monospace", fontSize: 11 }}>
-                      ◌ Nenhum XP registrado ainda — comece completando tarefas!
-                    </div>
-                  ) : (
-                    (profile.recentXpLog ?? []).map((entry, i) => (
-                      <motion.div
-                        key={i}
-                        initial={{ opacity: 0, x: -8 }}
-                        animate={{ opacity: 1, x: 0 }}
-                        transition={{ delay: i * 0.04 }}
-                        style={{
-                          padding: "12px 16px",
-                          borderBottom: "1px solid rgba(255,255,255,0.03)",
-                          display: "flex",
-                          alignItems: "center",
-                          gap: 14,
-                        }}
-                      >
-                        <span style={{ fontSize: 12, color: GOLD }}>+</span>
-                        <div style={{ flex: 1 }}>
-                          <div style={{ fontSize: 11, color: "rgba(255,255,255,0.75)", fontFamily: "'Rajdhani', sans-serif" }}>{entry.action}</div>
-                          <div style={{ fontSize: 9, color: "rgba(255,255,255,0.25)", fontFamily: "'Share Tech Mono', monospace", marginTop: 2 }}>
-                            {new Date(entry.ts).toLocaleString("pt-BR")}
-                            {entry.module && <span style={{ marginLeft: 8, color: CYAN }}>· {entry.module}</span>}
-                          </div>
-                        </div>
-                        <div style={{ fontSize: 14, fontFamily: "'Share Tech Mono', monospace", color: GOLD, fontWeight: 700 }}>
-                          +{entry.xp}
-                        </div>
-                      </motion.div>
-                    ))
-                  )}
-                </div>
-              </motion.div>
-            )}
-          </AnimatePresence>
+        </div>
+      ) : (
+        <>
+          {rituals.length > 0 && <QuestGroup label="Rituais" quests={rituals} multiplier={profile.multiplier} />}
+          {missions.length > 0 && <QuestGroup label="Missões" quests={missions} multiplier={profile.multiplier} />}
         </>
       )}
+    </Section>
+  );
+}
+
+function SystemQuest({ quest, progress }: { quest: GameQuest; progress: number }): JSX.Element {
+  return (
+    <div className="nx-frame" style={{ padding: "16px 18px", marginBottom: 16, background: "linear-gradient(180deg, rgb(var(--nx-gold) / 0.07), transparent)" }}>
+      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12 }}>
+        <div>
+          <div className="nx-eyebrow" style={{ fontSize: 9.5, marginBottom: 4 }}>[ Sistema ]</div>
+          <div className="nx-serif" style={{ fontSize: 22, lineHeight: 1.1 }}>{quest.title}</div>
+          <div className="nx-muted" style={{ fontSize: 13, marginTop: 2 }}>{quest.description}</div>
+        </div>
+        <div style={{ textAlign: "right", flexShrink: 0 }}>
+          <div className="nx-display nx-gold-text" style={{ fontSize: 30 }}>{quest.completed ? "✓" : `${progress}/3`}</div>
+          <div className="nx-faint" style={{ fontSize: 11 }}>+{quest.xpReward} XP</div>
+        </div>
+      </div>
+      <div style={{ display: "flex", gap: 6, marginTop: 12 }}>
+        {[0, 1, 2].map((i) => (
+          <div key={i} className="nx-progress" style={{ flex: 1, height: 4 }}>
+            <i style={{ width: i < progress || quest.completed ? "100%" : "0%" }} />
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function QuestGroup({ label, quests, multiplier }: { label: string; quests: GameQuest[]; multiplier: number }): JSX.Element {
+  // pendentes primeiro; ordem estável dentro de cada grupo
+  const sorted = useMemo(() => [...quests].sort((a, b) => Number(a.completed) - Number(b.completed)), [quests]);
+  return (
+    <div style={{ marginBottom: 18 }}>
+      <div className="nx-faint" style={{ fontSize: 11, fontWeight: 700, letterSpacing: "0.2em", textTransform: "uppercase", margin: "4px 4px 10px" }}>
+        {label}
+      </div>
+      <motion.ul layout style={{ listStyle: "none", margin: 0, padding: 0, display: "grid", gridTemplateColumns: "minmax(0, 1fr)", gap: 10 }}>
+        <AnimatePresence initial={false}>
+          {sorted.map((q, i) => <QuestCard key={q.id} quest={q} index={i} multiplier={multiplier} />)}
+        </AnimatePresence>
+      </motion.ul>
+    </div>
+  );
+}
+
+function QuestCard({ quest, index, multiplier }: { quest: GameQuest; index: number; multiplier: number }): JSX.Element {
+  const toggle = useToggleQuest();
+  const [burst, setBurst] = useState(0);
+  const meta = STAT_META[quest.stat];
+  const Icon = meta.icon;
+  const xp = Math.round(quest.xpReward * multiplier);
+
+  const onToggle = (): void => {
+    if (toggle.isPending) return;
+    const completed = !quest.completed;
+    if (completed) {
+      setBurst((b) => b + 1);
+      navigator.vibrate?.(12);
+    }
+    toggle.mutate({ id: quest.id, completed });
+  };
+
+  return (
+    <motion.li
+      layout
+      initial={{ opacity: 0, y: 10 }}
+      animate={{ opacity: 1, y: 0 }}
+      exit={{ opacity: 0, scale: 0.97 }}
+      transition={{ duration: 0.45, delay: Math.min(index, 8) * 0.04, ease: EASE }}
+    >
+      <button
+        type="button"
+        onClick={onToggle}
+        aria-pressed={quest.completed}
+        className="nx-card"
+        style={{
+          width: "100%", display: "flex", alignItems: "center", gap: 14, padding: "14px 16px", textAlign: "left",
+          cursor: "pointer", color: "inherit", font: "inherit", minHeight: 64,
+          borderColor: quest.completed ? "rgb(var(--nx-gold) / 0.3)" : undefined,
+          transition: "border-color .3s, opacity .3s",
+          opacity: quest.completed ? 0.72 : 1,
+        }}
+      >
+        <span style={{ position: "relative", flexShrink: 0 }}>
+          <motion.span
+            animate={quest.completed ? { scale: [1, 1.25, 1] } : { scale: 1 }}
+            transition={{ duration: 0.45, ease: EASE }}
+            style={{
+              width: 30, height: 30, borderRadius: "50%", display: "grid", placeItems: "center",
+              border: `1.5px solid rgb(var(--nx-gold) / ${quest.completed ? 0 : 0.5})`,
+              background: quest.completed
+                ? "radial-gradient(circle at 35% 30%, rgb(var(--nx-gold-hi)), rgb(var(--nx-gold)) 60%, rgb(var(--nx-gold-lo)))"
+                : "transparent",
+              boxShadow: quest.completed ? "0 0 16px rgb(var(--nx-gold) / 0.5)" : "none",
+              color: "rgb(var(--nx-bg))",
+            }}
+          >
+            {quest.completed && <Check size={16} strokeWidth={3} />}
+          </motion.span>
+          <Burst key={burst} active={burst > 0} />
+        </span>
+
+        <span style={{ flex: 1, minWidth: 0 }}>
+          <span className="nx-serif" style={{
+            display: "block", fontSize: 19, lineHeight: 1.2,
+            textDecoration: quest.completed ? "line-through" : "none",
+            textDecorationColor: "rgb(var(--nx-gold) / 0.6)",
+            overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap",
+          }}>
+            {quest.title}
+          </span>
+          <span className="nx-muted" style={{ display: "flex", alignItems: "center", gap: 8, fontSize: 12, marginTop: 3 }}>
+            <span style={{ display: "inline-flex", alignItems: "center", gap: 4 }}><Icon size={12} /> {meta.label}</span>
+            <span className="nx-faint">·</span>
+            <span style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{quest.description}</span>
+          </span>
+        </span>
+
+        <span className="nx-serif" style={{ flexShrink: 0, fontSize: 17, fontWeight: 600, color: quest.completed ? "rgb(var(--nx-muted))" : "rgb(var(--nx-gold-hi))" }}>
+          +{xp}
+        </span>
+      </button>
+    </motion.li>
+  );
+}
+
+/** Pequena explosão de partículas douradas ao concluir. */
+function Burst({ active }: { active: boolean }): JSX.Element | null {
+  if (!active) return null;
+  return (
+    <span aria-hidden style={{ position: "absolute", inset: 0, pointerEvents: "none" }}>
+      {Array.from({ length: 8 }).map((_, i) => {
+        const a = (i / 8) * Math.PI * 2;
+        return (
+          <motion.span
+            key={i}
+            initial={{ x: 0, y: 0, opacity: 1, scale: 1 }}
+            animate={{ x: Math.cos(a) * 26, y: Math.sin(a) * 26, opacity: 0, scale: 0.3 }}
+            transition={{ duration: 0.7, ease: "easeOut" }}
+            style={{
+              position: "absolute", left: 13, top: 13, width: 4, height: 4, borderRadius: 9,
+              background: "rgb(var(--nx-gold-hi))", boxShadow: "0 0 8px rgb(var(--nx-gold))",
+            }}
+          />
+        );
+      })}
+    </span>
+  );
+}
+
+// ── Atributos ────────────────────────────────────────────────────
+
+function Stats({ stats }: { stats: Record<StatKey, number> }): JSX.Element {
+  return (
+    <Section eyebrow="Atributos" title="Status">
+      <div className="nx-card" style={{ padding: 18, display: "grid", gridTemplateColumns: "minmax(0, 1fr)", gap: 8 }}>
+        <Radar stats={stats} />
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(140px, 1fr))", gap: 10 }}>
+          {STAT_ORDER.map((k) => {
+            const { label, icon: Icon } = STAT_META[k];
+            return (
+              <div key={k} style={{ display: "flex", alignItems: "center", gap: 10, padding: "8px 10px", borderRadius: 12, background: "rgb(var(--nx-raised) / 0.35)" }}>
+                <Icon size={15} style={{ color: "rgb(var(--nx-gold))" }} />
+                <span style={{ flex: 1, fontSize: 13 }}>{label}</span>
+                <span className="nx-serif" style={{ fontSize: 20, fontWeight: 600 }}>{stats[k]}</span>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    </Section>
+  );
+}
+
+/** Radar hexagonal dos 6 atributos. A escala acompanha o maior valor. */
+function Radar({ stats }: { stats: Record<StatKey, number> }): JSX.Element {
+  const S = 240;
+  const C = S / 2;
+  const R = 86;
+  const max = Math.max(20, ...Object.values(stats)) * 1.1;
+  const pt = (i: number, r: number): [number, number] => {
+    const a = -Math.PI / 2 + (i / 6) * Math.PI * 2;
+    return [C + Math.cos(a) * r, C + Math.sin(a) * r];
+  };
+  const poly = (r: (i: number) => number): string => STAT_ORDER.map((_, i) => pt(i, r(i)).join(",")).join(" ");
+  const shape = poly((i) => (stats[STAT_ORDER[i]!] / max) * R);
+
+  return (
+    <svg viewBox={`0 0 ${S} ${S}`} style={{ width: "min(280px, 100%)", margin: "0 auto", display: "block", overflow: "visible" }} aria-label="Radar de atributos">
+      {[0.33, 0.66, 1].map((f) => (
+        <polygon key={f} points={poly(() => R * f)} fill="none" stroke="rgb(var(--nx-gold) / 0.14)" strokeWidth={1} />
+      ))}
+      {STAT_ORDER.map((_, i) => {
+        const [x, y] = pt(i, R);
+        return <line key={i} x1={C} y1={C} x2={x} y2={y} stroke="rgb(var(--nx-gold) / 0.1)" />;
+      })}
+      <motion.polygon
+        points={shape}
+        initial={{ opacity: 0, scale: 0.6 }}
+        animate={{ opacity: 1, scale: 1 }}
+        transition={{ duration: 1, ease: EASE }}
+        style={{ transformOrigin: "50% 50%", transformBox: "view-box" }}
+        fill="rgb(var(--nx-gold) / 0.18)"
+        stroke="rgb(var(--nx-gold-hi))"
+        strokeWidth={1.4}
+        strokeLinejoin="round"
+      />
+      {STAT_ORDER.map((k, i) => {
+        const [x, y] = pt(i, R + 20);
+        return (
+          <text key={k} x={x} y={y} textAnchor="middle" dominantBaseline="middle"
+            style={{ fontFamily: "var(--nx-sans)", fontSize: 9.5, fontWeight: 700, letterSpacing: "0.12em", fill: "rgb(var(--nx-muted))", textTransform: "uppercase" }}>
+            {STAT_META[k].label.toUpperCase()}
+          </text>
+        );
+      })}
+    </svg>
+  );
+}
+
+// ── Conquistas ───────────────────────────────────────────────────
+
+function Achievements({ profile }: { profile: GameProfile }): JSX.Element {
+  const unlocked = profile.achievements.filter((a) => a.unlockedAt).length;
+  return (
+    <Section eyebrow={`${unlocked} de ${profile.achievements.length}`} title="Conquistas">
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(104px, 1fr))", gap: 10 }}>
+        {profile.achievements.map((a, i) => {
+          const locked = !a.unlockedAt;
+          return (
+            <motion.div
+              key={a.slug}
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.45, delay: 0.3 + Math.min(i, 12) * 0.03, ease: EASE }}
+              className="nx-card"
+              title={a.description}
+              style={{ padding: "14px 10px 12px", textAlign: "center", opacity: locked ? 0.55 : 1 }}
+            >
+              <Medallion icon={locked ? "" : a.icon} size={48} locked={locked} />
+              {locked && <Lock size={12} style={{ marginTop: -30, marginBottom: 18, color: "rgb(var(--nx-faint))" }} />}
+              <div className="nx-serif" style={{ fontSize: 15, lineHeight: 1.15, marginTop: 8 }}>{a.title}</div>
+              <div className="nx-faint" style={{ fontSize: 10, letterSpacing: "0.12em", textTransform: "uppercase", marginTop: 4 }}>
+                {RARITY_LABEL[a.rarity]}
+              </div>
+            </motion.div>
+          );
+        })}
+      </div>
+    </Section>
+  );
+}
+
+// ── Aparência ────────────────────────────────────────────────────
+
+function Appearance(): JSX.Element {
+  const { palette, setPalette } = useThemeStore();
+  return (
+    <Section eyebrow="Aparência" title="Paleta" id="aparencia">
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))", gap: 10 }}>
+        {PALETTES.map((p) => {
+          const active = p.id === palette;
+          return (
+            <button
+              key={p.id}
+              type="button"
+              onClick={() => setPalette(p.id)}
+              aria-pressed={active}
+              className="nx-card"
+              style={{
+                display: "flex", alignItems: "center", gap: 12, padding: 14, cursor: "pointer", color: "inherit", font: "inherit",
+                borderColor: active ? "rgb(var(--nx-gold) / 0.6)" : undefined,
+                boxShadow: active ? "0 0 0 1px rgb(var(--nx-gold) / 0.3), 0 10px 30px -18px rgb(var(--nx-gold) / 0.6)" : undefined,
+              }}
+            >
+              <span style={{ display: "flex" }}>
+                {p.swatch.map((c, i) => (
+                  <span key={c} style={{ width: 22, height: 22, borderRadius: "50%", background: c, marginLeft: i ? -7 : 0, border: "1.5px solid rgb(var(--nx-bg))" }} />
+                ))}
+              </span>
+              <span className="nx-serif" style={{ fontSize: 18, flex: 1, textAlign: "left" }}>{p.name}</span>
+              {active && <Check size={16} style={{ color: "rgb(var(--nx-gold))" }} />}
+            </button>
+          );
+        })}
+      </div>
+    </Section>
+  );
+}
+
+// ── Utilitários ──────────────────────────────────────────────────
+
+function Section({ eyebrow, title, id, children }: { eyebrow: string; title: string; id?: string; children: React.ReactNode }): JSX.Element {
+  return (
+    <section id={id} style={{ marginTop: 36, scrollMarginTop: 20 }}>
+      <div style={{ display: "flex", alignItems: "baseline", justifyContent: "space-between", margin: "0 4px 14px" }}>
+        <h2 className="nx-display" style={{ fontSize: 32, margin: 0 }}>{title}</h2>
+        <span className="nx-eyebrow">{eyebrow}</span>
+      </div>
+      {children}
+    </section>
+  );
+}
+
+function Skeleton(): JSX.Element {
+  return (
+    <div style={{ display: "grid", gap: 12, marginTop: 24 }} aria-busy="true" aria-label="Carregando">
+      <div style={{ width: 160, height: 160, borderRadius: "50%", margin: "0 auto 12px", background: "radial-gradient(circle, rgb(var(--nx-gold) / 0.2), transparent 70%)", animation: "nx-breathe 2.4s ease-in-out infinite" }} />
+      {[0, 1, 2, 3].map((i) => (
+        <div key={i} className="nx-card" style={{ height: 64, opacity: 0.6 - i * 0.1 }} />
+      ))}
     </div>
   );
 }

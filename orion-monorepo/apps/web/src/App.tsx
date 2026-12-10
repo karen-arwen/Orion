@@ -3,6 +3,7 @@ import { Routes, Route, Navigate, useLocation, useNavigate } from "react-router-
 import { SignedIn, SignedOut, useUser } from "@clerk/clerk-react";
 import { api } from "./lib/api.js";
 import { ErrorBoundary } from "./components/visual/ErrorBoundary.js";
+import { SystemLayer } from "./components/nexus/SystemLayer.js";
 
 type LazyPage = LazyExoticComponent<() => JSX.Element>;
 
@@ -190,6 +191,8 @@ export function App(): JSX.Element {
         <Route path="/*" element={<Authed><OrionLayout /></Authed>} />
       </Routes>
     </Suspense>
+    {/* NEXUS: janela do Sistema + toasts de XP, em qualquer tela */}
+    <SystemLayer />
     </ErrorBoundary>
   );
 }
