@@ -7,6 +7,7 @@ import {
   listHabits,
   toggleToday,
 } from "../../modules/habits.service.js";
+import { onHabitToggled, safeGame } from "../../game/game.service.js";
 
 export const habitsRouter: Router = Router();
 
@@ -45,8 +46,10 @@ habitsRouter.post("/:id/toggle", async (req: Request, res: Response, next: NextF
   try {
     if (!req.user) throw new ApiError(401, "UNAUTHENTICATED", "Sessão necessária.");
     const id = z.string().min(1).parse(req.params.id);
-    const result = await toggleToday(req.user.id, id);
-    res.json({ ok: true, data: result });
+    const userId = req.user.id;
+    const result = await toggleToday(userId, id);
+    const game = await safeGame(() => onHabitToggled(userId, id, result.checked));
+    res.json({ ok: true, data: result, ...(game && { game }) });
   } catch (err) {
     next(err);
   }
