@@ -116,7 +116,11 @@ router.use("/m/chef", chefRouter);
 router.use("/m/mindset", mindsetRouter);
 router.use("/m/social", socialRouter);
 router.use("/m/security", securityRouter);
-router.use("/m/dev", devRouter);
+// Módulo Dev mexe em arquivos e roda comandos no workspace local: fica fora
+// da produção, a não ser que ENABLE_DEV_MODULE=true seja definido de propósito.
+if (process.env.NODE_ENV !== "production" || process.env.ENABLE_DEV_MODULE === "true") {
+  router.use("/m/dev", devRouter);
+}
 router.use("/m/timeline", timelineRouter);
 router.use("/m/twin", twinRouter);
 router.use("/m/workflows", workflowRouter);

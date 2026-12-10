@@ -1,0 +1,12 @@
+# contexto do build = raiz do monorepo
+**/node_modules
+**/dist
+**/.env
+**/.env.*
+!**/.env.example
+**/*.log
+.git
+apps/api/scripts/tokens.json
+apps/web
+*.docx
+*.bat
