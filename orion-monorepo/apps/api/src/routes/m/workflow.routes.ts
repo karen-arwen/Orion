@@ -39,7 +39,7 @@ workflowRouter.post("/", async (req: Request, res: Response, next: NextFunction)
 workflowRouter.patch("/:id", async (req: Request, res: Response, next: NextFunction) => {
   try {
     if (!req.user) throw new ApiError(401, "UNAUTHENTICATED", "Sessão necessária.");
-    const wf = await updateWorkflow(req.user.id, req.params.id, req.body);
+    const wf = await updateWorkflow(req.user.id, String(req.params.id), req.body);
     res.json({ ok: true, data: wf });
   } catch (err) { next(err); }
 });
@@ -47,7 +47,7 @@ workflowRouter.patch("/:id", async (req: Request, res: Response, next: NextFunct
 workflowRouter.delete("/:id", async (req: Request, res: Response, next: NextFunction) => {
   try {
     if (!req.user) throw new ApiError(401, "UNAUTHENTICATED", "Sessão necessária.");
-    await deleteWorkflow(req.user.id, req.params.id);
+    await deleteWorkflow(req.user.id, String(req.params.id));
     res.json({ ok: true, data: { deleted: true } });
   } catch (err) { next(err); }
 });
@@ -55,7 +55,7 @@ workflowRouter.delete("/:id", async (req: Request, res: Response, next: NextFunc
 workflowRouter.post("/:id/run", async (req: Request, res: Response, next: NextFunction) => {
   try {
     if (!req.user) throw new ApiError(401, "UNAUTHENTICATED", "Sessão necessária.");
-    const result = await executeWorkflow(req.user.id, req.params.id, req.body);
+    const result = await executeWorkflow(req.user.id, String(req.params.id), req.body);
     res.json({ ok: true, data: result });
   } catch (err) { next(err); }
 });
@@ -63,7 +63,7 @@ workflowRouter.post("/:id/run", async (req: Request, res: Response, next: NextFu
 workflowRouter.get("/:id/runs", async (req: Request, res: Response, next: NextFunction) => {
   try {
     if (!req.user) throw new ApiError(401, "UNAUTHENTICATED", "Sessão necessária.");
-    const runs = await listWorkflowRuns(req.user.id, req.params.id);
+    const runs = await listWorkflowRuns(req.user.id, String(req.params.id));
     res.json({ ok: true, data: runs });
   } catch (err) { next(err); }
 });

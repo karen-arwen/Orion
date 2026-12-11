@@ -161,9 +161,9 @@ export async function getModuleContext(userId: string, moduleId: string | null |
       }
 
       case "chef": {
-        const recipes = await prisma.recipe.findMany({
+        const recipes = await prisma.savedRecipe.findMany({
           where: { userId },
-          orderBy: { savedAt: "desc" },
+          orderBy: { createdAt: "desc" },
           take: 5,
         });
         return [

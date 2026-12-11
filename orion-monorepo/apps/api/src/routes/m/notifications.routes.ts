@@ -40,7 +40,7 @@ notificationsRouter.post("/", async (req: Request, res: Response, next: NextFunc
 notificationsRouter.patch("/:id/delivered", async (req: Request, res: Response, next: NextFunction) => {
   try {
     if (!req.user) throw new ApiError(401, "UNAUTHENTICATED", "Sessão necessária.");
-    const n = await markDelivered(req.user.id, req.params.id);
+    const n = await markDelivered(req.user.id, String(req.params.id));
     res.json({ ok: true, data: n });
   } catch (err) { next(err); }
 });
@@ -48,7 +48,7 @@ notificationsRouter.patch("/:id/delivered", async (req: Request, res: Response, 
 notificationsRouter.patch("/:id/read", async (req: Request, res: Response, next: NextFunction) => {
   try {
     if (!req.user) throw new ApiError(401, "UNAUTHENTICATED", "Sessão necessária.");
-    const n = await markNotifRead(req.user.id, req.params.id);
+    const n = await markNotifRead(req.user.id, String(req.params.id));
     res.json({ ok: true, data: n });
   } catch (err) { next(err); }
 });
@@ -56,7 +56,7 @@ notificationsRouter.patch("/:id/read", async (req: Request, res: Response, next:
 notificationsRouter.patch("/:id/dismiss", async (req: Request, res: Response, next: NextFunction) => {
   try {
     if (!req.user) throw new ApiError(401, "UNAUTHENTICATED", "Sessão necessária.");
-    const n = await dismissNotif(req.user.id, req.params.id);
+    const n = await dismissNotif(req.user.id, String(req.params.id));
     res.json({ ok: true, data: n });
   } catch (err) { next(err); }
 });

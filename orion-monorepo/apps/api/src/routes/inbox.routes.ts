@@ -78,7 +78,7 @@ inboxRouter.post("/sync", async (req: Request, res: Response, next: NextFunction
 inboxRouter.patch("/:id/read", async (req: Request, res: Response, next: NextFunction) => {
   try {
     if (!req.user) throw new ApiError(401, "UNAUTHENTICATED", "Sessão necessária.");
-    const item = await markRead(req.user.id, req.params.id);
+    const item = await markRead(req.user.id, String(req.params.id));
     res.json({ ok: true, data: item });
   } catch (err) { next(err); }
 });
@@ -87,7 +87,7 @@ inboxRouter.patch("/:id/read", async (req: Request, res: Response, next: NextFun
 inboxRouter.patch("/:id/acted", async (req: Request, res: Response, next: NextFunction) => {
   try {
     if (!req.user) throw new ApiError(401, "UNAUTHENTICATED", "Sessão necessária.");
-    const item = await markActed(req.user.id, req.params.id);
+    const item = await markActed(req.user.id, String(req.params.id));
     res.json({ ok: true, data: item });
   } catch (err) { next(err); }
 });
@@ -96,7 +96,7 @@ inboxRouter.patch("/:id/acted", async (req: Request, res: Response, next: NextFu
 inboxRouter.patch("/:id/archive", async (req: Request, res: Response, next: NextFunction) => {
   try {
     if (!req.user) throw new ApiError(401, "UNAUTHENTICATED", "Sessão necessária.");
-    const item = await archiveItem(req.user.id, req.params.id);
+    const item = await archiveItem(req.user.id, String(req.params.id));
     res.json({ ok: true, data: item });
   } catch (err) { next(err); }
 });

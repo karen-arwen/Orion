@@ -43,14 +43,14 @@ export async function globalSearch(userId: string, q: string): Promise<SearchRes
       });
     }),
 
-    // Knowledge notes
-    prisma.note.findMany({
-      where: { userId, OR: [{ title: { contains: query, mode: "insensitive" } }, { content: { contains: query, mode: "insensitive" } }] },
+    // Knowledge graph (notas/conceitos/pessoas que a IA aprendeu)
+    prisma.kGEntity.findMany({
+      where: { userId, name: { contains: query, mode: "insensitive" } },
       take: 10,
     }).then(rows => {
       rows.forEach(r => {
-        const s = Math.max(score(r.title, query), score(r.content, query));
-        if (s > 0) results.push({ type: "note", id: r.id, title: r.title, subtitle: r.content.slice(0, 60), module: "knowledge", icon: "◎", score: s });
+        const s = score(r.name, query);
+        if (s > 0) results.push({ type: "note", id: r.id, title: r.name, subtitle: r.type, module: "knowledge", icon: "◎", score: s });
       });
     }),
 
@@ -70,13 +70,13 @@ export async function globalSearch(userId: string, q: string): Promise<SearchRes
     }),
 
     // Contacts
-    prisma.contact.findMany({
-      where: { userId, OR: [{ name: { contains: query, mode: "insensitive" } }, { email: { contains: query, mode: "insensitive" } }, { company: { contains: query, mode: "insensitive" } }] },
+    prisma.socialContact.findMany({
+      where: { userId, OR: [{ name: { contains: query, mode: "insensitive" } }, { context: { contains: query, mode: "insensitive" } }] },
       take: 8,
     }).then(rows => {
       rows.forEach(r => {
-        const s = Math.max(score(r.name, query), r.email ? score(r.email, query) : 0, r.company ? score(r.company, query) : 0);
-        if (s > 0) results.push({ type: "contact", id: r.id, title: r.name, subtitle: r.company ?? r.email ?? undefined, module: "social", icon: "◎", score: s });
+        const s = Math.max(score(r.name, query), r.context ? score(r.context, query) : 0);
+        if (s > 0) results.push({ type: "contact", id: r.id, title: r.name, subtitle: r.context.slice(0, 60) || undefined, module: "social", icon: "◎", score: s });
       });
     }),
 
@@ -93,34 +93,29 @@ export async function globalSearch(userId: string, q: string): Promise<SearchRes
 
     // Media (books/movies)
     prisma.mediaItem.findMany({
-      where: { userId, OR: [{ title: { contains: query, mode: "insensitive" } }, { author: { contains: query, mode: "insensitive" } }] },
+      where: { userId, OR: [{ title: { contains: query, mode: "insensitive" } }, { notes: { contains: query, mode: "insensitive" } }] },
       take: 8,
     }).then(rows => {
       rows.forEach(r => {
-        const s = Math.max(score(r.title, query), r.author ? score(r.author, query) : 0);
-        if (s > 0) results.push({ type: "media", id: r.id, title: r.title, subtitle: `${r.type} · ${r.author ?? r.status}`, module: "media", icon: "▸", score: s });
+        const s = Math.max(score(r.title, query), r.notes ? score(r.notes, query) : 0);
+        if (s > 0) results.push({ type: "media", id: r.id, title: r.title, subtitle: `${r.kind} · ${r.status}`, module: "media", icon: "▸", score: s });
       });
     }),
 
-    // Travel
-    prisma.trip.findMany({
-      where: { userId, OR: [{ destination: { contains: query, mode: "insensitive" } }, { notes: { contains: query, mode: "insensitive" } }] },
-      take: 5,
-    }).then(rows => {
-      rows.forEach(r => {
-        const s = Math.max(score(r.destination, query), r.notes ? score(r.notes, query) : 0);
-        if (s > 0) results.push({ type: "travel", id: r.id, title: r.destination, subtitle: r.notes?.slice(0, 60) ?? undefined, module: "travel", icon: "✦", score: s });
-      });
-    }),
 
-    // UserPattern (journaling via patternType "journal_*")
-    prisma.userPattern.findMany({
-      where: { userId, patternType: { startsWith: "journal_" }, OR: [{ patternValue: { contains: query, mode: "insensitive" } }] },
+    // Diário
+    prisma.journalEntry.findMany({
+      where: {
+        userId,
+        OR: ["q1", "q2", "q3", "freeText"].map((f) => ({ [f]: { contains: query, mode: "insensitive" as const } })),
+      },
+      orderBy: { date: "desc" },
       take: 5,
     }).then(rows => {
       rows.forEach(r => {
-        const s = score(r.patternValue, query);
-        if (s > 0) results.push({ type: "journal", id: r.id, title: "Entrada de diário", subtitle: r.patternValue.slice(0, 60), module: "diary", icon: "✦", score: s });
+        const text = [r.freeText, r.q1, r.q2, r.q3].filter(Boolean).join(" · ");
+        const s = score(text, query);
+        if (s > 0) results.push({ type: "journal", id: r.id, title: `Diário · ${r.date}`, subtitle: text.slice(0, 60), module: "diary", icon: "✦", score: s });
       });
     }),
   ]);

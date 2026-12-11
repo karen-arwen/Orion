@@ -1,3 +1,4 @@
+import type { Prisma } from "@prisma/client";
 import { prisma } from "../db/prisma.js";
 
 /**
@@ -37,8 +38,8 @@ export async function createWorkflow(userId: string, data: WorkflowDef) {
       userId,
       name: data.name,
       description: data.description,
-      trigger: data.trigger,
-      steps: data.steps,
+      trigger: data.trigger as Prisma.InputJsonValue,
+      steps: data.steps as unknown as Prisma.InputJsonValue,
       enabled: data.enabled,
     },
   });
@@ -51,8 +52,8 @@ export async function updateWorkflow(userId: string, id: string, data: Partial<W
     data: {
       ...(data.name && { name: data.name }),
       ...(data.description !== undefined && { description: data.description }),
-      ...(data.trigger && { trigger: data.trigger }),
-      ...(data.steps && { steps: data.steps }),
+      ...(data.trigger && { trigger: data.trigger as Prisma.InputJsonValue }),
+      ...(data.steps && { steps: data.steps as unknown as Prisma.InputJsonValue }),
       ...(data.enabled !== undefined && { enabled: data.enabled }),
     },
   });
@@ -74,7 +75,8 @@ export async function executeWorkflow(userId: string, workflowId: string, input?
     data: {
       workflowId,
       status: "running",
-      input: input ?? {},
+      // entrada registrada como primeiro item do log
+      stepsLog: [{ step: "input", status: "received", output: input ?? {} }] as Prisma.InputJsonValue,
       startedAt: new Date(),
     },
   });
@@ -91,8 +93,8 @@ export async function executeWorkflow(userId: string, workflowId: string, input?
       where: { id: run.id },
       data: {
         status: "completed",
-        output: results,
-        completedAt: new Date(),
+        stepsLog: results as Prisma.InputJsonValue,
+        finishedAt: new Date(),
       },
     });
   } catch (err) {
@@ -100,9 +102,9 @@ export async function executeWorkflow(userId: string, workflowId: string, input?
       where: { id: run.id },
       data: {
         status: "failed",
-        output: results,
+        stepsLog: results as Prisma.InputJsonValue,
         error: (err as Error).message,
-        completedAt: new Date(),
+        finishedAt: new Date(),
       },
     });
   }

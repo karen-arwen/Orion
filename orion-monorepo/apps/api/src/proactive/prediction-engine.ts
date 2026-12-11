@@ -115,7 +115,7 @@ export async function getActivePredictions(userId: string): Promise<Array<{
   description: string;
   probability: number;
   impact: string;
-  suggestion: string;
+  suggestion: string | null;
   createdAt: Date;
 }>> {
   return prisma.prediction.findMany({

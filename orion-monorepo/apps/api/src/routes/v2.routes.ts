@@ -39,7 +39,7 @@ v2Router.get("/agents", async (req: Request, res: Response, next: NextFunction) 
 v2Router.post("/agents/:name/run", async (req: Request, res: Response, next: NextFunction) => {
   try {
     if (!req.user) throw new ApiError(401, "UNAUTHENTICATED", "Sessao necessaria.");
-    const name = req.params.name;
+    const name = String(req.params.name);
     const input = req.body ?? {};
     const result = await runAgent({ userId: req.user.id, agentName: name, input });
     res.json({ ok: true, data: result });
@@ -78,7 +78,7 @@ v2Router.post("/reflection/daily", async (req: Request, res: Response, next: Nex
 v2Router.get("/reflection/:type", async (req: Request, res: Response, next: NextFunction) => {
   try {
     if (!req.user) throw new ApiError(401, "UNAUTHENTICATED", "Sessao necessaria.");
-    const type = z.enum(["daily", "weekly", "monthly"]).parse(req.params.type);
+    const type = z.enum(["daily", "weekly", "monthly"]).parse(String(req.params.type));
     const reflection = await getLatestReflection(req.user.id, type);
     res.json({ ok: true, data: reflection });
   } catch (err) { next(err); }
@@ -105,7 +105,7 @@ v2Router.get("/predictions", async (req: Request, res: Response, next: NextFunct
 v2Router.post("/predictions/:id/dismiss", async (req: Request, res: Response, next: NextFunction) => {
   try {
     if (!req.user) throw new ApiError(401, "UNAUTHENTICATED", "Sessao necessaria.");
-    await dismissPrediction(req.user.id, req.params.id);
+    await dismissPrediction(req.user.id, String(req.params.id));
     res.json({ ok: true });
   } catch (err) { next(err); }
 });
@@ -143,7 +143,7 @@ v2Router.get("/goals", async (req: Request, res: Response, next: NextFunction) =
 v2Router.patch("/goals/:id", async (req: Request, res: Response, next: NextFunction) => {
   try {
     if (!req.user) throw new ApiError(401, "UNAUTHENTICATED", "Sessao necessaria.");
-    await updateGoal(req.user.id, req.params.id, req.body);
+    await updateGoal(req.user.id, String(req.params.id), req.body);
     res.json({ ok: true });
   } catch (err) { next(err); }
 });
@@ -151,7 +151,7 @@ v2Router.patch("/goals/:id", async (req: Request, res: Response, next: NextFunct
 v2Router.post("/goals/milestones/:id/complete", async (req: Request, res: Response, next: NextFunction) => {
   try {
     if (!req.user) throw new ApiError(401, "UNAUTHENTICATED", "Sessao necessaria.");
-    await completeMilestone(req.user.id, req.params.id);
+    await completeMilestone(req.user.id, String(req.params.id));
     res.json({ ok: true });
   } catch (err) { next(err); }
 });

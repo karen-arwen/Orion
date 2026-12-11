@@ -65,7 +65,7 @@ timelineRouter.post("/", async (req: Request, res: Response, next: NextFunction)
 timelineRouter.patch("/:id", async (req: Request, res: Response, next: NextFunction) => {
   try {
     if (!req.user) throw new ApiError(401, "UNAUTHENTICATED", "Sessão necessária.");
-    const event = await updateTimelineEvent(req.user.id, req.params.id, req.body);
+    const event = await updateTimelineEvent(req.user.id, String(req.params.id), req.body);
     res.json({ ok: true, data: event });
   } catch (err) { next(err); }
 });
@@ -74,7 +74,7 @@ timelineRouter.patch("/:id", async (req: Request, res: Response, next: NextFunct
 timelineRouter.delete("/:id", async (req: Request, res: Response, next: NextFunction) => {
   try {
     if (!req.user) throw new ApiError(401, "UNAUTHENTICATED", "Sessão necessária.");
-    await deleteTimelineEvent(req.user.id, req.params.id);
+    await deleteTimelineEvent(req.user.id, String(req.params.id));
     res.json({ ok: true, data: { deleted: true } });
   } catch (err) { next(err); }
 });

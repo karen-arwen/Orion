@@ -38,7 +38,7 @@ trackingRouter.patch("/packages/:id/status", async (req: Request, res: Response,
   try {
     if (!req.user) throw new ApiError(401, "UNAUTHENTICATED", "Sessão necessária.");
     const { status, event } = req.body;
-    const pkg = await updatePackageStatus(req.user.id, req.params.id, status, event);
+    const pkg = await updatePackageStatus(req.user.id, String(req.params.id), status, event);
     res.json({ ok: true, data: pkg });
   } catch (err) { next(err); }
 });
@@ -46,7 +46,7 @@ trackingRouter.patch("/packages/:id/status", async (req: Request, res: Response,
 trackingRouter.delete("/packages/:id", async (req: Request, res: Response, next: NextFunction) => {
   try {
     if (!req.user) throw new ApiError(401, "UNAUTHENTICATED", "Sessão necessária.");
-    await removePackageTracking(req.user.id, req.params.id);
+    await removePackageTracking(req.user.id, String(req.params.id));
     res.json({ ok: true, data: { deleted: true } });
   } catch (err) { next(err); }
 });
@@ -82,7 +82,7 @@ trackingRouter.patch("/flights/:id/status", async (req: Request, res: Response, 
   try {
     if (!req.user) throw new ApiError(401, "UNAUTHENTICATED", "Sessão necessária.");
     const { status, metadata } = req.body;
-    const flight = await updateFlightStatus(req.user.id, req.params.id, status, metadata);
+    const flight = await updateFlightStatus(req.user.id, String(req.params.id), status, metadata);
     res.json({ ok: true, data: flight });
   } catch (err) { next(err); }
 });
@@ -90,7 +90,7 @@ trackingRouter.patch("/flights/:id/status", async (req: Request, res: Response, 
 trackingRouter.delete("/flights/:id", async (req: Request, res: Response, next: NextFunction) => {
   try {
     if (!req.user) throw new ApiError(401, "UNAUTHENTICATED", "Sessão necessária.");
-    await removeFlightTracking(req.user.id, req.params.id);
+    await removeFlightTracking(req.user.id, String(req.params.id));
     res.json({ ok: true, data: { deleted: true } });
   } catch (err) { next(err); }
 });
@@ -108,7 +108,7 @@ trackingRouter.get("/prices", async (req: Request, res: Response, next: NextFunc
 trackingRouter.get("/prices/:itemId", async (req: Request, res: Response, next: NextFunction) => {
   try {
     if (!req.user) throw new ApiError(401, "UNAUTHENTICATED", "Sessão necessária.");
-    const data = await getPriceHistory(req.user.id, req.params.itemId);
+    const data = await getPriceHistory(req.user.id, String(req.params.itemId));
     res.json({ ok: true, data });
   } catch (err) { next(err); }
 });
