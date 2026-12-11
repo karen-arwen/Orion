@@ -12,11 +12,12 @@ import { env } from "../config/env.js";
    (criadas pelo dono do projeto no Google Cloud Console — uma vez só).
 ═══════════════════════════════════════════════════════════════════ */
 
-/** Scopes pedidos em um único consent — destrava Gmail + Calendar + Drive. */
+/** Scopes pedidos em um único consent — destrava Gmail + Calendar + Drive + YouTube (só leitura, p/ perfil de gostos). */
 export const GOOGLE_SCOPES = [
   "https://www.googleapis.com/auth/gmail.modify",
   "https://www.googleapis.com/auth/calendar",
   "https://www.googleapis.com/auth/drive.readonly",
+  "https://www.googleapis.com/auth/youtube.readonly",
   "openid",
   "email",
   "profile",
