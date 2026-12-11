@@ -167,6 +167,33 @@ function SystemBody({ event, rank, title }: { event: SystemEvent; rank: string; 
           <Stagger i={4}><p className="nx-muted" style={{ fontSize: 14, margin: 0 }}>seguidos. A chama continua acesa.</p></Stagger>
         </>
       );
+    case "boss_defeated":
+      return (
+        <>
+          <Stagger i={1}><p className="nx-muted" style={{ fontSize: 13, margin: "14px 0 12px" }}>Dungeon da semana concluída</p></Stagger>
+          <Stagger i={2}><Medallion icon="⚔" size={88} glow /></Stagger>
+          <Stagger i={3}>
+            <div className="nx-display" style={{ fontSize: 30, margin: "14px 0 4px" }}>{event.boss}</div>
+          </Stagger>
+          <Stagger i={4}>
+            <p className="nx-muted" style={{ fontSize: 14, margin: "0 0 10px" }}>foi derrotado(a). O espólio é seu.</p>
+            <span className="nx-chip nx-chip-gold">+{event.reward} XP</span>
+          </Stagger>
+        </>
+      );
+    case "raid_cleared":
+      return (
+        <>
+          <Stagger i={1}><Lumi rank={lumiRank} size={110} mood="celebrate" style={{ margin: "14px auto 4px" }} /></Stagger>
+          <Stagger i={3}>
+            <div className="nx-display nx-gold-text" style={{ fontSize: 44, margin: "2px 0" }}>Raid concluída</div>
+          </Stagger>
+          <Stagger i={4}>
+            <p className="nx-muted" style={{ fontSize: 14, margin: "0 0 10px" }}>Seu grupo bateu a meta da semana juntos.</p>
+            <span className="nx-chip nx-chip-gold">+{event.reward} XP</span>
+          </Stagger>
+        </>
+      );
   }
 }
 

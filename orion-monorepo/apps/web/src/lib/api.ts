@@ -4,6 +4,7 @@ import type {
   GameBoard,
   GameOutcome,
   GameProfile,
+  GameSocial,
   Automation,
   AutonomyCore,
   AutonomyPolicy,
@@ -766,6 +767,9 @@ export const api = {
   quest: {
     board: () => request<GameBoard>("/m/quest/board"),
     profile: () => request<GameProfile>("/m/quest/profile"),
+    social: () => request<GameSocial>("/m/quest/social"),
+    addFriend: (code: string) => request<{ added: boolean }>("/m/quest/friends", { method: "POST", body: JSON.stringify({ code }) }),
+    removeFriend: (id: string) => request<{ removed: boolean }>(`/m/quest/friends/${encodeURIComponent(id)}`, { method: "DELETE" }),
     complete: (id: string) => request<GameOutcome>(`/m/quest/quests/${id}/complete`, { method: "POST" }),
     undo: (id: string) => request<GameOutcome>(`/m/quest/quests/${id}/undo`, { method: "POST" }),
   },

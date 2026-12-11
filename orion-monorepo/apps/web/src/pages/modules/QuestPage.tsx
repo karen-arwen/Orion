@@ -8,6 +8,7 @@ import { Lumi, LumiSays } from "../../components/nexus/Lumi.js";
 import { Medallion } from "../../components/nexus/SystemLayer.js";
 import { RARITY_LABEL, STAT_META, STAT_ORDER, lumiLine } from "../../lib/game.js";
 import { PALETTES, useThemeStore } from "../../stores/theme.store.js";
+import { DungeonCard, HunterAvatar, ShareCardButton, SkillTree, SocialPanel } from "../../components/nexus/GameExtras.js";
 
 /* ═══════════════════════════════════════════════════════════════════
    NEXUS · Missões
@@ -37,9 +38,14 @@ export function QuestPage(): JSX.Element {
         {data && (
           <>
             <Hero profile={data.profile} />
+            <JumpNav />
             <Quests quests={data.quests} profile={data.profile} />
+            {data.dungeon && <DungeonCard dungeon={data.dungeon} />}
             <Stats stats={data.profile.stats} />
+            {data.profile.hunterClass && <HunterAvatar profile={data.profile} />}
+            {data.profile.skills && <SkillTree skills={data.profile.skills} />}
             <Achievements profile={data.profile} />
+            <SocialPanel />
             <Appearance />
           </>
         )}
@@ -105,6 +111,15 @@ function Hero({ profile }: { profile: GameProfile }): JSX.Element {
         <span className="nx-chip">{profile.totalXp.toLocaleString("pt-BR")} XP total</span>
       </div>
 
+      {profile.hunterClass && (
+        <div style={{ marginTop: 14, display: "flex", justifyContent: "center", gap: 8, flexWrap: "wrap" }}>
+          <a href="#avatar" className="nx-chip nx-chip-gold" style={{ textDecoration: "none" }}>
+            {profile.hunterClass.sigil} {profile.hunterClass.name}
+          </a>
+          <ShareCardButton profile={profile} />
+        </div>
+      )}
+
       <div style={{ maxWidth: 460, margin: "18px auto 0", textAlign: "left" }}>
         <LumiSays>
           {lumiLine({
@@ -135,6 +150,21 @@ function RankBadge({ rank }: { rank: string }): JSX.Element {
   );
 }
 
+/** Atalhos para as seções da página. */
+function JumpNav(): JSX.Element {
+  const items: Array<[string, string]> = [
+    ["#missoes", "Missões"], ["#dungeon", "Dungeon"], ["#avatar", "Avatar"],
+    ["#arvore", "Árvore"], ["#conquistas", "Conquistas"], ["#amigos", "Amigos"],
+  ];
+  return (
+    <nav aria-label="Seções" style={{ display: "flex", gap: 6, overflowX: "auto", margin: "22px -18px 0", padding: "2px 18px", scrollbarWidth: "none" }}>
+      {items.map(([href, label]) => (
+        <a key={href} href={href} className="nx-chip" style={{ textDecoration: "none", whiteSpace: "nowrap", flexShrink: 0 }}>{label}</a>
+      ))}
+    </nav>
+  );
+}
+
 // ── Missões ──────────────────────────────────────────────────────
 
 function Quests({ quests, profile }: { quests: GameQuest[]; profile: GameProfile }): JSX.Element {
@@ -144,7 +174,7 @@ function Quests({ quests, profile }: { quests: GameQuest[]; profile: GameProfile
   const doneNonSystem = quests.filter((q) => q.type !== "system" && q.completed).length;
 
   return (
-    <Section eyebrow="Hoje" title="Missões">
+    <Section eyebrow="Hoje" title="Missões" id="missoes">
       {system && <SystemQuest quest={system} progress={Math.min(doneNonSystem, 3)} />}
 
       {rituals.length === 0 && missions.length === 0 ? (
@@ -390,7 +420,7 @@ function Radar({ stats }: { stats: Record<StatKey, number> }): JSX.Element {
 function Achievements({ profile }: { profile: GameProfile }): JSX.Element {
   const unlocked = profile.achievements.filter((a) => a.unlockedAt).length;
   return (
-    <Section eyebrow={`${unlocked} de ${profile.achievements.length}`} title="Conquistas">
+    <Section eyebrow={`${unlocked} de ${profile.achievements.length}`} title="Conquistas" id="conquistas">
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(104px, 1fr))", gap: 10 }}>
         {profile.achievements.map((a, i) => {
           const locked = !a.unlockedAt;

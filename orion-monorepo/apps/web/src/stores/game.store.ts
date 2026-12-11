@@ -33,9 +33,9 @@ interface GameStore {
 
 let toastSeq = 0;
 
-/** Ordem de exibição: rank > level > conquista > streak. */
+/** Ordem de exibição: rank > level > chefe > raid > conquista > streak. */
 const PRIORITY: Record<SystemEvent["kind"], number> = {
-  rank_up: 0, level_up: 1, achievement: 2, streak: 3,
+  rank_up: 0, level_up: 1, boss_defeated: 2, raid_cleared: 3, achievement: 4, streak: 5,
 };
 
 export const useGameStore = create<GameStore>((set) => ({
