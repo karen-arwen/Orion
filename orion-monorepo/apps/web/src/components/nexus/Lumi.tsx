@@ -1,4 +1,4 @@
-import { useId, type CSSProperties } from "react";
+import { useEffect, useId, useRef, useState, type CSSProperties } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import type { HunterRank } from "@orion/types";
 
@@ -35,8 +35,19 @@ interface LumiProps {
 
 const c = (v: string, a = 1): string => `rgb(var(${v}) / ${a})`;
 
-export function Lumi({ rank = "E", size = 140, mood = "idle", face = true, className, style }: LumiProps): JSX.Element {
+export function Lumi({ rank = "E", size = 140, mood: moodProp = "idle", face = true, className, style }: LumiProps): JSX.Element {
   const uid = useId().replace(/:/g, "");
+  // Toque na Lumi: ela pula e solta faíscas por um instante.
+  const [poked, setPoked] = useState(0);
+  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  useEffect(() => () => { if (timer.current) clearTimeout(timer.current); }, []);
+  const poke = (): void => {
+    setPoked((n) => n + 1);
+    navigator.vibrate?.(10);
+    if (timer.current) clearTimeout(timer.current);
+    timer.current = setTimeout(() => setPoked(0), 1300);
+  };
+  const mood: LumiMood = poked ? "celebrate" : moodProp;
   const rings = Math.max(0, RANK_ORDER.indexOf(rank));
   const V = 200; // viewBox
   const C = V / 2;
@@ -46,7 +57,10 @@ export function Lumi({ rank = "E", size = 140, mood = "idle", face = true, class
     <motion.div
       className={className}
       style={{ width: size, height: size, position: "relative", ...style }}
-      animate={mood === "celebrate" ? { scale: [1, 1.12, 0.98, 1.04, 1] } : { scale: 1 }}
+      key={poked ? `poke-${poked}` : "lumi"}
+      onPointerDown={poke}
+      whileHover={{ scale: 1.04 }}
+      animate={mood === "celebrate" ? { scale: [1, 1.12, 0.98, 1.04, 1], y: poked ? [0, -size * 0.12, 0, -size * 0.04, 0] : 0 } : { scale: 1 }}
       transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1] }}
       role="img"
       aria-label={`Lumi, rank ${rank}`}
