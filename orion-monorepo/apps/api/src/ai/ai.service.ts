@@ -217,6 +217,7 @@ export const aiService = {
     if (toolContext.gcalToken) activeTools.push("calendar (listar/criar)");
     if (toolContext.gdriveToken) activeTools.push("drive (buscar/ler docs)");
     activeTools.push("sleep_log (registrar sono quando o usuário informar horário)");
+    activeTools.push("shared_list_add (listas de mercado/casa/viagem, compartilháveis com amigos)");
     activeTools.push("agent_executor (planner deterministico pre-roteia acoes internas explicitas)");
     activeTools.push("orion_action (executa, cria decisao ou bloqueia acoes internas conforme Autonomy Core)");
     activeTools.push("external_action_prepare (prepara acoes externas na Action Queue antes de executar)");

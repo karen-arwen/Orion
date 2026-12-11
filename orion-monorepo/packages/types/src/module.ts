@@ -21,6 +21,7 @@ export type ModuleId =
   | "entert"
   | "gaming"
   | "taste"
+  | "lists"
   | "chef"
   | "travel"
   | "news"

@@ -52,6 +52,7 @@ import { buildAgentPlan, renderAgentPlanForPrompt } from "./agent-planner.js";
 import { getNudges } from "../modules/social.service.js";
 import { getPersonalizedRecommendations, suggestMusic } from "../modules/content-recommendations.service.js";
 import { planTrip } from "../modules/travel.service.js";
+import { lumiAddToList, LIST_KINDS, type ListKind } from "../lists/lists.service.js";
 import {
   githubListRepos,
   githubListIssues,
@@ -902,6 +903,21 @@ export function getToolsForContext(ctx: ToolContext): ToolSchema[] {
     },
   });
 
+  tools.push({
+    name: "shared_list_add",
+    description:
+      "Adiciona itens a uma lista do NEXUS (mercado, casa, viagem...) — cria a lista se não existir com esse nome. Listas podem ser compartilhadas com amigos no app. Use quando o usuário pedir pra anotar compras/afazeres ou mandar foto de uma lista. É seguro e reversível: faça sem pedir permissão e diga em uma linha o que adicionou.",
+    input_schema: {
+      type: "object",
+      properties: {
+        list: { type: "string", description: "Nome da lista, ex: 'Mercado', 'Casa', 'Viagem Floripa'." },
+        kind: { type: "string", enum: [...LIST_KINDS], description: "Tipo da lista." },
+        items: { type: "array", items: { type: "string" }, description: "Itens, um por entrada (com quantidade no texto se houver)." },
+      },
+      required: ["list", "items"],
+    },
+  });
+
   // ── Sprint C: Intelligence tools (sempre disponíveis) ──────────
 
   tools.push(
@@ -1691,6 +1707,15 @@ export async function executeTool(
               .join("\n"),
           ].join("\n"),
         };
+      }
+
+      case "shared_list_add": {
+        const list = typeof input.list === "string" ? input.list.trim() : "";
+        const kind = (LIST_KINDS as readonly string[]).includes(String(input.kind)) ? (input.kind as ListKind) : "outro";
+        const items = Array.isArray(input.items) ? input.items.filter((i): i is string => typeof i === "string" && i.trim().length > 0).slice(0, 100) : [];
+        if (!list || !items.length) return { ok: false, result: "list e items obrigatorios." };
+        const saved = await lumiAddToList(ctx.userId, list, kind, items);
+        return { ok: true, result: `Lista "${saved.title}" agora tem ${saved.open} itens abertos (+${items.length}). Link: /m/listas/${saved.id}` };
       }
 
       case "sleep_log": {

@@ -19,6 +19,7 @@ export const ALL_MODULES: readonly OrionModule[] = [
   { id: "sleep",    icon: "☽", label: "SLEEP",         sub: "Rotina · Qualidade · Relax",        cat: "wellness", hasReal: false },
   { id: "creative", icon: "✦", label: "CRIAÇÃO",       sub: "Ideias · Nomes · Conteúdo",         cat: "create",   hasReal: false },
   { id: "entert",   icon: "▷", label: "MÍDIA",         sub: "Filmes · Animes · Séries",          cat: "create",   hasReal: false },
+  { id: "lists",    icon: "☰", label: "LISTAS",        sub: "Mercado · Casa · Viagem",           cat: "core",     hasReal: true  },
   { id: "taste",    icon: "♪", label: "GOSTOS",        sub: "YouTube · Spotify · Insta",         cat: "create",   hasReal: true  },
   { id: "gaming",   icon: "▣", label: "GAMING",        sub: "Deals · Builds · Companion",        cat: "create",   hasReal: false },
   { id: "chef",     icon: "◍", label: "CHEF",          sub: "Receitas · Nutrição · Compras",     cat: "create",   hasReal: false },

@@ -202,6 +202,8 @@ model User {
   friendOf             Friendship[]          @relation("FriendshipFriend")
   tasteConsents        TasteConsent[]
   tasteItems           TasteItem[]
+  ownedLists           SharedList[]          @relation("SharedListOwner")
+  listMembers          SharedListMember[]
   preferences          UserPreference[]
   projects             Project[]
   modules              UserModule[]
@@ -1520,4 +1522,45 @@ model TasteItem {
   user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@index([userId, source])
+}
+
+// ── NEXUS · Listas compartilhadas com amigos (mercado, casa, viagem) ──
+
+model SharedList {
+  id        String             @id @default(cuid())
+  ownerId   String
+  title     String
+  kind      String             @default("outro") // mercado | casa | viagem | outro
+  createdAt DateTime           @default(now())
+  updatedAt DateTime           @updatedAt
+  owner     User               @relation("SharedListOwner", fields: [ownerId], references: [id], onDelete: Cascade)
+  members   SharedListMember[]
+  items     SharedListItem[]
+
+  @@index([ownerId])
+}
+
+model SharedListMember {
+  listId  String
+  userId  String
+  addedAt DateTime   @default(now())
+  list    SharedList @relation(fields: [listId], references: [id], onDelete: Cascade)
+  user    User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([listId, userId])
+  @@index([userId])
+}
+
+model SharedListItem {
+  id        String     @id @default(cuid())
+  listId    String
+  text      String
+  done      Boolean    @default(false)
+  addedById String
+  doneById  String?
+  createdAt DateTime   @default(now())
+  updatedAt DateTime   @updatedAt
+  list      SharedList @relation(fields: [listId], references: [id], onDelete: Cascade)
+
+  @@index([listId])
 }

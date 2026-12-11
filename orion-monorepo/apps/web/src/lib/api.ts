@@ -3,6 +3,9 @@ import type {
   ApiResponse,
   GameBoard,
   TasteItemInput,
+  ListDetail,
+  ListKind,
+  ListSummary,
   TasteOverview,
   TasteSource,
   GameOutcome,
@@ -781,6 +784,18 @@ export const api = {
   push: {
     vapidKey: () => request<{ publicKey: string | null }>("/user/push/vapid-key"),
     subscribe: (sub: { endpoint: string; keys: { p256dh: string; auth: string } }) => request<unknown>("/user/push/subscribe", { method: "POST", body: JSON.stringify(sub) }),
+  },
+  lists: {
+    all: () => request<ListSummary[]>("/m/lists"),
+    get: (id: string) => request<ListDetail>(`/m/lists/${encodeURIComponent(id)}`),
+    create: (title: string, kind: ListKind, items?: string[]) => request<ListDetail>("/m/lists", { method: "POST", body: JSON.stringify({ title, kind, items }) }),
+    remove: (id: string) => request<{ deleted: boolean }>(`/m/lists/${encodeURIComponent(id)}`, { method: "DELETE" }),
+    addItems: (id: string, items: string[]) => request<ListDetail>(`/m/lists/${encodeURIComponent(id)}/items`, { method: "POST", body: JSON.stringify({ items }) }),
+    setDone: (itemId: string, done: boolean) => request<ListDetail>(`/m/lists/items/${encodeURIComponent(itemId)}`, { method: "PATCH", body: JSON.stringify({ done }) }),
+    removeItem: (itemId: string) => request<ListDetail>(`/m/lists/items/${encodeURIComponent(itemId)}`, { method: "DELETE" }),
+    clearDone: (id: string) => request<ListDetail>(`/m/lists/${encodeURIComponent(id)}/clear-done`, { method: "POST" }),
+    addMember: (id: string, friendId: string) => request<ListDetail>(`/m/lists/${encodeURIComponent(id)}/members`, { method: "POST", body: JSON.stringify({ friendId }) }),
+    removeMember: (id: string, userId: string) => request<{ left: boolean }>(`/m/lists/${encodeURIComponent(id)}/members/${encodeURIComponent(userId)}`, { method: "DELETE" }),
   },
   taste: {
     overview: () => request<TasteOverview>("/m/taste"),
