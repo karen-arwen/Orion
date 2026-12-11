@@ -780,6 +780,7 @@ export const api = {
     undo: (id: string) => request<GameOutcome>(`/m/quest/quests/${id}/undo`, { method: "POST" }),
     nudges: () => request<{ on: boolean }>("/m/quest/nudges"),
     setNudges: (on: boolean) => request<{ on: boolean }>("/m/quest/nudges", { method: "POST", body: JSON.stringify({ on }) }),
+    weekly: () => request<import("@orion/types").WeeklyRecap>("/m/quest/weekly"),
   },
   push: {
     vapidKey: () => request<{ publicKey: string | null }>("/user/push/vapid-key"),

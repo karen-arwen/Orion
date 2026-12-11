@@ -146,3 +146,30 @@ export interface GameBoard {
   quests: GameQuest[];
   dungeon: GameDungeon;
 }
+
+// ── Resumo semanal da Lumi ───────────────────────────────────────
+
+export interface WeekStats {
+  from: string; // YYYY-MM-DD
+  to: string;
+  xp: number;
+  xpPrev: number;
+  quests: number;
+  /** 0..7 */
+  activeDays: number;
+  /** XP por dia, do mais antigo pro mais recente (7 posições). */
+  daily: number[];
+  topStat: StatKey | null;
+  weakStat: StatKey | null;
+  achievements: string[];
+  streak: number;
+  level: number;
+  rank: string;
+}
+
+export interface WeeklyRecap {
+  stats: WeekStats;
+  text: string;
+  /** "lumi" quando veio do modelo; "base" quando é o texto pronto. */
+  source: "lumi" | "base";
+}

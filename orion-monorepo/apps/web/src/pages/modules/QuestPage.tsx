@@ -10,6 +10,7 @@ import { RARITY_LABEL, STAT_META, STAT_ORDER, lumiLine } from "../../lib/game.js
 import { PALETTES, useThemeStore } from "../../stores/theme.store.js";
 import { CompanionCard } from "../../components/nexus/CompanionCard.js";
 import { LumiAsks } from "../../components/nexus/LumiAsks.js";
+import { WeeklyCard } from "../../components/nexus/WeeklyCard.js";
 import { DungeonCard, HunterAvatar, SkillTree, SocialPanel } from "../../components/nexus/GameExtras.js";
 import { ShareSheet } from "../../components/nexus/ShareCards.js";
 
@@ -45,6 +46,7 @@ export function QuestPage(): JSX.Element {
             <Quests quests={data.quests} profile={data.profile} />
             <LumiAsks />
             <CompanionCard />
+            <WeeklyCard />
             {data.dungeon && <DungeonCard dungeon={data.dungeon} />}
             <Stats stats={data.profile.stats} />
             {data.profile.hunterClass && <HunterAvatar profile={data.profile} />}
@@ -158,7 +160,7 @@ function RankBadge({ rank }: { rank: string }): JSX.Element {
 /** Atalhos para as seções da página. */
 function JumpNav(): JSX.Element {
   const items: Array<[string, string]> = [
-    ["#missoes", "Missões"], ["#dungeon", "Dungeon"], ["#avatar", "Avatar"],
+    ["#missoes", "Missões"], ["#semana", "Semana"], ["#dungeon", "Dungeon"], ["#avatar", "Avatar"],
     ["#arvore", "Árvore"], ["#conquistas", "Conquistas"], ["#amigos", "Amigos"],
   ];
   return (

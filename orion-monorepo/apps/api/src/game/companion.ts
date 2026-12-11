@@ -2,6 +2,7 @@ import { prisma } from "../db/prisma.js";
 import { redis } from "../db/redis.js";
 import { sendPushNotification } from "../modules/push.service.js";
 import { getProfile } from "./game.service.js";
+import { runWeeklyForUser } from "./weekly.js";
 
 /* ═══════════════════════════════════════════════════════════════════
    NEXUS · Lumi não abandona
@@ -137,7 +138,9 @@ export async function runCompanionForAll(): Promise<{ scanned: number; sent: num
   const users = await prisma.user.findMany({ select: { id: true, profile: { select: { timezone: true } } } });
   let sent = 0;
   for (const u of users) {
-    const r = await runCompanionForUser(u.id, u.profile?.timezone || "America/Sao_Paulo").catch((e) => {
+    const tz = u.profile?.timezone || "America/Sao_Paulo";
+    await runWeeklyForUser(u.id, tz).catch((e) => console.warn(`[weekly] ${u.id}:`, (e as Error).message));
+    const r = await runCompanionForUser(u.id, tz).catch((e) => {
       console.warn(`[companion] ${u.id}:`, (e as Error).message);
       return null;
     });

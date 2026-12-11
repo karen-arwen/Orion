@@ -4,6 +4,7 @@ import { ApiError } from "../../middleware/error.js";
 import { prisma } from "../../db/prisma.js";
 import { getBoard, getProfile, setQuestCompleted } from "../../game/game.service.js";
 import { SocialError, addFriend, getSocial, removeFriend } from "../../game/social.service.js";
+import { getWeeklyRecap } from "../../game/weekly.js";
 
 /* NEXUS · missões, XP, ranks. Toda resposta que mexe no jogo leva `game`
    (GameOutcome) no topo — o web usa isso para abrir a janela do Sistema. */
@@ -92,6 +93,14 @@ questRouter.delete("/friends/:id", async (req: Request, res: Response, next: Nex
     const userId = requireUser(req);
     await removeFriend(userId, idSchema.parse(req.params.id));
     res.json({ ok: true, data: { removed: true } });
+  } catch (err) { next(err); }
+});
+
+/** GET /v1/m/quest/weekly — resumo da semana da Lumi */
+questRouter.get("/weekly", async (req: Request, res: Response, next: NextFunction) => {
+  try {
+    const userId = requireUser(req);
+    res.json({ ok: true, data: await getWeeklyRecap(userId) });
   } catch (err) { next(err); }
 });
 
