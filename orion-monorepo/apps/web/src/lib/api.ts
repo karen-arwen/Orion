@@ -2,6 +2,9 @@ import { useGameStore } from "../stores/game.store.js";
 import type {
   ApiResponse,
   GameBoard,
+  TasteItemInput,
+  TasteOverview,
+  TasteSource,
   GameOutcome,
   GameProfile,
   GameSocial,
@@ -772,6 +775,14 @@ export const api = {
     removeFriend: (id: string) => request<{ removed: boolean }>(`/m/quest/friends/${encodeURIComponent(id)}`, { method: "DELETE" }),
     complete: (id: string) => request<GameOutcome>(`/m/quest/quests/${id}/complete`, { method: "POST" }),
     undo: (id: string) => request<GameOutcome>(`/m/quest/quests/${id}/undo`, { method: "POST" }),
+  },
+  taste: {
+    overview: () => request<TasteOverview>("/m/taste"),
+    enable: (s: TasteSource) => request<TasteOverview>(`/m/taste/${s}/enable`, { method: "POST" }),
+    importItems: (s: TasteSource, items: TasteItemInput[]) => request<TasteOverview>(`/m/taste/${s}/import`, { method: "POST", body: JSON.stringify({ items }) }),
+    sync: (s: TasteSource) => request<TasteOverview>(`/m/taste/${s}/sync`, { method: "POST" }),
+    remove: (s: TasteSource) => request<TasteOverview>(`/m/taste/${s}`, { method: "DELETE" }),
+    removeAll: () => request<TasteOverview>("/m/taste", { method: "DELETE" }),
   },
   routines: {
     list: () => request<Array<{ id: string; name: string; icon: string; description?: string; frequency: string; steps: Array<{ id: string; label: string; type: string; durationMin?: number }>; active: boolean; createdAt: string; totalXp: number }>>("/m/routines"),

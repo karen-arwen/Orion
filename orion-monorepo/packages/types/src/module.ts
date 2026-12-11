@@ -20,6 +20,7 @@ export type ModuleId =
   | "creative"
   | "entert"
   | "gaming"
+  | "taste"
   | "chef"
   | "travel"
   | "news"

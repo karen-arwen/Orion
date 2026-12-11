@@ -52,6 +52,7 @@ const TimelinePage = lazyNamed(() => import("./pages/TimelinePage.js"), "Timelin
 const AutonomyPage = lazyNamed(() => import("./pages/AutonomyPage.js"), "AutonomyPage");
 const BehavioralProfilePage = lazyNamed(() => import("./pages/BehavioralProfilePage.js"), "BehavioralProfilePage");
 const QuestPage = lazyNamed(() => import("./pages/modules/QuestPage.js"), "QuestPage");
+const TastePage = lazyNamed(() => import("./pages/modules/TastePage.js"), "TastePage");
 const RoutinePage = lazyNamed(() => import("./pages/modules/RoutinePage.js"), "RoutinePage");
 const JournalPage = lazyNamed(() => import("./pages/modules/JournalPage.js"), "JournalPage");
 const ProjectsPage = lazyNamed(() => import("./pages/modules/ProjectsPage.js"), "ProjectsPage");
@@ -184,6 +185,7 @@ export function App(): JSX.Element {
         <Route path="/timeline" element={<Authed><TimelinePage /></Authed>} />
         <Route path="/autonomy" element={<Authed><AutonomyPage /></Authed>} />
         <Route path="/m/quest" element={<Authed><QuestPage /></Authed>} />
+        <Route path="/m/gostos" element={<Authed><TastePage /></Authed>} />
         <Route path="/dashboard" element={<Authed><DashboardPage /></Authed>} />
         <Route path="/m/routines" element={<Authed><RoutinePage /></Authed>} />
         <Route path="/m/journal" element={<Authed><JournalPage /></Authed>} />

@@ -120,7 +120,7 @@ export function CommandPalette({ open, color, items, onClose }: CommandPalettePr
       media: "/m/media", gaming: "/m/gaming", chef: "/m/chef", travel: "/m/travel",
       news: "/m/news", social: "/m/social", shop: "/m/shop", lang: "/m/language",
       whatif: "/m/whatif", mindset: "/m/mindset", sec: "/m/security", dev: "/m/dev",
-      quest: "/m/quest",
+      quest: "/m/quest", taste: "/m/gostos",
     };
     const route = MODULE_ROUTE[module] ?? `/${module}`;
     window.history.pushState({}, "", route);
