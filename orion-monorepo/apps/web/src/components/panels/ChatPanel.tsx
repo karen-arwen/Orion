@@ -1,6 +1,6 @@
 import { SmartShortcuts } from "./SmartShortcuts.js";
 import { useEffect, useRef, useState, type ChangeEvent, type CSSProperties, type KeyboardEvent } from "react";
-import { Camera, Mic, MicOff, Paperclip, Send, Volume2, VolumeX, X } from "lucide-react";
+import { Camera, Loader2, Mic, MicOff, Paperclip, Send, Volume2, VolumeX, X } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import type { ChatMessage, UserProfile } from "@orion/types";
 import { ChatMsg } from "./ChatMsg.js";
@@ -9,6 +9,7 @@ import type { ActiveTool } from "../../stores/chat.store.js";
 import { QUICK_COMMANDS } from "../../lib/constants.js";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { api } from "../../lib/api.js";
+import { canRecord, markVoiceOff, speak, startRecording, stopSpeaking, transcribe, voiceStatus, type Recording } from "../../lib/voice.js";
 
 /* ─── Module mentions ─── */
 const MODULES = [
@@ -70,7 +71,16 @@ export function ChatPanel({
   const recognitionRef = useRef<SpeechRecognitionLike | null>(null);
   const lastSpokenRef  = useRef<string>("");
   const [listening, setListening]   = useState(false);
-  const [voiceReply, setVoiceReply] = useState(false);
+  const [voiceReply, setVoiceReplyState] = useState(() => {
+    try { return localStorage.getItem("nexus:voice-reply") === "1"; } catch { return false; }
+  });
+  const setVoiceReply = (fn: (v: boolean) => boolean): void => setVoiceReplyState((v) => {
+    const next = fn(v);
+    try { localStorage.setItem("nexus:voice-reply", next ? "1" : "0"); } catch { /* sem storage */ }
+    return next;
+  });
+  const recordingRef = useRef<Recording | null>(null);
+  const [transcribing, setTranscribing] = useState(false);
   const [showToast, setShowToast]   = useState<string | null>(null);
   const [attachedFile, setAttachedFile] = useState<{ name: string; base64: string; type: string } | null>(null);
   const [analyzingFile, setAnalyzingFile] = useState(false);
@@ -118,19 +128,14 @@ export function ChatPanel({
     if (!voiceReply) return;
     const last = [...messages].reverse().find(m => m.role === "assistant" && !m.loading);
     if (!last?.content || last.content === lastSpokenRef.current) return;
-    const synth = window.speechSynthesis;
-    if (!synth) return;
-    synth.cancel();
-    const utt = new SpeechSynthesisUtterance(last.content.replace(/[`*_#>-]/g, " "));
-    utt.lang = profile.language || "pt-BR";
-    utt.rate = 1.02; utt.pitch = 0.92;
     lastSpokenRef.current = last.content;
-    synth.speak(utt);
+    void speak(last.content, profile.language || "pt-BR");
   }, [messages, profile.language, voiceReply]);
 
   useEffect(() => () => {
     recognitionRef.current?.stop();
-    window.speechSynthesis?.cancel();
+    void recordingRef.current?.stop();
+    stopSpeaking();
   }, []);
 
   /* ── Input change — detect @ and / triggers ── */
@@ -192,7 +197,47 @@ export function ChatPanel({
     if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); onSend(); }
   };
 
-  const toggleDictation = (): void => {
+  /** Escuta pelo servidor (grava → transcreve). Com a voz ligada, já envia: modo conversa. */
+  const finishRecording = async (): Promise<void> => {
+    const r = recordingRef.current;
+    recordingRef.current = null;
+    setListening(false);
+    if (!r) return;
+    setTranscribing(true);
+    try {
+      const text = await transcribe(await r.stop());
+      if (!text) { showToastMsg("Não ouvi nada — tenta de novo?"); return; }
+      if (voiceReply) onSend(text);
+      else onInputChange(`${input}${input ? " " : ""}${text}`);
+    } catch {
+      // servidor sem voz: cai pro ditado do navegador na hora
+      markVoiceOff("stt");
+      showToastMsg("Fala de novo — vou usar o ditado do navegador.");
+      if (window.SpeechRecognition ?? window.webkitSpeechRecognition) browserDictation();
+    } finally { setTranscribing(false); }
+  };
+
+  const toggleDictation = (): void => { void toggleDictationAsync(); };
+
+  const toggleDictationAsync = async (): Promise<void> => {
+    if (transcribing) return;
+    if (recordingRef.current) { await finishRecording(); return; }
+    if (listening) { recognitionRef.current?.stop(); setListening(false); return; }
+    stopSpeaking();
+    const { stt } = await voiceStatus();
+    if (stt && canRecord()) {
+      try {
+        recordingRef.current = await startRecording(60_000, () => { void finishRecording(); });
+        setListening(true);
+      } catch {
+        showToastMsg("Libere o microfone para falar com a Lumi.");
+      }
+      return;
+    }
+    browserDictation();
+  };
+
+  const browserDictation = (): void => {
     const Ctor = window.SpeechRecognition ?? window.webkitSpeechRecognition;
     if (!Ctor) { onInputChange(`${input}${input ? "\n" : ""}Ditado por voz indisponível neste navegador.`); return; }
     if (listening) { recognitionRef.current?.stop(); setListening(false); return; }
@@ -452,10 +497,10 @@ export function ChatPanel({
               rows={1}
               style={{ flex: 1, background: "transparent", border: "none", color: "rgba(243,233,220,0.8)", fontSize: 13, resize: "none", fontFamily: "'Manrope', sans-serif", lineHeight: 1.5, minHeight: 22, maxHeight: 300, overflowY: "auto", outline: "none", overflowX: "hidden" }}
             />
-            <button title={listening ? "Parar" : "Ditar"} onClick={toggleDictation} type="button" style={{ ...iconBtn(listening), alignSelf: "flex-end", marginBottom: 1 }}>
-              {listening ? <MicOff size={16} /> : <Mic size={16} />}
+            <button title={transcribing ? "Entendendo…" : listening ? "Parar e enviar" : "Falar com a Lumi"} aria-label={listening ? "Parar gravação" : "Falar com a Lumi"} onClick={toggleDictation} type="button" disabled={transcribing} style={{ ...iconBtn(listening), alignSelf: "flex-end", marginBottom: 1, ...(listening ? { animation: "nx-breathe 1.4s ease-in-out infinite" } : {}) }}>
+              {transcribing ? <Loader2 size={16} style={{ animation: "spin 0.9s linear infinite" }} /> : listening ? <MicOff size={16} /> : <Mic size={16} />}
             </button>
-            <button title={voiceReply ? "Desligar voz" : "Ligar voz"} onClick={() => { if (voiceReply) window.speechSynthesis?.cancel(); setVoiceReply(v => !v); }} type="button" style={{ ...iconBtn(voiceReply), alignSelf: "flex-end", marginBottom: 1 }}>
+            <button title={voiceReply ? "Desligar voz da Lumi" : "Ligar voz da Lumi (modo conversa)"} onClick={() => { if (voiceReply) stopSpeaking(); setVoiceReply(v => !v); }} type="button" style={{ ...iconBtn(voiceReply), alignSelf: "flex-end", marginBottom: 1 }}>
               {voiceReply ? <Volume2 size={16} /> : <VolumeX size={16} />}
             </button>
             <button
