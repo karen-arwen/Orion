@@ -9,6 +9,7 @@ import { Medallion } from "../../components/nexus/SystemLayer.js";
 import { RARITY_LABEL, STAT_META, STAT_ORDER, lumiLine } from "../../lib/game.js";
 import { PALETTES, useThemeStore } from "../../stores/theme.store.js";
 import { CompanionCard } from "../../components/nexus/CompanionCard.js";
+import { LumiAsks } from "../../components/nexus/LumiAsks.js";
 import { DungeonCard, HunterAvatar, ShareCardButton, SkillTree, SocialPanel } from "../../components/nexus/GameExtras.js";
 
 /* ═══════════════════════════════════════════════════════════════════
@@ -41,6 +42,7 @@ export function QuestPage(): JSX.Element {
             <Hero profile={data.profile} />
             <JumpNav />
             <Quests quests={data.quests} profile={data.profile} />
+            <LumiAsks />
             <CompanionCard />
             {data.dungeon && <DungeonCard dungeon={data.dungeon} />}
             <Stats stats={data.profile.stats} />

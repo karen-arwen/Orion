@@ -89,7 +89,28 @@ export async function createDecision(userId: string, input: DecisionCreateInput)
       decidedAt: null,
     },
   });
+  // NEXUS: avisa no celular que a Lumi precisa do seu ok (só decisões novas).
+  if (item.createdAt.getTime() === item.updatedAt.getTime() && process.env.NODE_ENV !== "test") {
+    void notifyDecision(userId, item.id, data.title).catch(() => {});
+  }
   return toDecision(item);
+}
+
+async function notifyDecision(userId: string, id: string, title: string): Promise<void> {
+  const sub = await prisma.userPreference.findFirst({ where: { userId, key: "push_subscription" } });
+  if (!sub) return; // sem push: a decisão já aparece no app
+  const { redis } = await import("../db/redis.js");
+  const gate = `lumi:ask:${userId}`;
+  if (await redis.exists(gate)) return; // no máximo 1 aviso a cada 20 min
+  await redis.set(gate, "1", "EX", 20 * 60);
+  const { sendPushNotification } = await import("../modules/push.service.js");
+  await sendPushNotification(userId, {
+    title: "A Lumi precisa do seu ok",
+    body: title,
+    url: "/m/quest#pedidos",
+    tag: `lumi-ask-${id}`,
+    module: "decisions",
+  });
 }
 
 export async function syncDecisionsFromAlerts(userId: string): Promise<{ created: number; pending: number }> {
