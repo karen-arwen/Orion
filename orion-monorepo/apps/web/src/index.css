@@ -1,6 +1,108 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import 'tailwindcss';
+
+@theme {
+  --color-orion-bg: #1b1310;
+  --color-orion-surface: #241a15;
+  --color-orion-primary: #d4af6a;
+  --color-orion-secondary: #a8636e;
+  --color-orion-accent: #e0a458;
+  --color-orion-success: #96b280;
+  --color-orion-danger: #c8685c;
+  --color-orion-pink: #c77d8a;
+  --color-orion-muted: #8c7b6e;
+
+  --font-hud: 'Manrope', system-ui, sans-serif;
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-body: 'Manrope', system-ui, sans-serif;
+  --font-mono: 'Manrope', ui-monospace, monospace;
+
+  --shadow-glow: 0 0 16px rgba(212, 175, 106, 0.35);
+  --shadow-glow-purple: 0 0 16px rgba(168, 99, 110, 0.35);
+
+  --animate-spin: spin 30s linear infinite;
+  --animate-spinR: spinR 20s linear infinite;
+  --animate-blink: blink 0.8s infinite;
+  --animate-fadeUp: fadeUp 0.25s ease;
+  --animate-floatP: floatP 12s ease-in-out infinite alternate;
+  --animate-scanV: scanV 8s linear infinite;
+  --animate-ripple: ripple 2s ease-out infinite;
+
+  @keyframes spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+  @keyframes spinR {
+    to {
+      transform: rotate(-360deg);
+    }
+  }
+  @keyframes blink {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0;
+    }
+  }
+  @keyframes fadeUp {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  @keyframes floatP {
+    from {
+      transform: translateY(0);
+    }
+    to {
+      transform: translateY(-30px);
+    }
+  }
+  @keyframes scanV {
+    0% {
+      top: -1px;
+    }
+    100% {
+      top: 100%;
+    }
+  }
+  @keyframes ripple {
+    0% {
+      box-shadow: 0 0 0 0 currentColor;
+    }
+    70% {
+      box-shadow: 0 0 0 5px transparent;
+    }
+    100% {
+      box-shadow: 0 0 0 0 transparent;
+    }
+  }
+}
+
+/*
+  The default border color has changed to `currentcolor` in Tailwind CSS v4,
+  so we've added these compatibility styles to make sure everything still
+  looks the same as it did with Tailwind CSS v3.
+
+  If we ever want to remove these styles, we need to add an explicit border
+  color utility to any element that depends on these defaults.
+*/
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentcolor);
+  }
+}
+
 
 .onboarding-shell {
   min-height: 100vh;
