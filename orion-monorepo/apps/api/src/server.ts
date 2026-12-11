@@ -42,7 +42,7 @@ const captureRawBody = (req: Request, _res: Response, buf: Buffer): void => {
   req.rawBody = Buffer.from(buf);
 };
 
-app.use(express.json({ limit: "2mb", verify: captureRawBody }));
+app.use(express.json({ limit: "10mb", verify: captureRawBody })); // fotos/arquivos do chat (base64)
 app.use(express.urlencoded({ extended: true, verify: captureRawBody }));
 
 if (env.NODE_ENV === "development") {

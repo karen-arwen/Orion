@@ -1,6 +1,6 @@
 import { SmartShortcuts } from "./SmartShortcuts.js";
 import { useEffect, useRef, useState, type ChangeEvent, type CSSProperties, type KeyboardEvent } from "react";
-import { Mic, MicOff, Paperclip, Send, Volume2, VolumeX, X } from "lucide-react";
+import { Camera, Mic, MicOff, Paperclip, Send, Volume2, VolumeX, X } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import type { ChatMessage, UserProfile } from "@orion/types";
 import { ChatMsg } from "./ChatMsg.js";
@@ -66,6 +66,7 @@ export function ChatPanel({
   const chatEndRef     = useRef<HTMLDivElement | null>(null);
   const textareaRef    = useRef<HTMLTextAreaElement | null>(null);
   const fileInputRef   = useRef<HTMLInputElement | null>(null);
+  const cameraInputRef = useRef<HTMLInputElement | null>(null);
   const recognitionRef = useRef<SpeechRecognitionLike | null>(null);
   const lastSpokenRef  = useRef<string>("");
   const [listening, setListening]   = useState(false);
@@ -226,7 +227,7 @@ export function ChatPanel({
     "image/png", "image/jpeg", "image/gif", "image/webp",
     "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
   ];
-  const MAX_SIZE_MB = 8;
+  const MAX_SIZE_MB = 7; // fotos são reduzidas antes do envio, então não entram no limite
 
   function handleFileSelect(e: ChangeEvent<HTMLInputElement>): void {
     const file = e.target.files?.[0];
@@ -237,8 +238,17 @@ export function ChatPanel({
       showToastMsg("Tipo de arquivo não suportado");
       return;
     }
-    if (file.size > MAX_SIZE_MB * 1024 * 1024) {
+    if (!file.type.startsWith("image/") && file.size > MAX_SIZE_MB * 1024 * 1024) {
       showToastMsg(`Arquivo muito grande (máx ${MAX_SIZE_MB}MB)`);
+      return;
+    }
+    if (file.type.startsWith("image/") && file.type !== "image/gif") {
+      // Foto do celular: reduz para no máx. 1600px em JPEG (rápido e dentro do limite)
+      void shrinkImage(file).then((base64) => {
+        const name = file.name.replace(/\.[^.]+$/, "") + ".jpg";
+        setAttachedFile({ name, base64, type: "image/jpeg" });
+        showToastMsg(`📷 ${file.name} anexada — diga o que quer que eu faça`);
+      }).catch(() => showToastMsg("Não consegui ler a imagem"));
       return;
     }
     const reader = new FileReader();
@@ -258,10 +268,11 @@ export function ChatPanel({
     try {
       const prompt = input.trim() || "Analise este arquivo e me dê um resumo detalhado.";
       const result = await api.analyzeFile({ filename: attachedFile.name, content: attachedFile.base64, prompt });
-      const parts: string[] = [`[Arquivo: ${attachedFile.name}]`];
-      if (result.summary) parts.push(result.summary);
-      if (result.insights?.length) parts.push("Insights:\n" + result.insights.map((ins: string) => `• ${ins}`).join("\n"));
-      if (prompt !== "Analise este arquivo e me dê um resumo detalhado.") parts.push(`Pergunta: ${prompt}`);
+      const isImage = attachedFile.type.startsWith("image/");
+      const parts: string[] = [isImage ? `[Imagem: ${attachedFile.name}] — o que a visão viu:` : `[Arquivo: ${attachedFile.name}]`];
+      if (result.analysis) parts.push(result.analysis);
+      if (prompt !== "Analise este arquivo e me dê um resumo detalhado.") parts.push(`Pedido: ${prompt}`);
+      else if (isImage) parts.push("Pedido: me ajuda com isso (se fizer sentido, já crie as tarefas/lista/gasto).");
       const combined = parts.join("\n\n");
       setAttachedFile(null);
       onInputChange("");
@@ -409,6 +420,7 @@ export function ChatPanel({
             onChange={handleFileSelect}
             style={{ display: "none" }}
           />
+          <input ref={cameraInputRef} type="file" accept="image/*" capture="environment" onChange={handleFileSelect} style={{ display: "none" }} />
 
           <div style={{ display: "flex", gap: 9, alignItems: "flex-end", background: "rgba(243,233,220,0.02)", border: `1px solid ${attachedFile ? color + "40" : color + "20"}`, borderRadius: 11, padding: "9px 12px", transition: "border-color 0.2s" }}>
             {/* Paperclip */}
@@ -419,6 +431,16 @@ export function ChatPanel({
               style={{ ...iconBtn(Boolean(attachedFile)), flexShrink: 0, alignSelf: "flex-end", marginBottom: 1 }}
             >
               <Paperclip size={15} />
+            </button>
+            {/* Câmera (celular abre a câmera traseira) */}
+            <button
+              title="Tirar foto"
+              aria-label="Tirar foto"
+              onClick={() => cameraInputRef.current?.click()}
+              type="button"
+              style={{ ...iconBtn(false), flexShrink: 0, alignSelf: "flex-end", marginBottom: 1 }}
+            >
+              <Camera size={15} />
             </button>
 
             <textarea
@@ -479,4 +501,16 @@ declare global {
     SpeechRecognition?: new () => SpeechRecognitionLike;
     webkitSpeechRecognition?: new () => SpeechRecognitionLike;
   }
+}
+
+/** Reduz uma foto para no máximo 1600px (JPEG 0.82) e devolve o base64 sem prefixo. */
+async function shrinkImage(file: File, max = 1600): Promise<string> {
+  const bmp = await createImageBitmap(file);
+  const scale = Math.min(1, max / Math.max(bmp.width, bmp.height));
+  const canvas = document.createElement("canvas");
+  canvas.width = Math.round(bmp.width * scale);
+  canvas.height = Math.round(bmp.height * scale);
+  canvas.getContext("2d")!.drawImage(bmp, 0, 0, canvas.width, canvas.height);
+  bmp.close();
+  return canvas.toDataURL("image/jpeg", 0.82).split(",")[1] ?? "";
 }

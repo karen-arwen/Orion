@@ -340,7 +340,7 @@ export const api = {
   getChatHistory: (conversationId: string) =>
     request<{ id: string; messages: Array<{ id: string; role: string; content: string; createdAt: string }> }>("/chat/history", { params: { conversationId } }),
   analyzeFile: (input: { filename: string; content: string; prompt?: string }) =>
-    request<{ summary: string; insights: string[]; raw?: string }>("/chat/analyze-file", {
+    request<{ filename: string; fileType: string; analysis: string; truncated: boolean }>("/chat/analyze-file", {
       method: "POST",
       body: JSON.stringify(input),
     }),

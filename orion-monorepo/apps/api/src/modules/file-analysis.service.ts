@@ -22,7 +22,17 @@ const ANALYSIS_PROMPTS: Record<string, string> = {
   code: "Analise este codigo. Descreva: o que faz, qualidade, possiveis bugs, sugestoes de melhoria. Seja especifico.",
   pdf: "Este e o texto extraido de um PDF. Resuma o conteudo principal, pontos-chave e acao necessaria.",
   text: "Analise este documento. Resuma conteudo, pontos importantes e sugira proximos passos se aplicavel.",
-  image: "Descreva esta imagem em detalhe. Se for um screenshot, identifique o que esta na tela. Se for um documento, extraia o texto.",
+  image: [
+    "Você é a visão da Lumi (assistente pessoal). Responda em português do Brasil.",
+    "1) Diga em uma linha o que é a imagem: LISTA (compras/afazeres), NOTA FISCAL/RECIBO, QUADRO DE TAREFAS (kanban/post-its), RECEITA, PRINT DE TELA, DOCUMENTO ou OUTRO.",
+    "2) Extraia o conteúdo útil de forma estruturada:",
+    "   - lista/quadro: um item por linha com '- ' (no quadro, agrupe por coluna/status);",
+    "   - nota fiscal: estabelecimento, data, itens com valor e o TOTAL;",
+    "   - receita: ingredientes com quantidades e o modo de preparo em passos;",
+    "   - print/documento: o texto importante e o que ele pede.",
+    "3) Termine com 'Ações sugeridas:' e até 3 ações concretas que a Lumi pode fazer (ex.: criar tarefas, registrar gasto, salvar receita, criar lista).",
+    "Não invente o que não dá pra ler; marque como [ilegível].",
+  ].join("\n"),
 };
 
 function detectFileType(filename: string): string {
@@ -70,12 +80,12 @@ export async function analyzeFile(
 
     const msg = await anthropic.messages.create({
       model: "claude-haiku-4-5-20251001",
-      max_tokens: 1000,
+      max_tokens: 1500,
       messages: [{
         role: "user",
         content: [
           { type: "image", source: { type: "base64", media_type: mimeType, data: base64 } },
-          { type: "text", text: customPrompt ?? ANALYSIS_PROMPTS.image ?? "Descreva esta imagem." },
+          { type: "text", text: ANALYSIS_PROMPTS.image + (customPrompt ? `\n\nPedido do usuário: ${customPrompt}` : "") },
         ],
       }],
     });
