@@ -6,6 +6,7 @@ import { detectForAllUsers, expireOldAlerts } from "../alerts/detector.js";
 import { runCognitiveLoopForAll } from "../proactive/cognitive-loop.js";
 import type { CycleType } from "../proactive/cognitive-loop.js";
 import { runTriggerEngineForAll } from "../proactive/trigger-engine.js";
+import { runCompanionForAll } from "../game/companion.js";
 import { processRetryQueue } from "../decisions/retry-engine.js";
 
 interface AutomationJobData {
@@ -81,7 +82,13 @@ export function startWorkers(): void {
         if (result.fired > 0) {
           console.log(`[worker:cognitive] trigger_engine: scanned=${result.scanned} fired=${result.fired}`);
         }
-        return result;
+        // NEXUS: a Lumi chama de volta (missões, streak, "sumiu")
+        const companion = await runCompanionForAll().catch((e) => {
+          console.warn("[worker:cognitive] companion:", (e as Error).message);
+          return { scanned: 0, sent: 0 };
+        });
+        if (companion.sent > 0) console.log(`[worker:cognitive] companion: sent=${companion.sent}`);
+        return { ...result, companion };
       }
       return { skipped: true };
     },

@@ -775,6 +775,12 @@ export const api = {
     removeFriend: (id: string) => request<{ removed: boolean }>(`/m/quest/friends/${encodeURIComponent(id)}`, { method: "DELETE" }),
     complete: (id: string) => request<GameOutcome>(`/m/quest/quests/${id}/complete`, { method: "POST" }),
     undo: (id: string) => request<GameOutcome>(`/m/quest/quests/${id}/undo`, { method: "POST" }),
+    nudges: () => request<{ on: boolean }>("/m/quest/nudges"),
+    setNudges: (on: boolean) => request<{ on: boolean }>("/m/quest/nudges", { method: "POST", body: JSON.stringify({ on }) }),
+  },
+  push: {
+    vapidKey: () => request<{ publicKey: string | null }>("/user/push/vapid-key"),
+    subscribe: (sub: { endpoint: string; keys: { p256dh: string; auth: string } }) => request<unknown>("/user/push/subscribe", { method: "POST", body: JSON.stringify(sub) }),
   },
   taste: {
     overview: () => request<TasteOverview>("/m/taste"),

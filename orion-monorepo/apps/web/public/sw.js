@@ -45,14 +45,14 @@ self.addEventListener("push", (event) => {
   try {
     payload = event.data.json();
   } catch {
-    payload = { title: "O.R.I.O.N", body: event.data.text() };
+    payload = { title: "NEXUS", body: event.data.text() };
   }
 
   const options = {
     body: payload.body || "",
-    icon: "/orion.svg",
-    badge: "/orion.svg",
-    tag: payload.tag || "orion-notification",
+    icon: "/nexus-192.png",
+    badge: "/nexus-192.png",
+    tag: payload.tag || "nexus",
     renotify: payload.renotify ?? true,
     data: {
       url: payload.url || "/",
@@ -67,7 +67,7 @@ self.addEventListener("push", (event) => {
     timestamp: Date.now(),
   };
 
-  event.waitUntil(self.registration.showNotification(payload.title || "O.R.I.O.N", options));
+  event.waitUntil(self.registration.showNotification(payload.title || "NEXUS", options));
 });
 
 self.addEventListener("notificationclick", (event) => {
