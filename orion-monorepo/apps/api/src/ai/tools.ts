@@ -53,6 +53,8 @@ import { getNudges } from "../modules/social.service.js";
 import { getPersonalizedRecommendations, suggestMusic } from "../modules/content-recommendations.service.js";
 import { planTrip } from "../modules/travel.service.js";
 import { lumiAddToList, LIST_KINDS, type ListKind } from "../lists/lists.service.js";
+import { formatForecast, getForecast, getHolidays, getQuotes, lookupCep, normalizeQuotes } from "../integrations/public-apis.js";
+import { userToday } from "../game/tz.js";
 import {
   githubListRepos,
   githubListIssues,
@@ -918,6 +920,50 @@ export function getToolsForContext(ctx: ToolContext): ToolSchema[] {
     },
   });
 
+  // ── Plugins sem conta (APIs públicas) ──────────────────────────
+  tools.push(
+    {
+      name: "weather",
+      description:
+        "Clima agora e previsão de até 7 dias para uma cidade (Open-Meteo), com dicas práticas (guarda-chuva, casaco, protetor). Use quando o usuário perguntar do tempo, for sair, viajar ou planejar treino ao ar livre. Se ele não disser a cidade, use a do perfil/memória; se não souber, pergunte.",
+      input_schema: {
+        type: "object",
+        properties: {
+          city: { type: "string", description: "Cidade, ex: 'São Paulo', 'Florianópolis', 'Lisboa'." },
+          days: { type: "number", description: "Dias de previsão (1-7). Padrão 3." },
+        },
+        required: ["city"],
+      },
+    },
+    {
+      name: "money_quotes",
+      description: "Cotação atual em reais de moedas e cripto (dólar, euro, libra, bitcoin, ethereum…), com variação do dia. Use pra 'quanto tá o dólar', conversões e planejamento de viagem/compras.",
+      input_schema: {
+        type: "object",
+        properties: {
+          currencies: { type: "array", items: { type: "string" }, description: "Moedas, ex: ['dólar','euro','btc']. Vazio = USD, EUR e BTC." },
+        },
+      },
+    },
+    {
+      name: "holidays_br",
+      description: "Próximos feriados nacionais do Brasil, com dia da semana, quantos dias faltam e se dá ponte. Use pra planejar folgas, viagens e prazos.",
+      input_schema: {
+        type: "object",
+        properties: { limit: { type: "number", description: "Quantos feriados (padrão 5)." } },
+      },
+    },
+    {
+      name: "cep_lookup",
+      description: "Endereço (rua, bairro, cidade, UF) a partir de um CEP brasileiro.",
+      input_schema: {
+        type: "object",
+        properties: { cep: { type: "string", description: "CEP com ou sem traço." } },
+        required: ["cep"],
+      },
+    },
+  );
+
   // ── Sprint C: Intelligence tools (sempre disponíveis) ──────────
 
   tools.push(
@@ -1716,6 +1762,29 @@ export async function executeTool(
         if (!list || !items.length) return { ok: false, result: "list e items obrigatorios." };
         const saved = await lumiAddToList(ctx.userId, list, kind, items);
         return { ok: true, result: `Lista "${saved.title}" agora tem ${saved.open} itens abertos (+${items.length}). Link: /m/listas/${saved.id}` };
+      }
+
+      case "weather": {
+        const city = typeof input.city === "string" ? input.city.trim() : "";
+        if (!city) return { ok: false, result: "city obrigatório." };
+        const days = typeof input.days === "number" ? input.days : 3;
+        const f = await getForecast(city, days);
+        return f ? { ok: true, result: formatForecast(f) } : { ok: false, result: `Não achei a cidade "${city}".` };
+      }
+
+      case "money_quotes": {
+        const list = Array.isArray(input.currencies) ? input.currencies.filter((c): c is string => typeof c === "string") : [];
+        return { ok: true, result: await getQuotes(normalizeQuotes(list)) };
+      }
+
+      case "holidays_br": {
+        const limit = typeof input.limit === "number" ? Math.min(12, Math.max(1, Math.round(input.limit))) : 5;
+        return { ok: true, result: await getHolidays(await userToday(ctx.userId), limit) };
+      }
+
+      case "cep_lookup": {
+        const cep = typeof input.cep === "string" ? input.cep : "";
+        return { ok: true, result: await lookupCep(cep) };
       }
 
       case "sleep_log": {
