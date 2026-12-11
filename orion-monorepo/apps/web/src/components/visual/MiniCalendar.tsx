@@ -19,14 +19,14 @@ interface MiniCalendarProps {
 const WEEKDAYS = ["S", "T", "Q", "Q", "S", "S", "D"];
 
 const mono: CSSProperties = {
-  fontFamily: "'Share Tech Mono', monospace",
+  fontFamily: "'Manrope', monospace",
 };
 
 const label: CSSProperties = {
   fontSize: 9,
-  fontFamily: "'Share Tech Mono', monospace",
+  fontFamily: "'Manrope', monospace",
   letterSpacing: "0.08em",
-  color: "rgba(255,255,255,0.3)",
+  color: "rgba(243,233,220,0.3)",
   textTransform: "uppercase" as const,
 };
 
@@ -57,7 +57,7 @@ export function MiniCalendar({
       transition={{ duration: 0.3, delay: 0.2 }}
       style={{
         padding: "14px 16px",
-        background: "rgba(255,255,255,0.018)",
+        background: "rgba(243,233,220,0.018)",
         border: `1px solid ${color}18`,
         borderRadius: 10,
         marginBottom: 16,
@@ -69,7 +69,7 @@ export function MiniCalendar({
         <div style={{ ...label, fontSize: 8 }}>
           <span style={{ display: "inline-block", width: 5, height: 5, borderRadius: "50%", background: color, marginRight: 4, verticalAlign: "middle" }} />
           EVENTO
-          <span style={{ display: "inline-block", width: 5, height: 5, borderRadius: "50%", background: "#EF4444", marginLeft: 10, marginRight: 4, verticalAlign: "middle" }} />
+          <span style={{ display: "inline-block", width: 5, height: 5, borderRadius: "50%", background: "#C8685C", marginLeft: 10, marginRight: 4, verticalAlign: "middle" }} />
           DEADLINE
         </div>
       </div>
@@ -77,7 +77,7 @@ export function MiniCalendar({
       {/* Weekday headers */}
       <div style={{ display: "grid", gridTemplateColumns: "repeat(7, 1fr)", gap: 2, marginBottom: 4 }}>
         {WEEKDAYS.map((d, i) => (
-          <div key={`wh-${i}`} style={{ ...mono, fontSize: 8, color: "rgba(255,255,255,0.2)", textAlign: "center", padding: "2px 0" }}>
+          <div key={`wh-${i}`} style={{ ...mono, fontSize: 8, color: "rgba(243,233,220,0.2)", textAlign: "center", padding: "2px 0" }}>
             {d}
           </div>
         ))}
@@ -107,8 +107,8 @@ export function MiniCalendar({
                 color: isToday
                   ? color
                   : isPast
-                    ? "rgba(255,255,255,0.15)"
-                    : "rgba(255,255,255,0.45)",
+                    ? "rgba(243,233,220,0.15)"
+                    : "rgba(243,233,220,0.45)",
                 fontWeight: isToday ? 700 : 400,
                 background: isToday ? `${color}12` : "transparent",
                 borderRadius: 4,
@@ -131,7 +131,7 @@ export function MiniCalendar({
                     <div style={{ width: 3, height: 3, borderRadius: "50%", background: color }} />
                   )}
                   {hasDeadline && (
-                    <div style={{ width: 3, height: 3, borderRadius: "50%", background: "#EF4444" }} />
+                    <div style={{ width: 3, height: 3, borderRadius: "50%", background: "#C8685C" }} />
                   )}
                 </div>
               )}

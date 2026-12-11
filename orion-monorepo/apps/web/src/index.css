@@ -4,9 +4,9 @@
 
 .onboarding-shell {
   min-height: 100vh;
-  background: linear-gradient(135deg, #030509 0%, #050810 50%, #030509 100%);
-  color: #fff;
-  font-family: "Rajdhani", sans-serif;
+  background: linear-gradient(135deg, #1B1310 0%, #1F1612 50%, #1B1310 100%);
+  color: #F3E9DC;
+  font-family: "Manrope", sans-serif;
   position: relative;
   display: flex;
   flex-direction: column;
@@ -23,7 +23,7 @@
 
 .onboarding-user {
   margin-left: auto;
-  color: rgba(255, 255, 255, 0.46);
+  color: rgba(243,233,220, 0.46);
   font-size: 12px;
 }
 
@@ -32,7 +32,7 @@
   z-index: 5;
   height: 2px;
   margin: 0 32px 24px;
-  background: rgba(255, 255, 255, 0.06);
+  background: rgba(243,233,220, 0.06);
   overflow: hidden;
   border-radius: 99px;
 }
@@ -40,8 +40,8 @@
 .onboarding-progress i {
   display: block;
   height: 100%;
-  background: #00d4ff;
-  box-shadow: 0 0 10px rgba(0, 212, 255, 0.75);
+  background: #D4AF6A;
+  box-shadow: 0 0 10px rgba(212,175,106, 0.75);
   transition: width 0.35s ease;
 }
 
@@ -55,23 +55,23 @@
 }
 
 .onboarding-panel {
-  border: 1px solid rgba(0, 212, 255, 0.16);
+  border: 1px solid rgba(212,175,106, 0.16);
   border-radius: 8px;
-  background: rgba(255, 255, 255, 0.018);
+  background: rgba(243,233,220, 0.018);
   padding: 22px;
-  box-shadow: inset 0 0 36px rgba(0, 212, 255, 0.025);
+  box-shadow: inset 0 0 36px rgba(212,175,106, 0.025);
 }
 
 .onboarding-panel h2 {
-  color: #00d4ff;
+  color: #D4AF6A;
   font-size: 28px;
   line-height: 1.05;
   margin: 0 0 7px;
-  text-shadow: 0 0 14px rgba(0, 212, 255, 0.35);
+  text-shadow: 0 0 14px rgba(212,175,106, 0.35);
 }
 
 .onboarding-panel p {
-  color: rgba(255, 255, 255, 0.5);
+  color: rgba(243,233,220, 0.5);
   font-size: 13px;
   margin: 0 0 20px;
 }
@@ -84,15 +84,15 @@
 .onboarding-mode,
 .onboarding-focus,
 .onboarding-choice-group button {
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(243,233,220, 0.08);
   border-radius: 8px;
-  background: rgba(255, 255, 255, 0.018);
-  color: rgba(255, 255, 255, 0.74);
+  background: rgba(243,233,220, 0.018);
+  color: rgba(243,233,220, 0.74);
   cursor: pointer;
 }
 
 .onboarding-mode {
-  border-left: 3px solid #00d4ff;
+  border-left: 3px solid #D4AF6A;
   padding: 15px;
   text-align: left;
 }
@@ -100,15 +100,15 @@
 .onboarding-mode.active,
 .onboarding-focus.active,
 .onboarding-choice-group button.active {
-  border-color: rgba(0, 212, 255, 0.7);
-  background: rgba(0, 212, 255, 0.09);
+  border-color: rgba(212,175,106, 0.7);
+  background: rgba(212,175,106, 0.09);
 }
 
 .onboarding-mode strong {
   display: block;
   margin-top: 5px;
   font-size: 13px;
-  color: rgba(255, 255, 255, 0.82);
+  color: rgba(243,233,220, 0.82);
 }
 
 .onboarding-focus-grid,
@@ -128,7 +128,7 @@
 }
 
 .onboarding-focus > span {
-  color: #00d4ff;
+  color: #D4AF6A;
   font-size: 22px;
   width: 28px;
   text-align: center;
@@ -137,7 +137,7 @@
 .onboarding-focus strong,
 .onboarding-choice-group strong {
   display: block;
-  color: rgba(255, 255, 255, 0.82);
+  color: rgba(243,233,220, 0.82);
   font-size: 13px;
   text-transform: uppercase;
 }
@@ -145,7 +145,7 @@
 .onboarding-focus small,
 .onboarding-choice-group small {
   display: block;
-  color: rgba(255, 255, 255, 0.42);
+  color: rgba(243,233,220, 0.42);
   font-size: 11px;
   margin-top: 3px;
 }
@@ -158,7 +158,7 @@
 .onboarding-choice-group > span,
 .onboarding-field > span,
 .onboarding-chip-block > span {
-  color: #00d4ff;
+  color: #D4AF6A;
   font-size: 10px;
   margin-bottom: 2px;
 }
@@ -177,10 +177,10 @@
 .onboarding-field input,
 .onboarding-field textarea {
   width: 100%;
-  border: 1px solid rgba(0, 212, 255, 0.22);
+  border: 1px solid rgba(212,175,106, 0.22);
   border-radius: 7px;
-  background: rgba(255, 255, 255, 0.02);
-  color: #fff;
+  background: rgba(243,233,220, 0.02);
+  color: #F3E9DC;
   padding: 11px 12px;
   outline: none;
   resize: vertical;
@@ -198,20 +198,20 @@
 }
 
 .onboarding-chip-block button {
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(243,233,220, 0.1);
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.015);
-  color: rgba(255, 255, 255, 0.52);
+  background: rgba(243,233,220, 0.015);
+  color: rgba(243,233,220, 0.52);
   padding: 6px 10px;
-  font-family: "Share Tech Mono", monospace;
+  font-family: "Manrope", monospace;
   font-size: 9px;
   cursor: pointer;
 }
 
 .onboarding-chip-block button.active {
-  color: #00d4ff;
-  border-color: rgba(0, 212, 255, 0.6);
-  background: rgba(0, 212, 255, 0.1);
+  color: #D4AF6A;
+  border-color: rgba(212,175,106, 0.6);
+  background: rgba(212,175,106, 0.1);
 }
 
 .onboarding-footer {
@@ -226,21 +226,21 @@
 }
 
 .onboarding-next {
-  color: #00d4ff !important;
-  border-color: rgba(0, 212, 255, 0.55) !important;
-  background: rgba(0, 212, 255, 0.1) !important;
+  color: #D4AF6A !important;
+  border-color: rgba(212,175,106, 0.55) !important;
+  background: rgba(212,175,106, 0.1) !important;
 }
 
 .integration-capabilities {
   margin-top: 26px;
   padding: 18px;
-  border: 1px solid rgba(0, 212, 255, 0.16);
+  border: 1px solid rgba(212,175,106, 0.16);
   border-radius: 12px;
-  background: rgba(255, 255, 255, 0.014);
+  background: rgba(243,233,220, 0.014);
 }
 
 .integration-capabilities p {
-  color: rgba(255, 255, 255, 0.42);
+  color: rgba(243,233,220, 0.42);
   font-size: 12px;
   line-height: 1.45;
   margin-top: 5px;
@@ -253,9 +253,9 @@
 }
 
 .capability-card {
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(243,233,220, 0.06);
   border-radius: 10px;
-  background: rgba(255, 255, 255, 0.012);
+  background: rgba(243,233,220, 0.012);
   padding: 12px;
   min-width: 0;
 }
@@ -269,7 +269,7 @@
 
 .capability-card strong {
   display: block;
-  color: rgba(255, 255, 255, 0.82);
+  color: rgba(243,233,220, 0.82);
   font-size: 13px;
   margin-top: 4px;
 }
@@ -282,16 +282,16 @@
 }
 
 .capability-actions span {
-  border: 1px solid rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(243,233,220, 0.07);
   border-radius: 999px;
   padding: 3px 7px;
-  color: rgba(255, 255, 255, 0.48);
+  color: rgba(243,233,220, 0.48);
   font-size: 10px;
 }
 
 .capability-card small {
   display: block;
-  color: rgba(255, 255, 255, 0.28);
+  color: rgba(243,233,220, 0.28);
   font-size: 10px;
   margin-top: 10px;
 }
@@ -311,7 +311,7 @@
 }
 
 .memory-type-strip button {
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(243,233,220, 0.08);
   border-radius: 6px;
   padding: 7px 9px;
   font-size: 8px;
@@ -331,9 +331,9 @@
 }
 
 .memory-row {
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(243,233,220, 0.08);
   border-radius: 8px;
-  background: rgba(255, 255, 255, 0.018);
+  background: rgba(243,233,220, 0.018);
   padding: 12px;
 }
 
@@ -353,36 +353,36 @@
 }
 
 .memory-row-head span {
-  color: rgba(255, 255, 255, 0.28);
+  color: rgba(243,233,220, 0.28);
   font-size: 10px;
 }
 
 .memory-row p {
-  color: rgba(255, 255, 255, 0.62);
+  color: rgba(243,233,220, 0.62);
   font-size: 12px;
   line-height: 1.45;
   margin: 0 0 10px;
 }
 
 .memory-icon-button {
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(243,233,220, 0.08);
   border-radius: 5px;
-  background: rgba(255, 255, 255, 0.02);
-  color: rgba(255, 255, 255, 0.38);
-  font-family: "Share Tech Mono", monospace;
+  background: rgba(243,233,220, 0.02);
+  color: rgba(243,233,220, 0.38);
+  font-family: "Manrope", monospace;
   font-size: 8px;
   padding: 5px 7px;
   cursor: pointer;
 }
 
 .memory-icon-button:hover {
-  color: #00d4ff;
-  border-color: rgba(0, 212, 255, 0.45);
+  color: #D4AF6A;
+  border-color: rgba(212,175,106, 0.45);
 }
 
 .memory-icon-button.danger:hover {
-  color: #ef4444;
-  border-color: rgba(239, 68, 68, 0.45);
+  color: #C8685C;
+  border-color: rgba(200,104,92, 0.45);
 }
 
 .memory-weight {
@@ -393,12 +393,12 @@
 }
 
 .memory-weight span {
-  color: rgba(255, 255, 255, 0.26);
+  color: rgba(243,233,220, 0.26);
   font-size: 10px;
 }
 
 .memory-weight input {
-  accent-color: #00d4ff;
+  accent-color: #D4AF6A;
 }
 
 .memory-edit-box {
@@ -416,18 +416,18 @@
   display: grid;
   gap: 8px;
   padding: 16px;
-  border: 1px dashed rgba(255, 255, 255, 0.14);
+  border: 1px dashed rgba(243,233,220, 0.14);
   border-radius: 8px;
-  background: rgba(255, 255, 255, 0.012);
+  background: rgba(243,233,220, 0.012);
 }
 
 .memory-empty strong {
-  color: rgba(255, 255, 255, 0.72);
+  color: rgba(243,233,220, 0.72);
   font-size: 13px;
 }
 
 .memory-empty span {
-  color: rgba(255, 255, 255, 0.36);
+  color: rgba(243,233,220, 0.36);
   font-size: 11px;
 }
 
@@ -439,10 +439,10 @@
 }
 
 .finance-metric {
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(243,233,220, 0.08);
   border-radius: 8px;
   padding: 14px;
-  background: rgba(255, 255, 255, 0.016);
+  background: rgba(243,233,220, 0.016);
 }
 
 .finance-metric span {
@@ -453,7 +453,7 @@
 
 .finance-metric strong {
   display: block;
-  font-family: "Share Tech Mono", monospace;
+  font-family: "Manrope", monospace;
   font-size: 20px;
   overflow-wrap: anywhere;
 }
@@ -480,21 +480,21 @@
   justify-content: space-between;
   gap: 12px;
   padding: 9px 0;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  border-bottom: 1px solid rgba(243,233,220, 0.05);
 }
 
 .finance-row span,
 .finance-goal span,
 .finance-category span {
-  color: rgba(255, 255, 255, 0.58);
+  color: rgba(243,233,220, 0.58);
   font-size: 12px;
 }
 
 .finance-row strong,
 .finance-goal strong,
 .finance-category strong {
-  color: rgba(255, 255, 255, 0.78);
-  font-family: "Share Tech Mono", monospace;
+  color: rgba(243,233,220, 0.78);
+  font-family: "Manrope", monospace;
   font-size: 11px;
 }
 
@@ -502,7 +502,7 @@
   display: grid;
   gap: 7px;
   padding: 10px 0;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  border-bottom: 1px solid rgba(243,233,220, 0.05);
 }
 
 .finance-goal > div:first-child,
@@ -515,7 +515,7 @@
 .finance-progress {
   height: 4px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.06);
+  background: rgba(243,233,220, 0.06);
   overflow: hidden;
 }
 
@@ -523,7 +523,7 @@
   display: block;
   height: 100%;
   border-radius: inherit;
-  background: linear-gradient(90deg, #f59e0b, #00d4ff);
+  background: linear-gradient(90deg, #E0A458, #D4AF6A);
 }
 
 .finance-category-grid {
@@ -537,9 +537,9 @@
   display: grid;
   gap: 7px;
   padding: 10px;
-  border: 1px solid rgba(245, 158, 11, 0.18);
+  border: 1px solid rgba(224,164,88, 0.18);
   border-radius: 8px;
-  background: rgba(245, 158, 11, 0.035);
+  background: rgba(224,164,88, 0.035);
 }
 
 .finance-transactions {
@@ -589,9 +589,9 @@
   #root {
     height: 100%;
     overflow: auto;
-    background: #030509;
-    color: #fff;
-    font-family: "Rajdhani", sans-serif;
+    background: #1B1310;
+    color: #F3E9DC;
+    font-family: "Manrope", sans-serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
@@ -604,13 +604,13 @@
     background: transparent;
   }
   ::-webkit-scrollbar-thumb {
-    background: rgba(0, 212, 255, 0.25);
+    background: rgba(212,175,106, 0.25);
     border-radius: 2px;
   }
 
   textarea {
     outline: none;
-    caret-color: #00d4ff;
+    caret-color: #D4AF6A;
   }
 
   button {
@@ -623,7 +623,7 @@
     text-shadow: 0 0 12px currentColor;
   }
   .hud-label {
-    font-family: "Share Tech Mono", monospace;
+    font-family: "Manrope", monospace;
     letter-spacing: 0.15em;
     font-weight: 700;
     text-transform: uppercase;
@@ -657,24 +657,24 @@
   .orion-input {
     width: 100%;
     padding: 8px 10px;
-    background: rgba(255, 255, 255, 0.025);
-    border: 1px solid rgba(255, 255, 255, 0.09);
+    background: rgba(243,233,220, 0.025);
+    border: 1px solid rgba(243,233,220, 0.09);
     border-radius: 6px;
-    color: rgba(255, 255, 255, 0.88);
+    color: rgba(243,233,220, 0.88);
     font-size: 13px;
-    font-family: "Rajdhani", sans-serif;
+    font-family: "Manrope", sans-serif;
     outline: none;
   }
 
   .orion-command,
   .orion-link-button {
     padding: 8px 12px;
-    background: rgba(236, 72, 153, 0.16);
-    border: 1px solid rgba(236, 72, 153, 0.45);
-    color: #ec4899;
+    background: rgba(199,125,138, 0.16);
+    border: 1px solid rgba(199,125,138, 0.45);
+    color: #C77D8A;
     border-radius: 6px;
     cursor: pointer;
-    font-family: "Share Tech Mono", monospace;
+    font-family: "Manrope", monospace;
     font-size: 9px;
     letter-spacing: 0.12em;
     text-decoration: none;
@@ -690,8 +690,8 @@
 
   .dash-section {
     padding: 18px;
-    background: rgba(255, 255, 255, 0.012);
-    border: 1px solid rgba(255, 255, 255, 0.04);
+    background: rgba(243,233,220, 0.012);
+    border: 1px solid rgba(243,233,220, 0.04);
     border-radius: 10px;
     margin-bottom: 14px;
   }
@@ -750,15 +750,15 @@
   }
 
   .module-mini-card {
-    border: 1px solid rgba(0, 212, 255, 0.16);
+    border: 1px solid rgba(212,175,106, 0.16);
     border-radius: 8px;
-    background: rgba(255, 255, 255, 0.018);
+    background: rgba(243,233,220, 0.018);
     padding: 12px;
     min-width: 0;
   }
 
   .module-mini-card p {
-    color: rgba(255, 255, 255, 0.64);
+    color: rgba(243,233,220, 0.64);
     font-size: 12px;
     line-height: 1.5;
     margin: 8px 0 0;
@@ -766,7 +766,7 @@
 
   .module-mini-card span {
     display: block;
-    color: rgba(255, 255, 255, 0.42);
+    color: rgba(243,233,220, 0.42);
     font-size: 11px;
     line-height: 1.45;
     margin-top: 8px;
@@ -786,7 +786,7 @@
 
   .orion-action-card {
     text-align: left;
-    border: 1px solid rgba(0, 212, 255, 0.24);
+    border: 1px solid rgba(212,175,106, 0.24);
     border-radius: 8px;
     padding: 10px;
     cursor: pointer;
@@ -797,13 +797,13 @@
   }
 
   .orion-action-card span:not(.hud-label) {
-    color: rgba(255, 255, 255, 0.58);
+    color: rgba(243,233,220, 0.58);
     font-size: 11px;
     line-height: 1.35;
   }
 
   .orion-action-card strong {
-    font-family: "Share Tech Mono", monospace;
+    font-family: "Manrope", monospace;
     font-size: 8px;
     letter-spacing: 0.14em;
     margin-top: 2px;
@@ -813,10 +813,10 @@
     width: 30px;
     height: 30px;
     border-radius: 7px;
-    background: rgba(255, 255, 255, 0.018);
-    border: 1px solid rgba(0, 212, 255, 0.2);
+    background: rgba(243,233,220, 0.018);
+    border: 1px solid rgba(212,175,106, 0.2);
     cursor: pointer;
-    font-family: "Share Tech Mono", monospace;
+    font-family: "Manrope", monospace;
     font-size: 10px;
     display: grid;
     place-items: center;
@@ -838,9 +838,9 @@
     width: min(720px, calc(100vw - 28px));
     max-height: min(680px, calc(100vh - 120px));
     overflow: hidden;
-    border: 1px solid rgba(0, 212, 255, 0.28);
+    border: 1px solid rgba(212,175,106, 0.28);
     border-radius: 12px;
-    background: rgba(3, 5, 9, 0.96);
+    background: rgba(27,19,16, 0.96);
     box-shadow: 0 24px 80px rgba(0, 0, 0, 0.45);
   }
 
@@ -849,12 +849,12 @@
     justify-content: space-between;
     align-items: center;
     padding: 12px 14px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    border-bottom: 1px solid rgba(243,233,220, 0.05);
   }
 
   .command-palette-header span:last-child,
   .command-empty {
-    color: rgba(255, 255, 255, 0.28);
+    color: rgba(243,233,220, 0.28);
     font-size: 11px;
   }
 
@@ -862,9 +862,9 @@
     width: 100%;
     padding: 16px 18px;
     border: 0;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-    background: rgba(255, 255, 255, 0.025);
-    color: rgba(255, 255, 255, 0.86);
+    border-bottom: 1px solid rgba(243,233,220, 0.06);
+    background: rgba(243,233,220, 0.025);
+    color: rgba(243,233,220, 0.86);
     font-size: 18px;
     outline: none;
   }
@@ -883,19 +883,19 @@
     text-align: left;
     padding: 10px;
     margin-bottom: 6px;
-    border: 1px solid rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(243,233,220, 0.05);
     border-radius: 8px;
     cursor: pointer;
   }
 
   .command-palette-item strong {
-    color: rgba(255, 255, 255, 0.82);
+    color: rgba(243,233,220, 0.82);
     font-size: 13px;
   }
 
   .command-palette-item small {
     grid-column: 2;
-    color: rgba(255, 255, 255, 0.42);
+    color: rgba(243,233,220, 0.42);
     font-size: 11px;
   }
 
@@ -909,8 +909,8 @@
     width: min(430px, 100vw);
     height: 100vh;
     overflow: hidden;
-    border-left: 1px solid rgba(0, 212, 255, 0.28);
-    background: rgba(3, 5, 9, 0.97);
+    border-left: 1px solid rgba(212,175,106, 0.28);
+    background: rgba(27,19,16, 0.97);
     box-shadow: -24px 0 80px rgba(0, 0, 0, 0.45);
     display: flex;
     flex-direction: column;
@@ -922,12 +922,12 @@
     justify-content: space-between;
     gap: 12px;
     padding: 18px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    border-bottom: 1px solid rgba(243,233,220, 0.05);
   }
 
   .notification-header p,
   .notification-empty p {
-    color: rgba(255, 255, 255, 0.42);
+    color: rgba(243,233,220, 0.42);
     font-size: 12px;
     margin-top: 6px;
     line-height: 1.45;
@@ -938,19 +938,19 @@
     grid-template-columns: 1fr 1fr;
     gap: 10px;
     padding: 12px 18px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+    border-bottom: 1px solid rgba(243,233,220, 0.04);
   }
 
   .notification-summary div {
-    border: 1px solid rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(243,233,220, 0.05);
     border-radius: 8px;
-    background: rgba(255, 255, 255, 0.014);
+    background: rgba(243,233,220, 0.014);
     padding: 10px;
   }
 
   .notification-summary strong {
     display: block;
-    color: rgba(255, 255, 255, 0.76);
+    color: rgba(243,233,220, 0.76);
     font-size: 13px;
     margin-top: 5px;
   }
@@ -962,16 +962,16 @@
 
   .notification-scan-result {
     padding: 8px 18px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.04);
-    color: rgba(255, 255, 255, 0.42);
+    border-bottom: 1px solid rgba(243,233,220, 0.04);
+    color: rgba(243,233,220, 0.42);
     font-size: 11px;
    }
 
   .notification-empty {
-    border: 1px solid rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(243,233,220, 0.05);
     border-radius: 10px;
     padding: 18px;
-    background: rgba(255, 255, 255, 0.014);
+    background: rgba(243,233,220, 0.014);
   }
 
   .autonomy-center {
@@ -983,9 +983,9 @@
 
   .autonomy-score,
   .autonomy-metric {
-    border: 1px solid rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(243,233,220, 0.06);
     border-radius: 10px;
-    background: rgba(255, 255, 255, 0.014);
+    background: rgba(243,233,220, 0.014);
     padding: 13px;
     min-width: 0;
   }
@@ -993,28 +993,28 @@
   .autonomy-score strong,
   .autonomy-metric strong {
     display: block;
-    font-family: "Share Tech Mono", monospace;
+    font-family: "Manrope", monospace;
     font-size: 28px;
     line-height: 1;
     margin-top: 8px;
   }
 
   .autonomy-metric strong {
-    color: rgba(255, 255, 255, 0.82);
+    color: rgba(243,233,220, 0.82);
   }
 
   .autonomy-score small,
   .autonomy-metric small {
     display: block;
-    color: rgba(255, 255, 255, 0.42);
+    color: rgba(243,233,220, 0.42);
     font-size: 11px;
     margin-top: 8px;
   }
 
   .autonomy-recent {
-    border: 1px solid rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(243,233,220, 0.05);
     border-radius: 10px;
-    background: rgba(255, 255, 255, 0.012);
+    background: rgba(243,233,220, 0.012);
     padding: 12px;
     margin-bottom: 14px;
   }
@@ -1031,7 +1031,7 @@
     gap: 8px;
     align-items: flex-start;
     min-width: 0;
-    border: 1px solid rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(243,233,220, 0.04);
     border-radius: 8px;
     padding: 9px;
   }
@@ -1046,22 +1046,22 @@
 
   .autonomy-log strong {
     display: block;
-    color: rgba(255, 255, 255, 0.74);
+    color: rgba(243,233,220, 0.74);
     font-size: 12px;
     line-height: 1.2;
   }
 
   .autonomy-log small {
     display: block;
-    color: rgba(255, 255, 255, 0.36);
+    color: rgba(243,233,220, 0.36);
     font-size: 10px;
     margin-top: 4px;
   }
 
   .decision-inbox {
-    border: 1px solid rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(243,233,220, 0.05);
     border-radius: 10px;
-    background: rgba(255, 255, 255, 0.012);
+    background: rgba(243,233,220, 0.012);
     padding: 12px;
     margin-bottom: 14px;
   }
@@ -1076,7 +1076,7 @@
 
   .decision-inbox-head p,
   .decision-empty {
-    color: rgba(255, 255, 255, 0.42);
+    color: rgba(243,233,220, 0.42);
     font-size: 11px;
     line-height: 1.45;
     margin-top: 5px;
@@ -1091,21 +1091,21 @@
     display: grid;
     grid-template-columns: 1fr auto;
     gap: 12px;
-    border: 1px solid rgba(0, 212, 255, 0.22);
+    border: 1px solid rgba(212,175,106, 0.22);
     border-radius: 8px;
     padding: 11px;
-    background: rgba(255, 255, 255, 0.014);
+    background: rgba(243,233,220, 0.014);
   }
 
   .decision-card strong {
     display: block;
-    color: rgba(255, 255, 255, 0.8);
+    color: rgba(243,233,220, 0.8);
     font-size: 13px;
     margin-top: 4px;
   }
 
   .decision-card p {
-    color: rgba(255, 255, 255, 0.56);
+    color: rgba(243,233,220, 0.56);
     font-size: 12px;
     line-height: 1.45;
     margin-top: 6px;
@@ -1113,7 +1113,7 @@
 
   .decision-card small {
     display: block;
-    color: rgba(255, 255, 255, 0.34);
+    color: rgba(243,233,220, 0.34);
     font-size: 10px;
     line-height: 1.35;
     margin-top: 7px;
@@ -1135,8 +1135,8 @@
 
 .notification-decision {
   background:
-    linear-gradient(135deg, rgba(0, 212, 255, 0.06), rgba(124, 58, 237, 0.035)),
-    rgba(255, 255, 255, 0.014);
+    linear-gradient(135deg, rgba(212,175,106, 0.06), rgba(168,99,110, 0.035)),
+    rgba(243,233,220, 0.014);
 }
 
 .external-preview {
@@ -1144,22 +1144,22 @@
   gap: 6px;
   margin-top: 9px;
   padding: 9px;
-  border: 1px solid rgba(245, 158, 11, 0.18);
+  border: 1px solid rgba(224,164,88, 0.18);
   border-radius: 7px;
-  background: rgba(245, 158, 11, 0.045);
+  background: rgba(224,164,88, 0.045);
 }
 
 .external-preview span {
-  color: rgba(255, 255, 255, 0.5);
-  font-family: "Share Tech Mono", monospace;
+  color: rgba(243,233,220, 0.5);
+  font-family: "Manrope", monospace;
   font-size: 9px;
   text-transform: uppercase;
 }
 
 .external-preview pre {
   white-space: pre-wrap;
-  color: rgba(255, 255, 255, 0.72);
-  font-family: "Rajdhani", sans-serif;
+  color: rgba(243,233,220, 0.72);
+  font-family: "Manrope", sans-serif;
   font-size: 12px;
   line-height: 1.35;
   margin: 0;
@@ -1168,16 +1168,16 @@
 .decision-execution-result {
   grid-column: 1 / -1;
   margin-top: 10px;
-  border: 1px solid rgba(16, 185, 129, 0.22);
+  border: 1px solid rgba(150,178,128, 0.22);
   border-radius: 8px;
-  background: rgba(16, 185, 129, 0.055);
+  background: rgba(150,178,128, 0.055);
   padding: 10px;
 }
 
 .decision-execution-result span {
   display: block;
-  color: #10b981;
-  font-family: "Share Tech Mono", monospace;
+  color: #96B280;
+  font-family: "Manrope", monospace;
   font-size: 10px;
   margin-bottom: 6px;
   text-transform: uppercase;
@@ -1187,8 +1187,8 @@
   max-height: 240px;
   overflow: auto;
   margin: 0;
-  color: rgba(255, 255, 255, 0.68);
-  font-family: "Courier New", monospace;
+  color: rgba(243,233,220, 0.68);
+  font-family: "Manrope", sans-serif;
   font-size: 11px;
   line-height: 1.45;
   white-space: pre-wrap;
@@ -1197,9 +1197,9 @@
 .notification-history {
   display: grid;
   gap: 8px;
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(243,233,220, 0.08);
   border-radius: 8px;
-  background: rgba(255, 255, 255, 0.018);
+  background: rgba(243,233,220, 0.018);
   padding: 10px;
   margin: 10px 0;
 }
@@ -1207,7 +1207,7 @@
 .notification-history-row {
   display: grid;
   gap: 4px;
-  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  border-top: 1px solid rgba(243,233,220, 0.06);
   padding-top: 8px;
 }
 
@@ -1217,12 +1217,12 @@
 }
 
 .notification-history-row strong {
-  color: rgba(255, 255, 255, 0.76);
+  color: rgba(243,233,220, 0.76);
   font-size: 12px;
 }
 
 .notification-history-row small {
-  color: rgba(255, 255, 255, 0.38);
+  color: rgba(243,233,220, 0.38);
   font-size: 10px;
 }
 
@@ -1230,8 +1230,8 @@
   max-height: 100px;
   overflow: auto;
   margin: 0;
-  color: rgba(255, 255, 255, 0.58);
-  font-family: "Courier New", monospace;
+  color: rgba(243,233,220, 0.58);
+  font-family: "Manrope", sans-serif;
   font-size: 10px;
   line-height: 1.4;
   white-space: pre-wrap;
@@ -1247,32 +1247,32 @@
 .dev-core,
 .dev-ext-grid > div,
 .dev-result {
-  border: 1px solid rgba(56, 189, 248, 0.22);
+  border: 1px solid rgba(224,196,138, 0.22);
   border-radius: 8px;
-  background: rgba(255, 255, 255, 0.018);
+  background: rgba(243,233,220, 0.018);
   padding: 14px;
 }
 
 .dev-core strong {
   display: block;
-  color: #38bdf8;
-  font-family: "Share Tech Mono", monospace;
+  color: #E0C48A;
+  font-family: "Manrope", monospace;
   font-size: 46px;
   line-height: 1;
   margin: 12px 0 8px;
-  text-shadow: 0 0 18px rgba(56, 189, 248, 0.42);
+  text-shadow: 0 0 18px rgba(224,196,138, 0.42);
 }
 
 .dev-core small,
 .dev-ext-grid span,
 .dev-file-list small,
 .dev-result {
-  color: rgba(255, 255, 255, 0.46);
+  color: rgba(243,233,220, 0.46);
   font-size: 11px;
 }
 
 .dev-hint {
-  color: rgba(255, 255, 255, 0.42);
+  color: rgba(243,233,220, 0.42);
   font-size: 11px;
 }
 
@@ -1286,25 +1286,25 @@
   justify-content: space-between;
   gap: 10px;
   align-items: center;
-  border: 1px solid rgba(56, 189, 248, 0.16);
+  border: 1px solid rgba(224,196,138, 0.16);
   border-radius: 8px;
-  background: rgba(56, 189, 248, 0.045);
+  background: rgba(224,196,138, 0.045);
   padding: 10px;
 }
 
 .dev-diagnosis span,
 .dev-diagnosis small {
-  color: rgba(255, 255, 255, 0.48);
+  color: rgba(243,233,220, 0.48);
   font-size: 11px;
 }
 
 .dev-diagnosis strong {
-  color: #38bdf8;
-  font-family: "Share Tech Mono", monospace;
+  color: #E0C48A;
+  font-family: "Manrope", monospace;
 }
 
 .dev-diagnosis p {
-  color: rgba(255, 255, 255, 0.68);
+  color: rgba(243,233,220, 0.68);
   font-size: 12px;
   line-height: 1.45;
   margin: 0;
@@ -1312,11 +1312,11 @@
 
 .dev-diagnosis button {
   text-align: left;
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(243,233,220, 0.08);
   border-radius: 7px;
-  background: rgba(255, 255, 255, 0.018);
-  color: rgba(255, 255, 255, 0.72);
-  font-family: "Courier New", monospace;
+  background: rgba(243,233,220, 0.018);
+  color: rgba(243,233,220, 0.72);
+  font-family: "Manrope", sans-serif;
   font-size: 11px;
   padding: 8px;
 }
@@ -1329,25 +1329,25 @@
 .dev-runbook article {
   display: grid;
   gap: 7px;
-  border: 1px solid rgba(56, 189, 248, 0.14);
+  border: 1px solid rgba(224,196,138, 0.14);
   border-radius: 8px;
-  background: rgba(255, 255, 255, 0.016);
+  background: rgba(243,233,220, 0.016);
   padding: 10px;
 }
 
 .dev-runbook span {
-  color: #38bdf8;
-  font-family: "Share Tech Mono", monospace;
+  color: #E0C48A;
+  font-family: "Manrope", monospace;
   font-size: 10px;
 }
 
 .dev-runbook strong {
-  color: rgba(255, 255, 255, 0.78);
+  color: rgba(243,233,220, 0.78);
   font-size: 13px;
 }
 
 .dev-runbook p {
-  color: rgba(255, 255, 255, 0.52);
+  color: rgba(243,233,220, 0.52);
   font-size: 12px;
   line-height: 1.45;
   margin: 0;
@@ -1360,11 +1360,11 @@
 }
 
 .dev-runbook button {
-  border: 1px solid rgba(56, 189, 248, 0.22);
+  border: 1px solid rgba(224,196,138, 0.22);
   border-radius: 7px;
-  background: rgba(56, 189, 248, 0.07);
-  color: #38bdf8;
-  font-family: "Share Tech Mono", monospace;
+  background: rgba(224,196,138, 0.07);
+  color: #E0C48A;
+  font-family: "Manrope", monospace;
   font-size: 10px;
   padding: 7px 9px;
 }
@@ -1381,18 +1381,18 @@
 }
 
 .dev-context-stats span {
-  border: 1px solid rgba(56, 189, 248, 0.16);
+  border: 1px solid rgba(224,196,138, 0.16);
   border-radius: 8px;
-  background: rgba(56, 189, 248, 0.045);
-  color: rgba(255, 255, 255, 0.45);
-  font-family: "Share Tech Mono", monospace;
+  background: rgba(224,196,138, 0.045);
+  color: rgba(243,233,220, 0.45);
+  font-family: "Manrope", monospace;
   font-size: 10px;
   padding: 10px;
 }
 
 .dev-context-stats strong {
   display: block;
-  color: #38bdf8;
+  color: #E0C48A;
   font-size: 20px;
   margin-top: 5px;
 }
@@ -1412,19 +1412,19 @@
   display: grid;
   gap: 4px;
   text-align: left;
-  border: 1px solid rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(243,233,220, 0.07);
   border-radius: 7px;
-  background: rgba(255, 255, 255, 0.016);
+  background: rgba(243,233,220, 0.016);
   padding: 8px;
 }
 
 .dev-context-columns button strong {
-  color: rgba(255, 255, 255, 0.76);
+  color: rgba(243,233,220, 0.76);
   font-size: 12px;
 }
 
 .dev-context-columns button small {
-  color: rgba(255, 255, 255, 0.38);
+  color: rgba(243,233,220, 0.38);
   font-size: 10px;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -1439,8 +1439,8 @@
 
 .dev-ext-grid strong {
   display: block;
-  color: rgba(255, 255, 255, 0.84);
-  font-family: "Share Tech Mono", monospace;
+  color: rgba(243,233,220, 0.84);
+  font-family: "Manrope", monospace;
   font-size: 24px;
   margin-top: 6px;
 }
@@ -1465,25 +1465,25 @@
   gap: 8px;
   align-items: center;
   text-align: left;
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(243,233,220, 0.06);
   border-radius: 7px;
-  background: rgba(255, 255, 255, 0.012);
+  background: rgba(243,233,220, 0.012);
   padding: 8px;
 }
 
 .dev-file-list button.active {
-  border-color: rgba(56, 189, 248, 0.48);
-  background: rgba(56, 189, 248, 0.08);
+  border-color: rgba(224,196,138, 0.48);
+  background: rgba(224,196,138, 0.08);
 }
 
 .dev-file-list span {
-  color: #38bdf8;
-  font-family: "Share Tech Mono", monospace;
+  color: #E0C48A;
+  font-family: "Manrope", monospace;
   font-size: 9px;
 }
 
 .dev-file-list strong {
-  color: rgba(255, 255, 255, 0.75);
+  color: rgba(243,233,220, 0.75);
   font-size: 12px;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -1494,11 +1494,11 @@
   min-height: 520px;
   max-height: 520px;
   overflow: auto;
-  border: 1px solid rgba(56, 189, 248, 0.16);
+  border: 1px solid rgba(224,196,138, 0.16);
   border-radius: 8px;
   background: rgba(0, 0, 0, 0.24);
-  color: rgba(255, 255, 255, 0.68);
-  font-family: "Courier New", monospace;
+  color: rgba(243,233,220, 0.68);
+  font-family: "Manrope", sans-serif;
   font-size: 11px;
   line-height: 1.45;
   padding: 12px;
@@ -1517,19 +1517,19 @@
 }
 
 .dev-mode-row button {
-  border: 1px solid rgba(56, 189, 248, 0.18);
+  border: 1px solid rgba(224,196,138, 0.18);
   border-radius: 7px;
-  background: rgba(255, 255, 255, 0.018);
-  color: rgba(255, 255, 255, 0.48);
-  font-family: "Share Tech Mono", monospace;
+  background: rgba(243,233,220, 0.018);
+  color: rgba(243,233,220, 0.48);
+  font-family: "Manrope", monospace;
   font-size: 10px;
   padding: 7px 10px;
 }
 
 .dev-mode-row button.active {
-  border-color: rgba(56, 189, 248, 0.52);
-  background: rgba(56, 189, 248, 0.1);
-  color: #38bdf8;
+  border-color: rgba(224,196,138, 0.52);
+  background: rgba(224,196,138, 0.1);
+  color: #E0C48A;
 }
 
 .dev-patch-grid {
@@ -1541,23 +1541,23 @@
 .dev-proposal input,
 .dev-proposal textarea {
   width: 100%;
-  border: 1px solid rgba(56, 189, 248, 0.18);
+  border: 1px solid rgba(224,196,138, 0.18);
   border-radius: 8px;
-  background: rgba(255, 255, 255, 0.018);
-  color: rgba(255, 255, 255, 0.76);
+  background: rgba(243,233,220, 0.018);
+  color: rgba(243,233,220, 0.76);
   padding: 10px;
 }
 
 .dev-proposal textarea {
-  font-family: "Courier New", monospace;
+  font-family: "Manrope", sans-serif;
   font-size: 12px;
   line-height: 1.45;
 }
 
 .autonomy-policy-core {
-  border: 1px solid rgba(0, 212, 255, 0.12);
+  border: 1px solid rgba(212,175,106, 0.12);
   border-radius: 10px;
-  background: rgba(255, 255, 255, 0.012);
+  background: rgba(243,233,220, 0.012);
   padding: 12px;
   margin-bottom: 14px;
 }
@@ -1571,7 +1571,7 @@
 }
 
 .autonomy-policy-head p {
-  color: rgba(255, 255, 255, 0.42);
+  color: rgba(243,233,220, 0.42);
   font-size: 11px;
   line-height: 1.45;
   margin-top: 5px;
@@ -1585,10 +1585,10 @@
 }
 
 .autonomy-policy-stats span {
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(243,233,220, 0.08);
   border-radius: 999px;
   padding: 4px 7px;
-  color: rgba(255, 255, 255, 0.48);
+  color: rgba(243,233,220, 0.48);
   font-size: 9px;
 }
 
@@ -1599,9 +1599,9 @@
 }
 
 .autonomy-policy-card {
-  border: 1px solid rgba(0, 212, 255, 0.16);
+  border: 1px solid rgba(212,175,106, 0.16);
   border-radius: 8px;
-  background: rgba(255, 255, 255, 0.018);
+  background: rgba(243,233,220, 0.018);
   padding: 10px;
   display: grid;
   gap: 8px;
@@ -1619,32 +1619,32 @@
 }
 
 .autonomy-policy-card strong {
-  color: rgba(255, 255, 255, 0.78);
+  color: rgba(243,233,220, 0.78);
   font-size: 12px;
 }
 
 .autonomy-policy-toggle,
 .autonomy-policy-card select {
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(243,233,220, 0.1);
   border-radius: 6px;
-  background: rgba(255, 255, 255, 0.02);
-  color: rgba(255, 255, 255, 0.52);
-  font-family: "Share Tech Mono", monospace;
+  background: rgba(243,233,220, 0.02);
+  color: rgba(243,233,220, 0.52);
+  font-family: "Manrope", monospace;
   font-size: 9px;
   padding: 5px 7px;
 }
 
 .autonomy-policy-toggle.on {
-  border-color: rgba(16, 185, 129, 0.45);
-  color: #10b981;
-  background: rgba(16, 185, 129, 0.1);
+  border-color: rgba(150,178,128, 0.45);
+  color: #96B280;
+  background: rgba(150,178,128, 0.1);
 }
 
 .autonomy-policy-card label {
   display: flex;
   align-items: center;
   gap: 6px;
-  color: rgba(255, 255, 255, 0.48);
+  color: rgba(243,233,220, 0.48);
   font-size: 10px;
 }
 
@@ -1663,11 +1663,11 @@
 
 .autonomy-policy-limits input {
   width: 64px;
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(243,233,220, 0.1);
   border-radius: 6px;
-  background: rgba(255, 255, 255, 0.02);
-  color: rgba(255, 255, 255, 0.6);
-  font-family: "Share Tech Mono", monospace;
+  background: rgba(243,233,220, 0.02);
+  color: rgba(243,233,220, 0.6);
+  font-family: "Manrope", monospace;
   font-size: 9px;
   padding: 5px 6px;
 }
@@ -1678,7 +1678,7 @@
 
 .autonomy-policy-card small,
 .autonomy-policy-recs small {
-  color: rgba(255, 255, 255, 0.38);
+  color: rgba(243,233,220, 0.38);
   font-size: 10px;
   line-height: 1.35;
 }
@@ -1688,9 +1688,9 @@
   gap: 7px;
   margin-top: 10px;
   padding: 10px;
-  border: 1px solid rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(243,233,220, 0.07);
   border-radius: 8px;
-  background: rgba(255, 255, 255, 0.018);
+  background: rgba(243,233,220, 0.018);
 }
 
 .autonomy-policy-recs {
@@ -1701,15 +1701,15 @@
 }
 
 .autonomy-policy-recs button {
-  border: 1px dashed rgba(0, 212, 255, 0.22);
+  border: 1px dashed rgba(212,175,106, 0.22);
   border-radius: 8px;
-  background: rgba(0, 212, 255, 0.035);
+  background: rgba(212,175,106, 0.035);
   padding: 9px;
   text-align: left;
 }
 
 .autonomy-policy-recs span {
-  color: #00d4ff;
+  color: #D4AF6A;
   font-size: 8px;
   display: block;
   margin-bottom: 5px;
@@ -1792,36 +1792,36 @@
 .security-score,
 .security-metric {
   min-height: 120px;
-  border: 1px solid rgba(56, 189, 248, 0.3);
+  border: 1px solid rgba(224,196,138, 0.3);
   border-radius: 8px;
   background:
-    linear-gradient(135deg, rgba(56, 189, 248, 0.11), rgba(255, 255, 255, 0.018)),
+    linear-gradient(135deg, rgba(224,196,138, 0.11), rgba(243,233,220, 0.018)),
     rgba(4, 8, 14, 0.78);
   padding: 16px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  box-shadow: inset 0 0 24px rgba(56, 189, 248, 0.05);
+  box-shadow: inset 0 0 24px rgba(224,196,138, 0.05);
 }
 
 .security-score strong {
-  color: #38bdf8;
+  color: #E0C48A;
   font-size: 54px;
   line-height: 0.95;
-  font-family: "Share Tech Mono", monospace;
-  text-shadow: 0 0 18px rgba(56, 189, 248, 0.45);
+  font-family: "Manrope", monospace;
+  text-shadow: 0 0 18px rgba(224,196,138, 0.45);
 }
 
 .security-score small {
-  color: rgba(255, 255, 255, 0.48);
-  font-family: "Share Tech Mono", monospace;
+  color: rgba(243,233,220, 0.48);
+  font-family: "Manrope", monospace;
   font-size: 11px;
 }
 
 .security-metric strong {
-  color: rgba(255, 255, 255, 0.9);
+  color: rgba(243,233,220, 0.9);
   font-size: 32px;
-  font-family: "Share Tech Mono", monospace;
+  font-family: "Manrope", monospace;
 }
 
 .security-grid {
@@ -1840,25 +1840,25 @@
 }
 
 .security-primary {
-  color: #38bdf8 !important;
-  border-color: rgba(56, 189, 248, 0.45) !important;
-  background: rgba(56, 189, 248, 0.1) !important;
+  color: #E0C48A !important;
+  border-color: rgba(224,196,138, 0.45) !important;
+  background: rgba(224,196,138, 0.1) !important;
   margin-top: 10px;
 }
 
 .security-toggle {
   height: 38px;
   padding: 0 10px;
-  border: 1px solid rgba(56, 189, 248, 0.22);
+  border: 1px solid rgba(224,196,138, 0.22);
   border-radius: 6px;
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  color: rgba(255, 255, 255, 0.68);
-  font-family: "Share Tech Mono", monospace;
+  color: rgba(243,233,220, 0.68);
+  font-family: "Manrope", monospace;
   font-size: 10px;
   text-transform: uppercase;
-  background: rgba(255, 255, 255, 0.018);
+  background: rgba(243,233,220, 0.018);
 }
 
 .security-account-list,
@@ -1874,9 +1874,9 @@
 .security-check,
 .security-plan-card,
 .security-finding {
-  border: 1px solid rgba(56, 189, 248, 0.18);
+  border: 1px solid rgba(224,196,138, 0.18);
   border-radius: 8px;
-  background: rgba(255, 255, 255, 0.018);
+  background: rgba(243,233,220, 0.018);
   padding: 12px;
 }
 
@@ -1892,7 +1892,7 @@
 .security-finding strong,
 .security-check strong {
   display: block;
-  color: rgba(255, 255, 255, 0.86);
+  color: rgba(243,233,220, 0.86);
   font-size: 14px;
 }
 
@@ -1903,7 +1903,7 @@
 .security-finding small,
 .security-findings-head p,
 .security-empty {
-  color: rgba(255, 255, 255, 0.48);
+  color: rgba(243,233,220, 0.48);
   font-size: 12px;
   line-height: 1.45;
   margin-top: 4px;
@@ -1919,19 +1919,19 @@
 .security-chip {
   min-width: 58px;
   height: 28px;
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(243,233,220, 0.14);
   border-radius: 6px;
-  background: rgba(255, 255, 255, 0.02);
-  color: rgba(255, 255, 255, 0.42);
-  font-family: "Share Tech Mono", monospace;
+  background: rgba(243,233,220, 0.02);
+  color: rgba(243,233,220, 0.42);
+  font-family: "Manrope", monospace;
   font-size: 9px;
   cursor: pointer;
 }
 
 .security-chip.on {
-  border-color: rgba(16, 185, 129, 0.46);
-  background: rgba(16, 185, 129, 0.1);
-  color: #10b981;
+  border-color: rgba(150,178,128, 0.46);
+  background: rgba(150,178,128, 0.1);
+  color: #96B280;
 }
 
 .security-check {
@@ -1944,19 +1944,19 @@
   width: 24px;
   height: 24px;
   border-radius: 999px;
-  border: 1px solid rgba(245, 158, 11, 0.45);
-  color: #f59e0b;
+  border: 1px solid rgba(224,164,88, 0.45);
+  color: #E0A458;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   font-style: normal;
-  font-family: "Share Tech Mono", monospace;
+  font-family: "Manrope", monospace;
   font-size: 10px;
 }
 
 .security-check.done i {
-  border-color: rgba(16, 185, 129, 0.45);
-  color: #10b981;
+  border-color: rgba(150,178,128, 0.45);
+  color: #96B280;
 }
 
 .security-findings-head {
@@ -1991,34 +1991,34 @@
 .media-vault,
 .media-metric {
   min-height: 116px;
-  border: 1px solid rgba(167, 139, 250, 0.28);
+  border: 1px solid rgba(201,154,162, 0.28);
   border-radius: 8px;
   background:
-    linear-gradient(135deg, rgba(167, 139, 250, 0.12), rgba(0, 212, 255, 0.035)),
+    linear-gradient(135deg, rgba(201,154,162, 0.12), rgba(212,175,106, 0.035)),
     rgba(5, 6, 12, 0.82);
   padding: 16px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  box-shadow: inset 0 0 28px rgba(167, 139, 250, 0.06);
+  box-shadow: inset 0 0 28px rgba(201,154,162, 0.06);
 }
 
 .media-vault strong {
-  color: #a78bfa;
-  font-family: "Share Tech Mono", monospace;
+  color: #C99AA2;
+  font-family: "Manrope", monospace;
   font-size: 54px;
   line-height: 0.95;
-  text-shadow: 0 0 18px rgba(167, 139, 250, 0.45);
+  text-shadow: 0 0 18px rgba(201,154,162, 0.45);
 }
 
 .media-vault small {
-  color: rgba(255, 255, 255, 0.46);
+  color: rgba(243,233,220, 0.46);
   font-size: 11px;
 }
 
 .media-metric strong {
-  color: rgba(255, 255, 255, 0.9);
-  font-family: "Share Tech Mono", monospace;
+  color: rgba(243,233,220, 0.9);
+  font-family: "Manrope", monospace;
   font-size: 30px;
 }
 
@@ -2036,9 +2036,9 @@
 }
 
 .media-primary {
-  color: #a78bfa !important;
-  border-color: rgba(167, 139, 250, 0.48) !important;
-  background: rgba(167, 139, 250, 0.1) !important;
+  color: #C99AA2 !important;
+  border-color: rgba(201,154,162, 0.48) !important;
+  background: rgba(201,154,162, 0.1) !important;
   margin-top: 10px;
 }
 
@@ -2052,9 +2052,9 @@
 .media-reco-card,
 .media-card,
 .media-empty {
-  border: 1px solid rgba(167, 139, 250, 0.16);
+  border: 1px solid rgba(201,154,162, 0.16);
   border-radius: 8px;
-  background: rgba(255, 255, 255, 0.018);
+  background: rgba(243,233,220, 0.018);
   padding: 12px;
 }
 
@@ -2062,7 +2062,7 @@
 .media-reco-card strong,
 .media-card strong {
   display: block;
-  color: rgba(255, 255, 255, 0.86);
+  color: rgba(243,233,220, 0.86);
   font-size: 14px;
 }
 
@@ -2075,12 +2075,12 @@
 
 .media-taste-block span,
 .media-layer-map span {
-  color: rgba(255, 255, 255, 0.48);
+  color: rgba(243,233,220, 0.48);
   font-size: 11px;
 }
 
 .media-taste-block span {
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(243,233,220, 0.08);
   border-radius: 999px;
   padding: 4px 8px;
 }
@@ -2093,8 +2093,8 @@
 
 .media-layer-map strong {
   display: block;
-  color: #a78bfa;
-  font-family: "Share Tech Mono", monospace;
+  color: #C99AA2;
+  font-family: "Manrope", monospace;
   font-size: 22px;
   margin-top: 5px;
 }
@@ -2113,7 +2113,7 @@
 .media-reco-card small,
 .media-card small,
 .media-empty {
-  color: rgba(255, 255, 255, 0.48);
+  color: rgba(243,233,220, 0.48);
   font-size: 12px;
   line-height: 1.45;
   margin-top: 5px;
@@ -2152,19 +2152,19 @@
 .media-filters button,
 .media-card-actions button,
 .media-card-actions select {
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(243,233,220, 0.1);
   border-radius: 6px;
-  background: rgba(255, 255, 255, 0.02);
-  color: rgba(255, 255, 255, 0.55);
-  font-family: "Share Tech Mono", monospace;
+  background: rgba(243,233,220, 0.02);
+  color: rgba(243,233,220, 0.55);
+  font-family: "Manrope", monospace;
   font-size: 9px;
   padding: 7px 9px;
 }
 
 .media-filters button.active {
-  border-color: rgba(167, 139, 250, 0.5);
-  color: #a78bfa;
-  background: rgba(167, 139, 250, 0.1);
+  border-color: rgba(201,154,162, 0.5);
+  color: #C99AA2;
+  background: rgba(201,154,162, 0.1);
 }
 
 .media-library {
@@ -2182,17 +2182,17 @@
 .media-poster {
   aspect-ratio: 2 / 3;
   border-radius: 7px;
-  border: 1px solid rgba(167, 139, 250, 0.26);
+  border: 1px solid rgba(201,154,162, 0.26);
   background:
-    linear-gradient(160deg, rgba(167, 139, 250, 0.24), rgba(0, 212, 255, 0.08)),
-    rgba(255, 255, 255, 0.025);
+    linear-gradient(160deg, rgba(201,154,162, 0.24), rgba(212,175,106, 0.08)),
+    rgba(243,233,220, 0.025);
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #a78bfa;
-  font-family: "Share Tech Mono", monospace;
+  color: #C99AA2;
+  font-family: "Manrope", monospace;
   font-size: 18px;
-  text-shadow: 0 0 14px rgba(167, 139, 250, 0.45);
+  text-shadow: 0 0 14px rgba(201,154,162, 0.45);
 }
 
 .media-card-body {
@@ -2226,11 +2226,11 @@
 .mission-metric,
 .mission-panel,
 .mission-scan-strip {
-  border: 1px solid rgba(0, 212, 255, 0.18);
+  border: 1px solid rgba(212,175,106, 0.18);
   border-radius: 8px;
   background:
-    linear-gradient(135deg, rgba(0, 212, 255, 0.045), rgba(124, 58, 237, 0.025)),
-    rgba(255, 255, 255, 0.014);
+    linear-gradient(135deg, rgba(212,175,106, 0.045), rgba(168,99,110, 0.025)),
+    rgba(243,233,220, 0.014);
 }
 
 .mission-core {
@@ -2240,12 +2240,12 @@
   justify-content: space-between;
   gap: 18px;
   align-items: flex-end;
-  box-shadow: inset 0 0 32px rgba(0, 212, 255, 0.035);
+  box-shadow: inset 0 0 32px rgba(212,175,106, 0.035);
 }
 
 .mission-core h2 {
-  color: rgba(255, 255, 255, 0.9);
-  font-family: "Share Tech Mono", monospace;
+  color: rgba(243,233,220, 0.9);
+  font-family: "Manrope", monospace;
   font-size: 26px;
   margin: 10px 0 8px;
   letter-spacing: 0;
@@ -2255,7 +2255,7 @@
 .mission-panel-head p,
 .mission-row p,
 .mission-timeline-row p {
-  color: rgba(255, 255, 255, 0.48);
+  color: rgba(243,233,220, 0.48);
   font-size: 12px;
   line-height: 1.45;
 }
@@ -2274,14 +2274,14 @@
 }
 
 .mission-metric strong {
-  font-family: "Share Tech Mono", monospace;
+  font-family: "Manrope", monospace;
   font-size: 38px;
   line-height: 1;
   text-shadow: 0 0 16px currentColor;
 }
 
 .mission-metric small {
-  color: rgba(255, 255, 255, 0.36);
+  color: rgba(243,233,220, 0.36);
   font-size: 11px;
 }
 
@@ -2291,14 +2291,14 @@
   gap: 10px;
   padding: 10px 12px;
   margin-bottom: 14px;
-  color: rgba(255, 255, 255, 0.5);
+  color: rgba(243,233,220, 0.5);
   font-size: 11px;
 }
 
 .mission-scan-strip span,
 .mission-scan-strip strong {
-  font-family: "Share Tech Mono", monospace;
-  color: #00d4ff;
+  font-family: "Manrope", monospace;
+  color: #D4AF6A;
 }
 
 .mission-grid {
@@ -2326,8 +2326,8 @@
 }
 
 .mission-panel-head span {
-  color: rgba(255, 255, 255, 0.72);
-  font-family: "Share Tech Mono", monospace;
+  color: rgba(243,233,220, 0.72);
+  font-family: "Manrope", monospace;
   font-size: 24px;
 }
 
@@ -2344,9 +2344,9 @@
   gap: 10px;
   align-items: center;
   padding: 10px;
-  border: 1px solid rgba(255, 255, 255, 0.055);
+  border: 1px solid rgba(243,233,220, 0.055);
   border-radius: 8px;
-  background: rgba(255, 255, 255, 0.014);
+  background: rgba(243,233,220, 0.014);
 }
 
 .mission-row > i {
@@ -2360,7 +2360,7 @@
 .mission-row strong,
 .mission-timeline-row strong {
   display: block;
-  color: rgba(255, 255, 255, 0.82);
+  color: rgba(243,233,220, 0.82);
   font-size: 13px;
   line-height: 1.25;
 }
@@ -2368,8 +2368,8 @@
 .mission-row small,
 .mission-timeline-row small {
   display: block;
-  color: rgba(255, 255, 255, 0.34);
-  font-family: "Share Tech Mono", monospace;
+  color: rgba(243,233,220, 0.34);
+  font-family: "Manrope", monospace;
   font-size: 9px;
   margin-top: 4px;
 }
@@ -2380,10 +2380,10 @@
 }
 
 .mission-empty {
-  border: 1px dashed rgba(255, 255, 255, 0.09);
+  border: 1px dashed rgba(243,233,220, 0.09);
   border-radius: 8px;
   padding: 18px;
-  color: rgba(255, 255, 255, 0.3);
+  color: rgba(243,233,220, 0.3);
   font-size: 12px;
   text-align: center;
 }
@@ -2393,7 +2393,7 @@
   grid-template-columns: 20px minmax(0, 1fr);
   gap: 10px;
   padding: 10px 0;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.045);
+  border-bottom: 1px solid rgba(243,233,220, 0.045);
 }
 
 .mission-timeline-row > span {
@@ -2411,22 +2411,22 @@
 }
 
 .mission-readout div {
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(243,233,220, 0.06);
   border-radius: 8px;
   padding: 10px;
-  background: rgba(255, 255, 255, 0.014);
+  background: rgba(243,233,220, 0.014);
 }
 
 .mission-readout span {
   display: block;
-  color: rgba(255, 255, 255, 0.34);
+  color: rgba(243,233,220, 0.34);
   font-size: 10px;
   margin-bottom: 6px;
 }
 
 .mission-readout strong {
-  color: rgba(255, 255, 255, 0.82);
-  font-family: "Share Tech Mono", monospace;
+  color: rgba(243,233,220, 0.82);
+  font-family: "Manrope", monospace;
   font-size: 22px;
 }
 
@@ -2551,11 +2551,11 @@
   position: relative;
   padding: 18px 22px;
   border-radius: 10px;
-  border: 1px solid rgba(0, 212, 255, 0.18);
+  border: 1px solid rgba(212,175,106, 0.18);
   background:
-    radial-gradient(circle at 30% 0%, rgba(0, 212, 255, 0.1), transparent 60%),
-    radial-gradient(circle at 100% 100%, rgba(124, 58, 237, 0.08), transparent 50%),
-    rgba(255, 255, 255, 0.012);
+    radial-gradient(circle at 30% 0%, rgba(212,175,106, 0.1), transparent 60%),
+    radial-gradient(circle at 100% 100%, rgba(168,99,110, 0.08), transparent 50%),
+    rgba(243,233,220, 0.012);
   overflow: hidden;
   animation: fadeUp 0.45s ease both;
 }
@@ -2567,14 +2567,14 @@
   left: 0;
   right: 0;
   height: 1px;
-  background: linear-gradient(90deg, transparent, #00D4FF, transparent);
+  background: linear-gradient(90deg, transparent, #D4AF6A, transparent);
   opacity: 0.4;
 }
 
 .hud-grid-bg {
   background-image:
-    linear-gradient(rgba(0, 212, 255, 0.04) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(0, 212, 255, 0.04) 1px, transparent 1px);
+    linear-gradient(rgba(212,175,106, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(212,175,106, 0.04) 1px, transparent 1px);
   background-size: 20px 20px;
 }
 
@@ -2592,7 +2592,7 @@
 
 .hud-divider {
   height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(0, 212, 255, 0.25), transparent);
+  background: linear-gradient(90deg, transparent, rgba(212,175,106, 0.25), transparent);
   margin: 14px 0;
 }
 
@@ -2606,10 +2606,10 @@
 .hud-metric {
   padding: 12px 14px;
   border-radius: 9px;
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(243,233,220, 0.06);
   background:
-    linear-gradient(135deg, rgba(255, 255, 255, 0.018), transparent),
-    rgba(255, 255, 255, 0.01);
+    linear-gradient(135deg, rgba(243,233,220, 0.018), transparent),
+    rgba(243,233,220, 0.01);
   display: flex;
   flex-direction: column;
   gap: 5px;
@@ -2627,7 +2627,7 @@
 }
 
 .hud-metric strong {
-  font-family: 'Share Tech Mono', monospace;
+  font-family: 'Manrope', monospace;
   font-size: 22px;
   letter-spacing: 0.04em;
   line-height: 1;
@@ -2636,7 +2636,7 @@
 .hud-metric small {
   font-size: 9px;
   letter-spacing: 0.18em;
-  color: rgba(255, 255, 255, 0.32);
+  color: rgba(243,233,220, 0.32);
   text-transform: uppercase;
 }
 
@@ -2646,7 +2646,7 @@
   appearance: none;
   width: 100%;
   height: 4px;
-  background: rgba(255, 255, 255, 0.06);
+  background: rgba(243,233,220, 0.06);
   border-radius: 2px;
   outline: none;
   cursor: pointer;
@@ -2657,8 +2657,8 @@
   width: 14px;
   height: 14px;
   border-radius: 50%;
-  background: #00D4FF;
-  box-shadow: 0 0 8px #00D4FFAA;
+  background: #D4AF6A;
+  box-shadow: 0 0 8px #D4AF6AAA;
   cursor: pointer;
   transition: transform 120ms ease;
 }
@@ -2669,9 +2669,9 @@
   width: 14px;
   height: 14px;
   border-radius: 50%;
-  background: #00D4FF;
+  background: #D4AF6A;
   border: none;
-  box-shadow: 0 0 8px #00D4FFAA;
+  box-shadow: 0 0 8px #D4AF6AAA;
   cursor: pointer;
 }
 
@@ -2733,8 +2733,8 @@
     justify-content: space-around;
     align-items: center;
     height: 56px;
-    background: #030509;
-    border-top: 1px solid rgba(0, 212, 255, 0.1);
+    background: #1B1310;
+    border-top: 1px solid rgba(212,175,106, 0.1);
     z-index: 100;
     padding-bottom: env(safe-area-inset-bottom, 0px);
   }
@@ -2747,15 +2747,15 @@
     gap: 2px;
     background: none;
     border: none;
-    color: rgba(255, 255, 255, 0.35);
+    color: rgba(243,233,220, 0.35);
     font-size: 9px;
-    font-family: 'Share Tech Mono', monospace;
+    font-family: 'Manrope', monospace;
     letter-spacing: 0.05em;
     cursor: pointer;
     padding: 6px 0;
   }
   .orion-bottom-nav button.active {
-    color: #00D4FF;
+    color: #D4AF6A;
   }
   .orion-bottom-nav button .nav-icon {
     font-size: 18px;
@@ -2782,8 +2782,8 @@
     bottom: 0;
     width: 260px;
     z-index: 200;
-    background: #050810;
-    border-right: 1px solid rgba(0, 212, 255, 0.12);
+    background: #1F1612;
+    border-right: 1px solid rgba(212,175,106, 0.12);
     transform: translateX(-100%);
     transition: transform 0.25s ease;
     overflow-y: auto;

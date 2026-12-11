@@ -5,6 +5,8 @@ import { api } from "../../lib/api.js";
 import { getActionCards } from "../../lib/actionCards.js";
 import { ActionCard } from "./ActionCard.js";
 import { MarkdownRenderer } from "../visual/MarkdownRenderer.js";
+import { Lumi } from "../nexus/Lumi.js";
+import { useGameStore } from "../../stores/game.store.js";
 
 interface ChatMsgProps {
   msg: ChatMessage;
@@ -15,6 +17,7 @@ interface ChatMsgProps {
 
 export function ChatMsg({ msg, color, onAction, onSaveTask }: ChatMsgProps): JSX.Element {
   const isUser = msg.role === "user";
+  const rank = useGameStore((st) => st.profile?.rank ?? "E");
   const [reactions, setReactions] = useState<Set<string>>(new Set());
   const [hovered, setHovered] = useState(false);
   const actionCards = getActionCards(msg);
@@ -50,23 +53,8 @@ export function ChatMsg({ msg, color, onAction, onSaveTask }: ChatMsgProps): JSX
       onMouseLeave={() => setHovered(false)}
     >
       {!isUser && (
-        <div
-          style={{
-            width: 30,
-            height: 30,
-            borderRadius: "50%",
-            flexShrink: 0,
-            marginTop: 2,
-            background: `linear-gradient(135deg, ${color}20, #7C3AED20)`,
-            border: `1px solid ${color}40`,
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            fontSize: 13,
-            color,
-          }}
-        >
-          {"O"}
+        <div style={{ width: 30, height: 30, flexShrink: 0, marginTop: 2 }} aria-label="Lumi">
+          <Lumi rank={rank} size={30} face={false} />
         </div>
       )}
       <div
@@ -74,22 +62,22 @@ export function ChatMsg({ msg, color, onAction, onSaveTask }: ChatMsgProps): JSX
           maxWidth: "76%",
           padding: "10px 14px",
           background: isUser
-            ? "linear-gradient(135deg, rgba(124,58,237,0.13), rgba(0,212,255,0.07))"
-            : "rgba(255,255,255,0.03)",
-          border: `1px solid ${isUser ? "rgba(124,58,237,0.21)" : "rgba(255,255,255,0.06)"}`,
+            ? "linear-gradient(135deg, rgba(168,99,110,0.13), rgba(212,175,106,0.07))"
+            : "rgba(243,233,220,0.03)",
+          border: `1px solid ${isUser ? "rgba(168,99,110,0.21)" : "rgba(243,233,220,0.06)"}`,
           borderRadius: isUser ? "14px 14px 3px 14px" : "14px 14px 14px 3px",
-          color: "rgba(255,255,255,0.8)",
+          color: "rgba(243,233,220,0.8)",
           lineHeight: 1.7,
           wordBreak: "break-word" as const,
           fontSize: isUser ? 13 : 12,
         }}
       >
         {isUser ? (
-          <span style={{ fontFamily: "'Rajdhani', sans-serif", whiteSpace: "pre-wrap" }}>
+          <span style={{ fontFamily: "'Manrope', sans-serif", whiteSpace: "pre-wrap" }}>
             {msg.content}
           </span>
         ) : (
-          <div style={{ fontFamily: "'Share Tech Mono', monospace" }}>
+          <div style={{ fontFamily: "'Manrope', monospace" }}>
             <MarkdownRenderer content={msg.content} color={color} />
           </div>
         )}
@@ -97,10 +85,10 @@ export function ChatMsg({ msg, color, onAction, onSaveTask }: ChatMsgProps): JSX
         {msg.loading && <span style={{ animation: "blink 0.8s infinite", color }}>{">"}</span>}
 
         {showSaveTask && (
-          <div style={{ marginTop: 8, paddingTop: 6, borderTop: "1px solid rgba(255,255,255,0.04)" }}>
+          <div style={{ marginTop: 8, paddingTop: 6, borderTop: "1px solid rgba(243,233,220,0.04)" }}>
             <button
               onClick={() => onSaveTask!(msg.content)}
-              style={{ padding: "5px 10px", fontSize: 9, fontFamily: "'Share Tech Mono', monospace", background: `${color}10`, border: `1px solid ${color}30`, color, borderRadius: 5, cursor: "pointer", display: "flex", alignItems: "center", gap: 5 }}>
+              style={{ padding: "5px 10px", fontSize: 9, fontFamily: "'Manrope', monospace", background: `${color}10`, border: `1px solid ${color}30`, color, borderRadius: 5, cursor: "pointer", display: "flex", alignItems: "center", gap: 5 }}>
               <span>*</span> SALVAR COMO TAREFA
             </button>
           </div>
@@ -126,8 +114,8 @@ export function ChatMsg({ msg, color, onAction, onSaveTask }: ChatMsgProps): JSX
                     width: 26,
                     height: 24,
                     borderRadius: 6,
-                    background: active ? `${color}18` : "rgba(255,255,255,0.02)",
-                    border: `1px solid ${active ? color + "44" : "rgba(255,255,255,0.06)"}`,
+                    background: active ? `${color}18` : "rgba(243,233,220,0.02)",
+                    border: `1px solid ${active ? color + "44" : "rgba(243,233,220,0.06)"}`,
                     cursor: "pointer",
                     fontSize: 12,
                     display: "flex",
@@ -159,7 +147,7 @@ export function ChatMsg({ msg, color, onAction, onSaveTask }: ChatMsgProps): JSX
             gap: 6,
             marginTop: 10,
             padding: "8px 0 2px",
-            borderTop: "1px solid rgba(255,255,255,0.05)",
+            borderTop: "1px solid rgba(243,233,220,0.05)",
           }}>
             <button
               onClick={() => onAction("Aprove a ultima decisao pendente na Decision Inbox.")}
@@ -167,10 +155,10 @@ export function ChatMsg({ msg, color, onAction, onSaveTask }: ChatMsgProps): JSX
                 flex: 1,
                 padding: "7px 12px",
                 fontSize: 10,
-                fontFamily: "'Share Tech Mono', monospace",
-                background: "#10B98115",
-                border: "1px solid #10B98133",
-                color: "#10B981",
+                fontFamily: "'Manrope', monospace",
+                background: "#96B28015",
+                border: "1px solid #96B28033",
+                color: "#96B280",
                 borderRadius: 6,
                 cursor: "pointer",
                 letterSpacing: "0.05em",
@@ -184,10 +172,10 @@ export function ChatMsg({ msg, color, onAction, onSaveTask }: ChatMsgProps): JSX
                 flex: 1,
                 padding: "7px 12px",
                 fontSize: 10,
-                fontFamily: "'Share Tech Mono', monospace",
-                background: "#EF444415",
-                border: "1px solid #EF444433",
-                color: "#EF4444",
+                fontFamily: "'Manrope', monospace",
+                background: "#C8685C15",
+                border: "1px solid #C8685C33",
+                color: "#C8685C",
                 borderRadius: 6,
                 cursor: "pointer",
                 letterSpacing: "0.05em",
@@ -200,10 +188,10 @@ export function ChatMsg({ msg, color, onAction, onSaveTask }: ChatMsgProps): JSX
               style={{
                 padding: "7px 12px",
                 fontSize: 10,
-                fontFamily: "'Share Tech Mono', monospace",
-                background: "rgba(255,255,255,0.03)",
-                border: "1px solid rgba(255,255,255,0.08)",
-                color: "rgba(255,255,255,0.4)",
+                fontFamily: "'Manrope', monospace",
+                background: "rgba(243,233,220,0.03)",
+                border: "1px solid rgba(243,233,220,0.08)",
+                color: "rgba(243,233,220,0.4)",
                 borderRadius: 6,
                 cursor: "pointer",
                 letterSpacing: "0.05em",

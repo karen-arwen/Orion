@@ -37,12 +37,12 @@ interface AutoPanelProps {
 ═══════════════════════════════════════════════════════════════════ */
 
 const TRIGGER_META: Record<TriggerType, { label: string; color: string }> = {
-  cron: { label: "AGENDADO", color: "#00D4FF" },
-  temporal: { label: "AGENDADO", color: "#00D4FF" },
-  event: { label: "EVENTO", color: "#7C3AED" },
-  behavioral: { label: "COMPORT", color: "#F59E0B" },
-  contextual: { label: "CONTEXTO", color: "#10B981" },
-  manual: { label: "MANUAL", color: "#64748B" },
+  cron: { label: "AGENDADO", color: "#D4AF6A" },
+  temporal: { label: "AGENDADO", color: "#D4AF6A" },
+  event: { label: "EVENTO", color: "#A8636E" },
+  behavioral: { label: "COMPORT", color: "#E0A458" },
+  contextual: { label: "CONTEXTO", color: "#96B280" },
+  manual: { label: "MANUAL", color: "#8C7B6E" },
 };
 
 function describeTrigger(a: Automation): string {
@@ -127,7 +127,7 @@ export function AutoPanel({ profile, onSendToChat }: AutoPanelProps): JSX.Elemen
   const enabledCount = overview?.enabled ?? autos?.filter((a) => a.enabled).length ?? 0;
   const totalCount = overview?.total ?? autos?.length ?? 0;
   const autonomyScore = overview?.autonomyScore ?? (totalCount > 0 ? Math.round((enabledCount / totalCount) * 100) : 0);
-  const scoreColor = autonomyScore >= 75 ? "#10B981" : autonomyScore >= 45 ? "#F59E0B" : "#EF4444";
+  const scoreColor = autonomyScore >= 75 ? "#96B280" : autonomyScore >= 45 ? "#E0A458" : "#C8685C";
 
   return (
     <div style={{ overflowY: "auto", padding: "20px 22px", flex: 1 }}>
@@ -142,7 +142,7 @@ export function AutoPanel({ profile, onSendToChat }: AutoPanelProps): JSX.Elemen
           gap: 8,
         }}
       >
-        <div className="hud-label" style={{ fontSize: 10, color: "rgba(255,255,255,0.19)" }}>
+        <div className="hud-label" style={{ fontSize: 10, color: "rgba(243,233,220,0.19)" }}>
           ⚙ AUTOMATION STUDIO
         </div>
         <div style={{ display: "flex", gap: 6 }}>
@@ -154,9 +154,9 @@ export function AutoPanel({ profile, onSendToChat }: AutoPanelProps): JSX.Elemen
               style={{
                 padding: "6px 12px",
                 fontSize: 9,
-                background: "rgba(124,58,237,0.18)",
-                border: "1px solid #7C3AED",
-                color: "#7C3AED",
+                background: "rgba(168,99,110,0.18)",
+                border: "1px solid #A8636E",
+                color: "#A8636E",
                 borderRadius: 6,
                 cursor: "pointer",
               }}
@@ -173,14 +173,14 @@ export function AutoPanel({ profile, onSendToChat }: AutoPanelProps): JSX.Elemen
               fontSize: 9,
               background:
                 scanState === "ok"
-                  ? "rgba(16,185,129,0.18)"
+                  ? "rgba(150,178,128,0.18)"
                   : scanState === "err"
-                  ? "rgba(239,68,68,0.18)"
-                  : "rgba(255,255,255,0.025)",
+                  ? "rgba(200,104,92,0.18)"
+                  : "rgba(243,233,220,0.025)",
               border: `1px solid ${
-                scanState === "ok" ? "#10B981" : scanState === "err" ? "#EF4444" : c + "35"
+                scanState === "ok" ? "#96B280" : scanState === "err" ? "#C8685C" : c + "35"
               }`,
-              color: scanState === "ok" ? "#10B981" : scanState === "err" ? "#EF4444" : c,
+              color: scanState === "ok" ? "#96B280" : scanState === "err" ? "#C8685C" : c,
               borderRadius: 6,
               cursor: scanState === "running" ? "wait" : "pointer",
             }}
@@ -202,15 +202,15 @@ export function AutoPanel({ profile, onSendToChat }: AutoPanelProps): JSX.Elemen
               fontSize: 9,
               background:
                 briefState === "ok"
-                  ? "rgba(16,185,129,0.18)"
+                  ? "rgba(150,178,128,0.18)"
                   : briefState === "err"
-                  ? "rgba(239,68,68,0.18)"
-                  : `linear-gradient(135deg, ${c}20, rgba(245,158,11,0.12))`,
+                  ? "rgba(200,104,92,0.18)"
+                  : `linear-gradient(135deg, ${c}20, rgba(224,164,88,0.12))`,
               border: `1px solid ${
-                briefState === "ok" ? "#10B981" : briefState === "err" ? "#EF4444" : c + "45"
+                briefState === "ok" ? "#96B280" : briefState === "err" ? "#C8685C" : c + "45"
               }`,
               color:
-                briefState === "ok" ? "#10B981" : briefState === "err" ? "#EF4444" : c,
+                briefState === "ok" ? "#96B280" : briefState === "err" ? "#C8685C" : c,
               borderRadius: 6,
               cursor: briefState === "running" ? "wait" : "pointer",
             }}
@@ -238,7 +238,7 @@ export function AutoPanel({ profile, onSendToChat }: AutoPanelProps): JSX.Elemen
           <small>{overview?.criticalAlerts ?? 0} alta prioridade</small>
         </div>
         <div className="autonomy-metric">
-          <span className="hud-label" style={{ color: "#10B981" }}>24H</span>
+          <span className="hud-label" style={{ color: "#96B280" }}>24H</span>
           <strong>{overview?.last24hRuns ?? 0}</strong>
           <small>{overview?.failedLast24h ?? 0} falhas</small>
         </div>
@@ -246,13 +246,13 @@ export function AutoPanel({ profile, onSendToChat }: AutoPanelProps): JSX.Elemen
 
       {overview?.recent && overview.recent.length > 0 && (
         <section className="autonomy-recent">
-          <div className="hud-label" style={{ color: "rgba(255,255,255,0.22)", fontSize: 9 }}>EXECUÇÕES RECENTES</div>
+          <div className="hud-label" style={{ color: "rgba(243,233,220,0.22)", fontSize: 9 }}>EXECUÇÕES RECENTES</div>
           <div className="autonomy-timeline">
             {overview.recent.slice(0, 4).map((log) => {
               const ok = log.status === "success" || log.status === "executed" || log.status === "confirmed";
               return (
                 <div key={log.id} className="autonomy-log">
-                  <span style={{ background: ok ? "#10B981" : log.status === "failed" ? "#EF4444" : "#F59E0B" }} />
+                  <span style={{ background: ok ? "#96B280" : log.status === "failed" ? "#C8685C" : "#E0A458" }} />
                   <div>
                     <strong>{log.automationName}</strong>
                     <small>
@@ -364,9 +364,9 @@ export function AutoPanel({ profile, onSendToChat }: AutoPanelProps): JSX.Elemen
         </div>
         {(autonomyCore?.recentActions ?? []).length > 0 && (
           <div className="autonomy-policy-audit">
-            <div className="hud-label" style={{ color: "rgba(255,255,255,0.28)", fontSize: 9 }}>AUDITORIA DO CHAT EXECUTOR</div>
+            <div className="hud-label" style={{ color: "rgba(243,233,220,0.28)", fontSize: 9 }}>AUDITORIA DO CHAT EXECUTOR</div>
             {(autonomyCore?.recentActions ?? []).slice(0, 5).map((action) => {
-              const color = action.status === "executed" ? "#10B981" : action.status === "blocked" ? "#EF4444" : "#F59E0B";
+              const color = action.status === "executed" ? "#96B280" : action.status === "blocked" ? "#C8685C" : "#E0A458";
               return (
                 <div key={action.id} className="autonomy-log">
                   <span style={{ background: color }} />
@@ -416,7 +416,7 @@ export function AutoPanel({ profile, onSendToChat }: AutoPanelProps): JSX.Elemen
         ) : (
           <div className="decision-list">
             {(decisions ?? []).slice(0, 5).map((decision) => {
-              const color = decision.priority === "critical" || decision.priority === "high" ? "#F59E0B" : c;
+              const color = decision.priority === "critical" || decision.priority === "high" ? "#E0A458" : c;
               return (
                 <article key={decision.id} className="decision-card" style={{ borderColor: `${color}35` }}>
                   <div>
@@ -427,7 +427,7 @@ export function AutoPanel({ profile, onSendToChat }: AutoPanelProps): JSX.Elemen
                     {Boolean(decision.payload.internalAction) &&
                       typeof decision.payload.internalAction === "object" &&
                       !Array.isArray(decision.payload.internalAction) && (
-                        <small style={{ color: "#10B981" }}>
+                        <small style={{ color: "#96B280" }}>
                           EXECUTOR: {String((decision.payload.internalAction as { type?: unknown }).type ?? "acao interna")}
                         </small>
                       )}
@@ -459,7 +459,7 @@ export function AutoPanel({ profile, onSendToChat }: AutoPanelProps): JSX.Elemen
       {isLoading && (
         <div
           className="hud-label"
-          style={{ color: "rgba(255,255,255,0.3)", padding: 40, textAlign: "center" }}
+          style={{ color: "rgba(243,233,220,0.3)", padding: 40, textAlign: "center" }}
         >
           ◌ carregando automações…
         </div>
@@ -469,10 +469,10 @@ export function AutoPanel({ profile, onSendToChat }: AutoPanelProps): JSX.Elemen
         <div
           style={{
             padding: 16,
-            background: "rgba(239,68,68,0.08)",
-            border: "1px solid rgba(239,68,68,0.3)",
+            background: "rgba(200,104,92,0.08)",
+            border: "1px solid rgba(200,104,92,0.3)",
             borderRadius: 8,
-            color: "#EF4444",
+            color: "#C8685C",
             fontSize: 12,
           }}
         >
@@ -484,32 +484,32 @@ export function AutoPanel({ profile, onSendToChat }: AutoPanelProps): JSX.Elemen
         <div
           style={{
             padding: 20,
-            background: "rgba(255,255,255,0.02)",
-            border: "1px dashed rgba(124,58,237,0.3)",
+            background: "rgba(243,233,220,0.02)",
+            border: "1px dashed rgba(168,99,110,0.3)",
             borderRadius: 10,
             textAlign: "center",
             fontSize: 12,
-            color: "rgba(255,255,255,0.5)",
+            color: "rgba(243,233,220,0.5)",
           }}
         >
           Você ainda não tem automações.
           <br />
-          Clica em <strong style={{ color: "#7C3AED" }}>+ INSTALAR 7 PRÉ-CONFIG</strong> pra começar:
+          Clica em <strong style={{ color: "#A8636E" }}>+ INSTALAR 7 PRÉ-CONFIG</strong> pra começar:
           Morning Brief, Rotina Noturna, Content Planner, GitHub Nudge, Energy Check, Modo Foco, Deal Watch.
         </div>
       )}
 
       {autos &&
         autos.map((a, i) => {
-          const meta = TRIGGER_META[a.triggerType] ?? { label: a.triggerType.toUpperCase(), color: "#64748B" };
+          const meta = TRIGGER_META[a.triggerType] ?? { label: a.triggerType.toUpperCase(), color: "#8C7B6E" };
           return (
             <div
               key={a.id}
               style={{
                 padding: 14,
                 marginBottom: 9,
-                background: "rgba(255,255,255,0.015)",
-                border: `1px solid ${a.enabled ? meta.color + "25" : "rgba(255,255,255,0.03)"}`,
+                background: "rgba(243,233,220,0.015)",
+                border: `1px solid ${a.enabled ? meta.color + "25" : "rgba(243,233,220,0.03)"}`,
                 borderRadius: 9,
                 animation: `fadeUp ${0.1 + i * 0.05}s ease`,
               }}
@@ -520,7 +520,7 @@ export function AutoPanel({ profile, onSendToChat }: AutoPanelProps): JSX.Elemen
                   style={{
                     fontSize: 12,
                     fontWeight: 600,
-                    color: a.enabled ? "rgba(255,255,255,0.85)" : "rgba(255,255,255,0.3)",
+                    color: a.enabled ? "rgba(243,233,220,0.85)" : "rgba(243,233,220,0.3)",
                   }}
                 >
                   {a.name}
@@ -543,8 +543,8 @@ export function AutoPanel({ profile, onSendToChat }: AutoPanelProps): JSX.Elemen
                     style={{
                       fontSize: 7,
                       padding: "2px 6px",
-                      border: "1px solid rgba(245,158,11,0.4)",
-                      color: "#F59E0B",
+                      border: "1px solid rgba(224,164,88,0.4)",
+                      color: "#E0A458",
                       borderRadius: 3,
                     }}
                   >
@@ -556,7 +556,7 @@ export function AutoPanel({ profile, onSendToChat }: AutoPanelProps): JSX.Elemen
                   style={{
                     marginLeft: "auto",
                     fontSize: 8,
-                    color: "rgba(255,255,255,0.18)",
+                    color: "rgba(243,233,220,0.18)",
                   }}
                 >
                   {describeTrigger(a)}
@@ -567,7 +567,7 @@ export function AutoPanel({ profile, onSendToChat }: AutoPanelProps): JSX.Elemen
                 <div
                   style={{
                     fontSize: 11,
-                    color: "rgba(255,255,255,0.5)",
+                    color: "rgba(243,233,220,0.5)",
                     marginBottom: 10,
                     lineHeight: 1.5,
                   }}
@@ -583,9 +583,9 @@ export function AutoPanel({ profile, onSendToChat }: AutoPanelProps): JSX.Elemen
                   style={{
                     padding: "4px 10px",
                     fontSize: 9,
-                    background: a.enabled ? "rgba(16,185,129,0.15)" : "rgba(255,255,255,0.04)",
-                    border: `1px solid ${a.enabled ? "#10B98155" : "rgba(255,255,255,0.1)"}`,
-                    color: a.enabled ? "#10B981" : "rgba(255,255,255,0.4)",
+                    background: a.enabled ? "rgba(150,178,128,0.15)" : "rgba(243,233,220,0.04)",
+                    border: `1px solid ${a.enabled ? "#96B28055" : "rgba(243,233,220,0.1)"}`,
+                    color: a.enabled ? "#96B280" : "rgba(243,233,220,0.4)",
                     borderRadius: 5,
                     cursor: "pointer",
                   }}
@@ -617,8 +617,8 @@ export function AutoPanel({ profile, onSendToChat }: AutoPanelProps): JSX.Elemen
                     padding: "4px 8px",
                     fontSize: 9,
                     background: "transparent",
-                    border: "1px solid rgba(239,68,68,0.3)",
-                    color: "rgba(239,68,68,0.7)",
+                    border: "1px solid rgba(200,104,92,0.3)",
+                    color: "rgba(200,104,92,0.7)",
                     borderRadius: 5,
                     cursor: "pointer",
                   }}
@@ -630,8 +630,8 @@ export function AutoPanel({ profile, onSendToChat }: AutoPanelProps): JSX.Elemen
                     style={{
                       marginLeft: "auto",
                       fontSize: 9,
-                      color: "rgba(255,255,255,0.25)",
-                      fontFamily: "'Share Tech Mono', monospace",
+                      color: "rgba(243,233,220,0.25)",
+                      fontFamily: "'Manrope', monospace",
                       alignSelf: "center",
                     }}
                   >

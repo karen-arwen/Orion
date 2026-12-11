@@ -3,7 +3,7 @@ import remarkGfm from "remark-gfm";
 import type { CSSProperties, ReactNode } from "react";
 
 /* ═══════════════════════════════════════════════════════════════════
-   MARKDOWN RENDERER — HUD-style para mensagens do ORION.
+   MARKDOWN RENDERER — HUD-style para mensagens do NEXUS.
 
    Renderiza bold, italic, listas, code blocks, links e tabelas
    com a estetica sci-fi do projeto.
@@ -19,7 +19,7 @@ interface CodeProps { children?: ReactNode; className?: string }
 interface LinkProps { children?: ReactNode; href?: string }
 
 const mono: CSSProperties = {
-  fontFamily: "'Share Tech Mono', monospace",
+  fontFamily: "'Manrope', monospace",
 };
 
 export function MarkdownRenderer({ content, color }: MarkdownRendererProps): JSX.Element {
@@ -32,7 +32,7 @@ export function MarkdownRenderer({ content, color }: MarkdownRendererProps): JSX
         ),
 
         strong: ({ children }: NodeProps) => (
-          <strong style={{ color: "rgba(255,255,255,0.95)", fontWeight: 700 }}>{children}</strong>
+          <strong style={{ color: "rgba(243,233,220,0.95)", fontWeight: 700 }}>{children}</strong>
         ),
 
         em: ({ children }: NodeProps) => (
@@ -53,7 +53,7 @@ export function MarkdownRenderer({ content, color }: MarkdownRendererProps): JSX
                   border: `1px solid ${color}20`,
                   borderRadius: 8,
                   fontSize: 11,
-                  color: "rgba(255,255,255,0.78)",
+                  color: "rgba(243,233,220,0.78)",
                   overflowX: "auto",
                   lineHeight: 1.6,
                   whiteSpace: "pre",
@@ -116,13 +116,13 @@ export function MarkdownRenderer({ content, color }: MarkdownRendererProps): JSX
         ),
 
         h1: ({ children }: NodeProps) => (
-          <div style={{ fontSize: 16, fontWeight: 700, color: "rgba(255,255,255,0.9)", margin: "10px 0 6px", fontFamily: "'Rajdhani', sans-serif" }}>{children}</div>
+          <div style={{ fontSize: 16, fontWeight: 700, color: "rgba(243,233,220,0.9)", margin: "10px 0 6px", fontFamily: "'Manrope', sans-serif" }}>{children}</div>
         ),
         h2: ({ children }: NodeProps) => (
-          <div style={{ fontSize: 14, fontWeight: 700, color: "rgba(255,255,255,0.85)", margin: "8px 0 4px", fontFamily: "'Rajdhani', sans-serif" }}>{children}</div>
+          <div style={{ fontSize: 14, fontWeight: 700, color: "rgba(243,233,220,0.85)", margin: "8px 0 4px", fontFamily: "'Manrope', sans-serif" }}>{children}</div>
         ),
         h3: ({ children }: NodeProps) => (
-          <div style={{ fontSize: 13, fontWeight: 600, color, margin: "6px 0 3px", fontFamily: "'Rajdhani', sans-serif" }}>{children}</div>
+          <div style={{ fontSize: 13, fontWeight: 600, color, margin: "6px 0 3px", fontFamily: "'Manrope', sans-serif" }}>{children}</div>
         ),
 
         hr: () => (
@@ -134,7 +134,7 @@ export function MarkdownRenderer({ content, color }: MarkdownRendererProps): JSX
             borderLeft: `2px solid ${color}44`,
             paddingLeft: 12,
             margin: "6px 0",
-            color: "rgba(255,255,255,0.55)",
+            color: "rgba(243,233,220,0.55)",
             fontStyle: "italic",
           }}>
             {children}
@@ -165,8 +165,8 @@ export function MarkdownRenderer({ content, color }: MarkdownRendererProps): JSX
         td: ({ children }: NodeProps) => (
           <td style={{
             padding: "5px 10px",
-            borderBottom: "1px solid rgba(255,255,255,0.04)",
-            color: "rgba(255,255,255,0.65)",
+            borderBottom: "1px solid rgba(243,233,220,0.04)",
+            color: "rgba(243,233,220,0.65)",
           }}>
             {children}
           </td>

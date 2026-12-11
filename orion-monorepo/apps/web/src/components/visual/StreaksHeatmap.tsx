@@ -14,18 +14,18 @@ interface Props {
   maxPerDay: number;
 }
 
-const mono: CSSProperties = { fontFamily: "'Share Tech Mono', monospace" };
+const mono: CSSProperties = { fontFamily: "'Manrope', monospace" };
 const MONTHS = ["JAN", "FEV", "MAR", "ABR", "MAI", "JUN", "JUL", "AGO", "SET", "OUT", "NOV", "DEZ"];
 const CELL = 10;
 const GAP = 2;
 
 function getIntensity(count: number, max: number): string {
-  if (count === 0 || max === 0) return "rgba(255,255,255,0.03)";
+  if (count === 0 || max === 0) return "rgba(243,233,220,0.03)";
   const ratio = count / max;
-  if (ratio >= 0.9) return "#10B981";
-  if (ratio >= 0.6) return "#10B98188";
-  if (ratio >= 0.3) return "#10B98144";
-  return "#10B98122";
+  if (ratio >= 0.9) return "#96B280";
+  if (ratio >= 0.6) return "#96B28088";
+  if (ratio >= 0.3) return "#96B28044";
+  return "#96B28022";
 }
 
 export function StreaksHeatmap({ data, color, maxPerDay }: Props): JSX.Element {
@@ -90,7 +90,7 @@ export function StreaksHeatmap({ data, color, maxPerDay }: Props): JSX.Element {
       transition={{ duration: 0.35, delay: 0.15 }}
       style={{
         padding: "14px 16px",
-        background: "rgba(255,255,255,0.018)",
+        background: "rgba(243,233,220,0.018)",
         border: `1px solid ${color}18`,
         borderRadius: 10,
         marginBottom: 16,
@@ -102,8 +102,8 @@ export function StreaksHeatmap({ data, color, maxPerDay }: Props): JSX.Element {
           CONSISTENCIA
         </div>
         <div style={{ display: "flex", gap: 12 }}>
-          <span style={{ ...mono, fontSize: 10, color: "#10B981" }}>{currentStreak}d streak</span>
-          <span style={{ ...mono, fontSize: 10, color: "rgba(255,255,255,0.3)" }}>{totalDays} dias ativos</span>
+          <span style={{ ...mono, fontSize: 10, color: "#96B280" }}>{currentStreak}d streak</span>
+          <span style={{ ...mono, fontSize: 10, color: "rgba(243,233,220,0.3)" }}>{totalDays} dias ativos</span>
         </div>
       </div>
 
@@ -117,7 +117,7 @@ export function StreaksHeatmap({ data, color, maxPerDay }: Props): JSX.Element {
               left: 16 + m.weekIdx * (CELL + GAP),
               ...mono,
               fontSize: 7,
-              color: "rgba(255,255,255,0.2)",
+              color: "rgba(243,233,220,0.2)",
             }}
           >
             {m.label}
@@ -151,11 +151,11 @@ export function StreaksHeatmap({ data, color, maxPerDay }: Props): JSX.Element {
 
       {/* Legend */}
       <div style={{ display: "flex", alignItems: "center", gap: 4, marginTop: 8, justifyContent: "flex-end" }}>
-        <span style={{ ...mono, fontSize: 7, color: "rgba(255,255,255,0.2)" }}>MENOS</span>
-        {["rgba(255,255,255,0.03)", "#10B98122", "#10B98144", "#10B98188", "#10B981"].map((c, i) => (
+        <span style={{ ...mono, fontSize: 7, color: "rgba(243,233,220,0.2)" }}>MENOS</span>
+        {["rgba(243,233,220,0.03)", "#96B28022", "#96B28044", "#96B28088", "#96B280"].map((c, i) => (
           <div key={i} style={{ width: 8, height: 8, borderRadius: 1, background: c }} />
         ))}
-        <span style={{ ...mono, fontSize: 7, color: "rgba(255,255,255,0.2)" }}>MAIS</span>
+        <span style={{ ...mono, fontSize: 7, color: "rgba(243,233,220,0.2)" }}>MAIS</span>
       </div>
     </motion.div>
   );

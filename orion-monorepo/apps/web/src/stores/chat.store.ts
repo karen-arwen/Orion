@@ -37,17 +37,17 @@ export const useChatStore = create<ChatStore>((set, get) => ({
     const welcome: ChatMessage = {
       id: "welcome",
       role: "assistant",
-      content: `Sistemas reinicializados. Bem-vindo(a), ${profile.name}.
+      content: `Que bom te ver, ${profile.name}. ✦
 
-Sou O.R.I.O.N — seu sistema operacional pessoal. ${
+Sou a Lumi, sua companheira no NEXUS. ${
         profile.mode === "STARK"
-          ? "Modo STARK ativo: vou antecipar suas necessidades."
+          ? "Modo STARK: vou me antecipar ao que você precisa."
           : profile.mode === "SILENCIOSO"
           ? "Modo SILENCIOSO: só falo quando crítico."
-          : "Modo NORMAL: proativo com bom senso."
+          : "Modo NORMAL: proativa, com bom senso."
       }
 
-O que fazemos primeiro?`,
+Suas missões de hoje já estão no painel. Por onde começamos?`,
     };
     set({ messages: [welcome] });
   },

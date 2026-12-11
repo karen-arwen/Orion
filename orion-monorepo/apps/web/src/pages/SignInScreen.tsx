@@ -1,22 +1,31 @@
 import { SignIn } from "@clerk/clerk-react";
-import { NeuralRing } from "../components/visual/NeuralRing.js";
+import { Lumi } from "../components/nexus/Lumi.js";
 
 /**
- * Tela de boot do O.R.I.O.N — login com Google via Clerk.
- * Estética HUD: anéis neurais animados + label cyan.
+ * Tela de entrada do NEXUS — login via Clerk, no visual espresso + dourado.
  */
 export function SignInScreen(): JSX.Element {
   return (
-    <div className="flex h-screen w-screen items-center justify-center bg-orion-bg">
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_50%,rgba(0,212,255,0.08),transparent_60%),radial-gradient(circle_at_70%_50%,rgba(124,58,237,0.06),transparent_60%)]" />
-      <div className="relative z-10 flex flex-col items-center gap-8">
-        <NeuralRing color="#00D4FF" size={90} />
-        <div className="text-center">
-          <div className="hud-label text-2xl text-orion-primary text-glow">O.R.I.O.N</div>
-          <div className="mt-1 text-[10px] tracking-[0.3em] text-white/30">
-            OMNI-RESPONSIVE INTELLIGENT OPERATING NEXUS
-          </div>
-          <div className="mt-4 text-xs text-white/40">Autorize seu acesso para inicializar o núcleo.</div>
+    <div
+      className="nx-root"
+      style={{
+        minHeight: "100dvh",
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "center",
+        padding: "calc(32px + var(--nx-safe-top)) 20px calc(32px + var(--nx-safe-bottom))",
+      }}
+    >
+      <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 22, width: "100%", maxWidth: 420 }}>
+        <Lumi rank="B" size={120} />
+        <div style={{ textAlign: "center" }}>
+          <div className="nx-eyebrow">Bem-vindo(a) de volta</div>
+          <h1 className="nx-display nx-gold-text" style={{ fontSize: 52, margin: "6px 0 4px", lineHeight: 1 }}>
+            NEXUS
+          </h1>
+          <p style={{ color: "rgb(var(--nx-muted))", fontSize: 14, margin: 0 }}>
+            Sua vida, um rank de cada vez.
+          </p>
         </div>
         <SignIn
           routing="path"
@@ -24,15 +33,22 @@ export function SignInScreen(): JSX.Element {
           signUpUrl="/sign-in"
           appearance={{
             variables: {
-              colorPrimary: "#00D4FF",
-              colorBackground: "#0A0F1A",
-              colorText: "#fff",
-              colorInputBackground: "#030509",
-              colorInputText: "#fff",
-              borderRadius: "8px",
+              colorPrimary: "#D4AF6A",
+              colorBackground: "#241A15",
+              colorText: "#F3E9DC",
+              colorTextSecondary: "#B5A493",
+              colorInputBackground: "#1B1310",
+              colorInputText: "#F3E9DC",
+              colorNeutral: "#F3E9DC",
+              fontFamily: "Manrope, system-ui, sans-serif",
+              borderRadius: "14px",
             },
             elements: {
-              card: "border border-cyan-500/20 shadow-[0_0_40px_rgba(0,212,255,0.15)]",
+              rootBox: { width: "100%" },
+              cardBox: { width: "100%", boxShadow: "0 24px 60px rgba(0,0,0,0.45)", border: "1px solid rgba(212,175,106,0.22)" },
+              card: { background: "#241A15" },
+              headerTitle: { fontFamily: "'Cormorant Garamond', Georgia, serif", fontSize: "26px", fontWeight: 600 },
+              formButtonPrimary: { background: "linear-gradient(180deg,#E3C27F,#B8924F)", color: "#1B1310", fontWeight: 700 },
             },
           }}
         />

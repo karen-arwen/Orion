@@ -115,12 +115,12 @@ function BootSplash(): JSX.Element {
         display: "flex",
         alignItems: "center",
         justifyContent: "center",
-        background: "#030509",
-        color: "#00D4FF",
-        fontFamily: "'Share Tech Mono', monospace",
+        background: "#1B1310",
+        color: "#D4AF6A",
+        fontFamily: "'Manrope', monospace",
         letterSpacing: "0.3em",
         fontSize: 12,
-        textShadow: "0 0 12px #00D4FF80",
+        textShadow: "0 0 12px #D4AF6A80",
       }}
     >
       ◌ INICIALIZANDO NÚCLEO…
@@ -129,7 +129,7 @@ function BootSplash(): JSX.Element {
 }
 
 /**
- * Shell raiz do O.R.I.O.N. Tudo passa por aqui.
+ * Shell raiz do NEXUS Tudo passa por aqui.
  * - SignedOut → tela de login Stark
  * - SignedIn sem onboarding → OnboardingScreen
  * - SignedIn com onboarding → painel completo

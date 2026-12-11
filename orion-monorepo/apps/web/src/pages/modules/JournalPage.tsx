@@ -5,17 +5,17 @@ import {
   useSaveJournal, useGenerateInsight, useJournalInsight,
 } from "../../hooks/modules/useJournal.js";
 
-const CYAN   = "#00D4FF";
-const GOLD   = "#F59E0B";
-const GREEN  = "#10B981";
-const PURPLE = "#7C3AED";
-const RED    = "#EF4444";
-const PINK   = "#EC4899";
+const CYAN   = "#D4AF6A";
+const GOLD   = "#E0A458";
+const GREEN  = "#96B280";
+const PURPLE = "#A8636E";
+const RED    = "#C8685C";
+const PINK   = "#C77D8A";
 
 /* ── Mood selector ── */
 const MOODS = [
   { value: 1, label: "Pessimo",  emoji: "◌", color: RED    },
-  { value: 2, label: "Ruim",     emoji: "◎", color: "#F97316" },
+  { value: 2, label: "Ruim",     emoji: "◎", color: "#D08A55" },
   { value: 3, label: "Ok",       emoji: "◈", color: GOLD   },
   { value: 4, label: "Bom",      emoji: "▸", color: GREEN  },
   { value: 5, label: "Excelente",emoji: "✦", color: CYAN   },
@@ -79,7 +79,7 @@ function MoodChart({ history }: { history: Array<{ date: string; mood: number; e
       {/* Grid lines */}
       {[1, 2, 3, 4, 5].map(v => (
         <line key={v} x1={pad} x2={W - pad} y1={yScale(v)} y2={yScale(v)}
-          stroke="rgba(255,255,255,0.04)" strokeWidth="1" />
+          stroke="rgba(243,233,220,0.04)" strokeWidth="1" />
       ))}
       {/* Energy line */}
       <path d={energyPath} fill="none" stroke={GOLD} strokeWidth="1.5" strokeOpacity="0.5" strokeDasharray="4 3" />
@@ -90,14 +90,14 @@ function MoodChart({ history }: { history: Array<{ date: string; mood: number; e
         const mood = MOODS.find(m => m.value === d.mood);
         return (
           <circle key={i} cx={pad + i * xStep} cy={yScale(d.mood)} r={3}
-            fill={mood?.color ?? CYAN} stroke="#030509" strokeWidth="1.5" />
+            fill={mood?.color ?? CYAN} stroke="#1B1310" strokeWidth="1.5" />
         );
       })}
       {/* Labels */}
-      <text x={pad} y={H} fill="rgba(255,255,255,0.2)" fontSize="8" fontFamily="'Share Tech Mono', monospace">
+      <text x={pad} y={H} fill="rgba(243,233,220,0.2)" fontSize="8" fontFamily="'Manrope', monospace">
         {recent[0]?.date.slice(5) ?? ""}
       </text>
-      <text x={W - pad} y={H} textAnchor="end" fill="rgba(255,255,255,0.2)" fontSize="8" fontFamily="'Share Tech Mono', monospace">
+      <text x={W - pad} y={H} textAnchor="end" fill="rgba(243,233,220,0.2)" fontSize="8" fontFamily="'Manrope', monospace">
         {recent[recent.length - 1]?.date.slice(5) ?? ""}
       </text>
     </svg>
@@ -112,9 +112,9 @@ function InsightPanel({ date }: InsightPanelProps): JSX.Element {
 
   if (isLoading) {
     return (
-      <div style={{ padding: 20, textAlign: "center", color: CYAN, fontFamily: "'Share Tech Mono', monospace", fontSize: 10 }}>
+      <div style={{ padding: 20, textAlign: "center", color: CYAN, fontFamily: "'Manrope', monospace", fontSize: 10 }}>
         <motion.div animate={{ opacity: [0.4, 1, 0.4] }} transition={{ repeat: Infinity, duration: 1.5 }}>
-          ◌ ORION ANALISANDO...
+          ◌ NEXUS ANALISANDO...
         </motion.div>
       </div>
     );
@@ -123,14 +123,14 @@ function InsightPanel({ date }: InsightPanelProps): JSX.Element {
   if (!insight) {
     return (
       <div style={{ padding: 20, textAlign: "center" }}>
-        <div style={{ fontSize: 10, color: "rgba(255,255,255,0.3)", fontFamily: "'Share Tech Mono', monospace", marginBottom: 12 }}>
-          ORION ainda nao analisou este dia
+        <div style={{ fontSize: 10, color: "rgba(243,233,220,0.3)", fontFamily: "'Manrope', monospace", marginBottom: 12 }}>
+          NEXUS ainda nao analisou este dia
         </div>
         <button
           onClick={() => void generate.mutateAsync(date)}
           disabled={generate.isPending}
-          style={{ padding: "10px 20px", background: `${PURPLE}15`, border: `1px solid ${PURPLE}40`, color: PURPLE, borderRadius: 8, cursor: "pointer", fontFamily: "'Share Tech Mono', monospace", fontSize: 10, letterSpacing: "0.08em" }}>
-          {generate.isPending ? "◌ GERANDO..." : "✦ ANALISAR COM ORION"}
+          style={{ padding: "10px 20px", background: `${PURPLE}15`, border: `1px solid ${PURPLE}40`, color: PURPLE, borderRadius: 8, cursor: "pointer", fontFamily: "'Manrope', monospace", fontSize: 10, letterSpacing: "0.08em" }}>
+          {generate.isPending ? "◌ GERANDO..." : "✦ ANALISAR COM NEXUS"}
         </button>
       </div>
     );
@@ -141,10 +141,10 @@ function InsightPanel({ date }: InsightPanelProps): JSX.Element {
       style={{ display: "flex", flexDirection: "column", gap: 14 }}>
       {/* Summary */}
       <div style={{ padding: "14px 16px", background: `${PURPLE}08`, border: `1px solid ${PURPLE}20`, borderRadius: 10 }}>
-        <div style={{ fontSize: 9, color: PURPLE, fontFamily: "'Share Tech Mono', monospace", marginBottom: 6, letterSpacing: "0.1em" }}>
-          ◉ ANALISE ORION
+        <div style={{ fontSize: 9, color: PURPLE, fontFamily: "'Manrope', monospace", marginBottom: 6, letterSpacing: "0.1em" }}>
+          ◉ ANALISE NEXUS
         </div>
-        <p style={{ margin: 0, fontSize: 12, color: "rgba(255,255,255,0.8)", lineHeight: 1.6, fontFamily: "'Rajdhani', sans-serif" }}>
+        <p style={{ margin: 0, fontSize: 12, color: "rgba(243,233,220,0.8)", lineHeight: 1.6, fontFamily: "'Manrope', sans-serif" }}>
           {insight.summary}
         </p>
       </div>
@@ -152,14 +152,14 @@ function InsightPanel({ date }: InsightPanelProps): JSX.Element {
       {/* Patterns */}
       {insight.patterns.length > 0 && (
         <div>
-          <div style={{ fontSize: 9, color: "rgba(255,255,255,0.3)", fontFamily: "'Share Tech Mono', monospace", marginBottom: 8, letterSpacing: "0.08em" }}>
+          <div style={{ fontSize: 9, color: "rgba(243,233,220,0.3)", fontFamily: "'Manrope', monospace", marginBottom: 8, letterSpacing: "0.08em" }}>
             PADROES DETECTADOS
           </div>
           <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
             {insight.patterns.map((p, i) => (
               <div key={i} style={{ display: "flex", gap: 10, alignItems: "flex-start" }}>
                 <span style={{ color: CYAN, fontSize: 10, flexShrink: 0, marginTop: 2 }}>▸</span>
-                <span style={{ fontSize: 11, color: "rgba(255,255,255,0.7)", fontFamily: "'Rajdhani', sans-serif", lineHeight: 1.5 }}>{p}</span>
+                <span style={{ fontSize: 11, color: "rgba(243,233,220,0.7)", fontFamily: "'Manrope', sans-serif", lineHeight: 1.5 }}>{p}</span>
               </div>
             ))}
           </div>
@@ -169,12 +169,12 @@ function InsightPanel({ date }: InsightPanelProps): JSX.Element {
       {/* Suggestions */}
       {insight.suggestions.length > 0 && (
         <div>
-          <div style={{ fontSize: 9, color: "rgba(255,255,255,0.3)", fontFamily: "'Share Tech Mono', monospace", marginBottom: 8, letterSpacing: "0.08em" }}>
-            SUGESTOES DO ORION
+          <div style={{ fontSize: 9, color: "rgba(243,233,220,0.3)", fontFamily: "'Manrope', monospace", marginBottom: 8, letterSpacing: "0.08em" }}>
+            SUGESTOES DO NEXUS
           </div>
           <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
             {insight.suggestions.map((s, i) => (
-              <div key={i} style={{ padding: "8px 12px", background: `${CYAN}06`, border: `1px solid ${CYAN}15`, borderRadius: 8, fontSize: 11, color: "rgba(255,255,255,0.75)", fontFamily: "'Rajdhani', sans-serif", lineHeight: 1.5 }}>
+              <div key={i} style={{ padding: "8px 12px", background: `${CYAN}06`, border: `1px solid ${CYAN}15`, borderRadius: 8, fontSize: 11, color: "rgba(243,233,220,0.75)", fontFamily: "'Manrope', sans-serif", lineHeight: 1.5 }}>
                 {s}
               </div>
             ))}
@@ -184,8 +184,8 @@ function InsightPanel({ date }: InsightPanelProps): JSX.Element {
 
       {/* Affirmation */}
       <div style={{ padding: "14px 16px", background: `${GOLD}08`, border: `1px solid ${GOLD}25`, borderRadius: 10, textAlign: "center" }}>
-        <div style={{ fontSize: 9, color: GOLD, fontFamily: "'Share Tech Mono', monospace", marginBottom: 6, letterSpacing: "0.1em" }}>✦ AFIRMACAO</div>
-        <p style={{ margin: 0, fontSize: 12, color: GOLD, fontFamily: "'Rajdhani', sans-serif", fontStyle: "italic", lineHeight: 1.6 }}>
+        <div style={{ fontSize: 9, color: GOLD, fontFamily: "'Manrope', monospace", marginBottom: 6, letterSpacing: "0.1em" }}>✦ AFIRMACAO</div>
+        <p style={{ margin: 0, fontSize: 12, color: GOLD, fontFamily: "'Manrope', sans-serif", fontStyle: "italic", lineHeight: 1.6 }}>
           "{insight.affirmation}"
         </p>
       </div>
@@ -206,8 +206,8 @@ function HistoryItem({ entry, selected, onClick }: {
       onClick={onClick}
       style={{
         padding: "12px 14px",
-        background: selected ? `${CYAN}08` : "rgba(255,255,255,0.02)",
-        border: `1px solid ${selected ? CYAN + "30" : "rgba(255,255,255,0.05)"}`,
+        background: selected ? `${CYAN}08` : "rgba(243,233,220,0.02)",
+        border: `1px solid ${selected ? CYAN + "30" : "rgba(243,233,220,0.05)"}`,
         borderRadius: 10, cursor: "pointer",
         display: "flex", alignItems: "center", gap: 12,
       }}>
@@ -221,10 +221,10 @@ function HistoryItem({ entry, selected, onClick }: {
         {mood?.emoji ?? "◈"}
       </div>
       <div style={{ flex: 1, minWidth: 0 }}>
-        <div style={{ fontSize: 11, fontFamily: "'Share Tech Mono', monospace", color: "rgba(255,255,255,0.7)", marginBottom: 2 }}>
+        <div style={{ fontSize: 11, fontFamily: "'Manrope', monospace", color: "rgba(243,233,220,0.7)", marginBottom: 2 }}>
           {entry.date}
         </div>
-        <div style={{ fontSize: 11, color: "rgba(255,255,255,0.5)", fontFamily: "'Rajdhani', sans-serif", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
+        <div style={{ fontSize: 11, color: "rgba(243,233,220,0.5)", fontFamily: "'Manrope', sans-serif", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
           {entry.highlight || "Sem destaque"}
         </div>
       </div>
@@ -283,24 +283,24 @@ function JournalWizard({ initial, onSave, onCancel }: WizardProps): JSX.Element 
   const removeTag = (tag: string): void => setDraft(d => ({ ...d, tags: d.tags.filter(t => t !== tag) }));
 
   return (
-    <div style={{ position: "fixed", inset: 0, zIndex: 1000, background: "rgba(3,5,9,0.94)", backdropFilter: "blur(14px)", display: "flex", alignItems: "center", justifyContent: "center", padding: 20 }}>
+    <div style={{ position: "fixed", inset: 0, zIndex: 1000, background: "rgba(27,19,16,0.94)", backdropFilter: "blur(14px)", display: "flex", alignItems: "center", justifyContent: "center", padding: 20 }}>
       <motion.div
         initial={{ opacity: 0, scale: 0.96 }}
         animate={{ opacity: 1, scale: 1 }}
-        style={{ width: "min(540px, 95vw)", background: "rgba(3,5,9,0.98)", border: `1px solid ${CYAN}25`, borderRadius: 16, overflow: "hidden", boxShadow: `0 0 60px ${CYAN}12` }}>
+        style={{ width: "min(540px, 95vw)", background: "rgba(27,19,16,0.98)", border: `1px solid ${CYAN}25`, borderRadius: 16, overflow: "hidden", boxShadow: `0 0 60px ${CYAN}12` }}>
 
         {/* Progress bar */}
-        <div style={{ height: 2, background: "rgba(255,255,255,0.04)" }}>
+        <div style={{ height: 2, background: "rgba(243,233,220,0.04)" }}>
           <motion.div animate={{ width: `${((step + 1) / PROMPT_STEPS.length) * 100}%` }}
             style={{ height: "100%", background: `linear-gradient(90deg, ${CYAN}, ${PURPLE})` }} />
         </div>
 
         {/* Header */}
         <div style={{ padding: "20px 24px 0", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-          <div style={{ fontSize: 9, color: "rgba(255,255,255,0.2)", fontFamily: "'Share Tech Mono', monospace" }}>
+          <div style={{ fontSize: 9, color: "rgba(243,233,220,0.2)", fontFamily: "'Manrope', monospace" }}>
             {step + 1} / {PROMPT_STEPS.length}
           </div>
-          <button onClick={onCancel} style={{ background: "none", border: "none", color: "rgba(255,255,255,0.25)", cursor: "pointer", fontSize: 18 }}>×</button>
+          <button onClick={onCancel} style={{ background: "none", border: "none", color: "rgba(243,233,220,0.25)", cursor: "pointer", fontSize: 18 }}>×</button>
         </div>
 
         {/* Step content */}
@@ -309,10 +309,10 @@ function JournalWizard({ initial, onSave, onCancel }: WizardProps): JSX.Element 
             style={{ padding: "16px 24px 24px", minHeight: 260 }}>
             <div style={{ marginBottom: 20 }}>
               <div style={{ fontSize: 18, color: CYAN, marginBottom: 4 }}>{currentStep.icon}</div>
-              <div style={{ fontSize: 16, fontFamily: "'Share Tech Mono', monospace", color: "rgba(255,255,255,0.9)", marginBottom: 6 }}>
+              <div style={{ fontSize: 16, fontFamily: "'Manrope', monospace", color: "rgba(243,233,220,0.9)", marginBottom: 6 }}>
                 {currentStep.title}
               </div>
-              <div style={{ fontSize: 11, color: "rgba(255,255,255,0.35)", fontFamily: "'Rajdhani', sans-serif" }}>
+              <div style={{ fontSize: 11, color: "rgba(243,233,220,0.35)", fontFamily: "'Manrope', sans-serif" }}>
                 {currentStep.subtitle}
               </div>
             </div>
@@ -321,26 +321,26 @@ function JournalWizard({ initial, onSave, onCancel }: WizardProps): JSX.Element 
             {step === 0 && (
               <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
                 <div>
-                  <div style={{ fontSize: 9, color: "rgba(255,255,255,0.3)", fontFamily: "'Share Tech Mono', monospace", marginBottom: 10 }}>HUMOR</div>
+                  <div style={{ fontSize: 9, color: "rgba(243,233,220,0.3)", fontFamily: "'Manrope', monospace", marginBottom: 10 }}>HUMOR</div>
                   <div style={{ display: "flex", gap: 8 }}>
                     {MOODS.map(m => (
                       <button key={m.value} onClick={() => setDraft(d => ({ ...d, mood: m.value }))}
-                        style={{ flex: 1, padding: "12px 6px", background: draft.mood === m.value ? `${m.color}20` : "rgba(255,255,255,0.03)", border: `1.5px solid ${draft.mood === m.value ? m.color + "80" : "rgba(255,255,255,0.06)"}`, borderRadius: 10, cursor: "pointer", display: "flex", flexDirection: "column", alignItems: "center", gap: 4, transition: "all 0.15s" }}>
+                        style={{ flex: 1, padding: "12px 6px", background: draft.mood === m.value ? `${m.color}20` : "rgba(243,233,220,0.03)", border: `1.5px solid ${draft.mood === m.value ? m.color + "80" : "rgba(243,233,220,0.06)"}`, borderRadius: 10, cursor: "pointer", display: "flex", flexDirection: "column", alignItems: "center", gap: 4, transition: "all 0.15s" }}>
                         <span style={{ fontSize: 18, color: m.color }}>{m.emoji}</span>
-                        <span style={{ fontSize: 8, color: draft.mood === m.value ? m.color : "rgba(255,255,255,0.3)", fontFamily: "'Share Tech Mono', monospace" }}>{m.label}</span>
+                        <span style={{ fontSize: 8, color: draft.mood === m.value ? m.color : "rgba(243,233,220,0.3)", fontFamily: "'Manrope', monospace" }}>{m.label}</span>
                       </button>
                     ))}
                   </div>
                 </div>
                 <div>
-                  <div style={{ fontSize: 9, color: "rgba(255,255,255,0.3)", fontFamily: "'Share Tech Mono', monospace", marginBottom: 8 }}>
+                  <div style={{ fontSize: 9, color: "rgba(243,233,220,0.3)", fontFamily: "'Manrope', monospace", marginBottom: 8 }}>
                     ENERGIA · {ENERGY_LABELS[draft.energy - 1]}
                   </div>
                   <input type="range" min={1} max={5} value={draft.energy} onChange={e => setDraft(d => ({ ...d, energy: Number(e.target.value) }))}
                     style={{ width: "100%", accentColor: GOLD }} />
                   <div style={{ display: "flex", justifyContent: "space-between", marginTop: 4 }}>
                     {ENERGY_LABELS.map((l, i) => (
-                      <span key={i} style={{ fontSize: 7, color: draft.energy === i + 1 ? GOLD : "rgba(255,255,255,0.2)", fontFamily: "'Share Tech Mono', monospace" }}>
+                      <span key={i} style={{ fontSize: 7, color: draft.energy === i + 1 ? GOLD : "rgba(243,233,220,0.2)", fontFamily: "'Manrope', monospace" }}>
                         {i + 1}
                       </span>
                     ))}
@@ -359,7 +359,7 @@ function JournalWizard({ initial, onSave, onCancel }: WizardProps): JSX.Element 
                       value={g}
                       onChange={e => setDraft(d => { const arr = [...d.gratitude]; arr[i] = e.target.value; return { ...d, gratitude: arr }; })}
                       placeholder={["Algo que voce tem...", "Alguem que voce aprecia...", "Um momento de hoje..."][i] ?? ""}
-                      style={{ flex: 1, padding: "10px 12px", background: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 8, color: "rgba(255,255,255,0.85)", fontFamily: "'Rajdhani', sans-serif", fontSize: 12, outline: "none" }} />
+                      style={{ flex: 1, padding: "10px 12px", background: "rgba(243,233,220,0.03)", border: "1px solid rgba(243,233,220,0.08)", borderRadius: 8, color: "rgba(243,233,220,0.85)", fontFamily: "'Manrope', sans-serif", fontSize: 12, outline: "none" }} />
                   </div>
                 ))}
               </div>
@@ -372,7 +372,7 @@ function JournalWizard({ initial, onSave, onCancel }: WizardProps): JSX.Element 
                 onChange={e => setDraft(d => ({ ...d, highlight: e.target.value }))}
                 placeholder="O melhor momento, conquista ou aprendizado de hoje..."
                 rows={4}
-                style={{ width: "100%", padding: "12px 14px", background: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 10, color: "rgba(255,255,255,0.85)", fontFamily: "'Rajdhani', sans-serif", fontSize: 12, outline: "none", resize: "vertical", boxSizing: "border-box", lineHeight: 1.6 }} />
+                style={{ width: "100%", padding: "12px 14px", background: "rgba(243,233,220,0.03)", border: "1px solid rgba(243,233,220,0.08)", borderRadius: 10, color: "rgba(243,233,220,0.85)", fontFamily: "'Manrope', sans-serif", fontSize: 12, outline: "none", resize: "vertical", boxSizing: "border-box", lineHeight: 1.6 }} />
             )}
 
             {/* Step 3: Challenge */}
@@ -382,7 +382,7 @@ function JournalWizard({ initial, onSave, onCancel }: WizardProps): JSX.Element 
                 onChange={e => setDraft(d => ({ ...d, challenge: e.target.value }))}
                 placeholder="O que foi dificil hoje? O que voce aprendeu com isso?"
                 rows={4}
-                style={{ width: "100%", padding: "12px 14px", background: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 10, color: "rgba(255,255,255,0.85)", fontFamily: "'Rajdhani', sans-serif", fontSize: 12, outline: "none", resize: "vertical", boxSizing: "border-box", lineHeight: 1.6 }} />
+                style={{ width: "100%", padding: "12px 14px", background: "rgba(243,233,220,0.03)", border: "1px solid rgba(243,233,220,0.08)", borderRadius: 10, color: "rgba(243,233,220,0.85)", fontFamily: "'Manrope', sans-serif", fontSize: 12, outline: "none", resize: "vertical", boxSizing: "border-box", lineHeight: 1.6 }} />
             )}
 
             {/* Step 4: Reflection */}
@@ -392,14 +392,14 @@ function JournalWizard({ initial, onSave, onCancel }: WizardProps): JSX.Element 
                 onChange={e => setDraft(d => ({ ...d, reflection: e.target.value }))}
                 placeholder="Pensamentos livres, ideias, o que esta na sua mente..."
                 rows={5}
-                style={{ width: "100%", padding: "12px 14px", background: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 10, color: "rgba(255,255,255,0.85)", fontFamily: "'Rajdhani', sans-serif", fontSize: 12, outline: "none", resize: "vertical", boxSizing: "border-box", lineHeight: 1.6 }} />
+                style={{ width: "100%", padding: "12px 14px", background: "rgba(243,233,220,0.03)", border: "1px solid rgba(243,233,220,0.08)", borderRadius: 10, color: "rgba(243,233,220,0.85)", fontFamily: "'Manrope', sans-serif", fontSize: 12, outline: "none", resize: "vertical", boxSizing: "border-box", lineHeight: 1.6 }} />
             )}
 
             {/* Step 5: Intentions + Tags */}
             {step === 5 && (
               <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
                 <div>
-                  <div style={{ fontSize: 9, color: "rgba(255,255,255,0.3)", fontFamily: "'Share Tech Mono', monospace", marginBottom: 8 }}>INTENCOES</div>
+                  <div style={{ fontSize: 9, color: "rgba(243,233,220,0.3)", fontFamily: "'Manrope', monospace", marginBottom: 8 }}>INTENCOES</div>
                   {draft.intentions.map((intent, i) => (
                     <div key={i} style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 6 }}>
                       <span style={{ color: CYAN, fontSize: 10 }}>◈</span>
@@ -407,19 +407,19 @@ function JournalWizard({ initial, onSave, onCancel }: WizardProps): JSX.Element 
                         value={intent}
                         onChange={e => setDraft(d => { const arr = [...d.intentions]; arr[i] = e.target.value; return { ...d, intentions: arr }; })}
                         placeholder={`Intencao ${i + 1}...`}
-                        style={{ flex: 1, padding: "8px 12px", background: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 8, color: "rgba(255,255,255,0.85)", fontFamily: "'Rajdhani', sans-serif", fontSize: 12, outline: "none" }} />
+                        style={{ flex: 1, padding: "8px 12px", background: "rgba(243,233,220,0.03)", border: "1px solid rgba(243,233,220,0.08)", borderRadius: 8, color: "rgba(243,233,220,0.85)", fontFamily: "'Manrope', sans-serif", fontSize: 12, outline: "none" }} />
                     </div>
                   ))}
                   <button onClick={() => setDraft(d => ({ ...d, intentions: [...d.intentions, ""] }))}
-                    style={{ fontSize: 9, color: CYAN, background: "none", border: "none", cursor: "pointer", fontFamily: "'Share Tech Mono', monospace", padding: 0, marginLeft: 18 }}>
+                    style={{ fontSize: 9, color: CYAN, background: "none", border: "none", cursor: "pointer", fontFamily: "'Manrope', monospace", padding: 0, marginLeft: 18 }}>
                     + ADICIONAR
                   </button>
                 </div>
                 <div>
-                  <div style={{ fontSize: 9, color: "rgba(255,255,255,0.3)", fontFamily: "'Share Tech Mono', monospace", marginBottom: 8 }}>TAGS</div>
+                  <div style={{ fontSize: 9, color: "rgba(243,233,220,0.3)", fontFamily: "'Manrope', monospace", marginBottom: 8 }}>TAGS</div>
                   <div style={{ display: "flex", gap: 6, marginBottom: 8, flexWrap: "wrap" }}>
                     {draft.tags.map(tag => (
-                      <span key={tag} style={{ padding: "3px 10px", background: `${PURPLE}15`, border: `1px solid ${PURPLE}30`, borderRadius: 20, fontSize: 10, color: PURPLE, fontFamily: "'Rajdhani', sans-serif", cursor: "pointer" }}
+                      <span key={tag} style={{ padding: "3px 10px", background: `${PURPLE}15`, border: `1px solid ${PURPLE}30`, borderRadius: 20, fontSize: 10, color: PURPLE, fontFamily: "'Manrope', sans-serif", cursor: "pointer" }}
                         onClick={() => removeTag(tag)}>
                         {tag} ×
                       </span>
@@ -428,8 +428,8 @@ function JournalWizard({ initial, onSave, onCancel }: WizardProps): JSX.Element 
                   <div style={{ display: "flex", gap: 8 }}>
                     <input value={tagInput} onChange={e => setTagInput(e.target.value)} onKeyDown={e => e.key === "Enter" && addTag()}
                       placeholder="produtividade, saude, trabalho..."
-                      style={{ flex: 1, padding: "8px 12px", background: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 8, color: "rgba(255,255,255,0.8)", fontFamily: "'Rajdhani', sans-serif", fontSize: 12, outline: "none" }} />
-                    <button onClick={addTag} style={{ padding: "8px 14px", background: `${PURPLE}12`, border: `1px solid ${PURPLE}35`, color: PURPLE, borderRadius: 8, cursor: "pointer", fontFamily: "'Share Tech Mono', monospace", fontSize: 10 }}>+</button>
+                      style={{ flex: 1, padding: "8px 12px", background: "rgba(243,233,220,0.03)", border: "1px solid rgba(243,233,220,0.08)", borderRadius: 8, color: "rgba(243,233,220,0.8)", fontFamily: "'Manrope', sans-serif", fontSize: 12, outline: "none" }} />
+                    <button onClick={addTag} style={{ padding: "8px 14px", background: `${PURPLE}12`, border: `1px solid ${PURPLE}35`, color: PURPLE, borderRadius: 8, cursor: "pointer", fontFamily: "'Manrope', monospace", fontSize: 10 }}>+</button>
                   </div>
                 </div>
               </div>
@@ -441,13 +441,13 @@ function JournalWizard({ initial, onSave, onCancel }: WizardProps): JSX.Element 
         <div style={{ padding: "0 24px 24px", display: "flex", gap: 10 }}>
           {step > 0 && (
             <button onClick={() => setStep(s => s - 1)}
-              style={{ flex: 1, padding: "11px", background: "rgba(255,255,255,0.04)", border: "1px solid rgba(255,255,255,0.08)", color: "rgba(255,255,255,0.4)", borderRadius: 10, cursor: "pointer", fontFamily: "'Share Tech Mono', monospace", fontSize: 10 }}>
+              style={{ flex: 1, padding: "11px", background: "rgba(243,233,220,0.04)", border: "1px solid rgba(243,233,220,0.08)", color: "rgba(243,233,220,0.4)", borderRadius: 10, cursor: "pointer", fontFamily: "'Manrope', monospace", fontSize: 10 }}>
               ← VOLTAR
             </button>
           )}
           <button
             onClick={() => isLast ? onSave(draft) : setStep(s => s + 1)}
-            style={{ flex: 2, padding: "11px", background: isLast ? `linear-gradient(135deg, ${CYAN}20, ${PURPLE}20)` : `${CYAN}12`, border: `1px solid ${isLast ? CYAN + "50" : CYAN + "30"}`, color: CYAN, borderRadius: 10, cursor: "pointer", fontFamily: "'Share Tech Mono', monospace", fontSize: 10, letterSpacing: "0.08em" }}>
+            style={{ flex: 2, padding: "11px", background: isLast ? `linear-gradient(135deg, ${CYAN}20, ${PURPLE}20)` : `${CYAN}12`, border: `1px solid ${isLast ? CYAN + "50" : CYAN + "30"}`, color: CYAN, borderRadius: 10, cursor: "pointer", fontFamily: "'Manrope', monospace", fontSize: 10, letterSpacing: "0.08em" }}>
             {isLast ? "✦ SALVAR ENTRADA" : "PROXIMO →"}
           </button>
         </div>
@@ -484,24 +484,24 @@ export function JournalPage(): JSX.Element {
   const viewEntry = history.find(e => e.date === (selectedDate ?? todayStr));
 
   return (
-    <div style={{ padding: "28px 32px", minHeight: "100vh", background: "#030509", color: "rgba(255,255,255,0.85)", fontFamily: "'Rajdhani', sans-serif" }}>
+    <div style={{ padding: "28px 32px", minHeight: "100vh", background: "#1B1310", color: "rgba(243,233,220,0.85)", fontFamily: "'Manrope', sans-serif" }}>
 
       {/* Header */}
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: 24 }}>
         <div>
           <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 4 }}>
             <span style={{ color: PINK, fontSize: 18 }}>◎</span>
-            <h1 style={{ margin: 0, fontSize: 20, fontFamily: "'Share Tech Mono', monospace", color: PINK, letterSpacing: "0.15em", textShadow: `0 0 18px ${PINK}40` }}>
-              DIARIO ORION
+            <h1 style={{ margin: 0, fontSize: 20, fontFamily: "'Manrope', monospace", color: PINK, letterSpacing: "0.15em", textShadow: `0 0 18px ${PINK}40` }}>
+              DIARIO NEXUS
             </h1>
           </div>
-          <p style={{ margin: 0, fontSize: 11, color: "rgba(255,255,255,0.3)", fontFamily: "'Share Tech Mono', monospace" }}>
+          <p style={{ margin: 0, fontSize: 11, color: "rgba(243,233,220,0.3)", fontFamily: "'Manrope', monospace" }}>
             {stats ? `${stats.streak} dias · ${stats.totalEntries} entradas · humor medio ${stats.avgMood}` : todayStr}
           </p>
         </div>
         <button
           onClick={() => setShowWizard(true)}
-          style={{ padding: "10px 20px", background: `${PINK}12`, border: `1px solid ${PINK}40`, color: PINK, borderRadius: 10, cursor: "pointer", fontFamily: "'Share Tech Mono', monospace", fontSize: 10, letterSpacing: "0.08em" }}>
+          style={{ padding: "10px 20px", background: `${PINK}12`, border: `1px solid ${PINK}40`, color: PINK, borderRadius: 10, cursor: "pointer", fontFamily: "'Manrope', monospace", fontSize: 10, letterSpacing: "0.08em" }}>
           {today ? "✎ EDITAR HOJE" : "+ NOVA ENTRADA"}
         </button>
       </div>
@@ -515,9 +515,9 @@ export function JournalPage(): JSX.Element {
             { label: "HUMOR MEDIO", value: `${stats.avgMood}/5`, color: GREEN },
             { label: "ENERGIA MEDIA", value: `${stats.avgEnergy}/5`, color: PURPLE },
           ].map(s => (
-            <div key={s.label} style={{ padding: "10px 16px", background: "rgba(255,255,255,0.02)", border: "1px solid rgba(255,255,255,0.05)", borderRadius: 10 }}>
-              <div style={{ fontSize: 8, color: "rgba(255,255,255,0.3)", fontFamily: "'Share Tech Mono', monospace", marginBottom: 4 }}>{s.label}</div>
-              <div style={{ fontSize: 16, fontFamily: "'Share Tech Mono', monospace", color: s.color }}>{s.value}</div>
+            <div key={s.label} style={{ padding: "10px 16px", background: "rgba(243,233,220,0.02)", border: "1px solid rgba(243,233,220,0.05)", borderRadius: 10 }}>
+              <div style={{ fontSize: 8, color: "rgba(243,233,220,0.3)", fontFamily: "'Manrope', monospace", marginBottom: 4 }}>{s.label}</div>
+              <div style={{ fontSize: 16, fontFamily: "'Manrope', monospace", color: s.color }}>{s.value}</div>
             </div>
           ))}
         </div>
@@ -525,8 +525,8 @@ export function JournalPage(): JSX.Element {
 
       {/* Mood chart */}
       {stats && stats.moodHistory.length > 2 && (
-        <div style={{ padding: "16px 20px", background: "rgba(255,255,255,0.015)", border: "1px solid rgba(255,255,255,0.05)", borderRadius: 12, marginBottom: 24 }}>
-          <div style={{ fontSize: 9, color: "rgba(255,255,255,0.25)", fontFamily: "'Share Tech Mono', monospace", marginBottom: 12, display: "flex", justifyContent: "space-between" }}>
+        <div style={{ padding: "16px 20px", background: "rgba(243,233,220,0.015)", border: "1px solid rgba(243,233,220,0.05)", borderRadius: 12, marginBottom: 24 }}>
+          <div style={{ fontSize: 9, color: "rgba(243,233,220,0.25)", fontFamily: "'Manrope', monospace", marginBottom: 12, display: "flex", justifyContent: "space-between" }}>
             <span>HUMOR (linha azul) · ENERGIA (linha ouro tracejada)</span>
             <span>30 DIAS</span>
           </div>
@@ -535,10 +535,10 @@ export function JournalPage(): JSX.Element {
       )}
 
       {/* Tabs */}
-      <div style={{ display: "flex", gap: 0, marginBottom: 20, borderBottom: "1px solid rgba(255,255,255,0.06)" }}>
-        {([["hoje", "HOJE"], ["historico", "HISTORICO"], ["insight", "ANALISE ORION"]] as [TabId, string][]).map(([id, label]) => (
+      <div style={{ display: "flex", gap: 0, marginBottom: 20, borderBottom: "1px solid rgba(243,233,220,0.06)" }}>
+        {([["hoje", "HOJE"], ["historico", "HISTORICO"], ["insight", "ANALISE NEXUS"]] as [TabId, string][]).map(([id, label]) => (
           <button key={id} onClick={() => setTab(id)}
-            style={{ padding: "10px 20px", background: "none", border: "none", borderBottom: `2px solid ${tab === id ? PINK : "transparent"}`, color: tab === id ? PINK : "rgba(255,255,255,0.3)", cursor: "pointer", fontFamily: "'Share Tech Mono', monospace", fontSize: 10, letterSpacing: "0.08em", transition: "all 0.2s" }}>
+            style={{ padding: "10px 20px", background: "none", border: "none", borderBottom: `2px solid ${tab === id ? PINK : "transparent"}`, color: tab === id ? PINK : "rgba(243,233,220,0.3)", cursor: "pointer", fontFamily: "'Manrope', monospace", fontSize: 10, letterSpacing: "0.08em", transition: "all 0.2s" }}>
             {label}
           </button>
         ))}
@@ -547,20 +547,20 @@ export function JournalPage(): JSX.Element {
       {/* Tab: HOJE */}
       {tab === "hoje" && (
         <div>
-          {loadingToday && <div style={{ color: CYAN, fontFamily: "'Share Tech Mono', monospace", fontSize: 11 }}>◌ CARREGANDO...</div>}
+          {loadingToday && <div style={{ color: CYAN, fontFamily: "'Manrope', monospace", fontSize: 11 }}>◌ CARREGANDO...</div>}
 
           {!loadingToday && !today && (
             <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }}
               style={{ textAlign: "center", padding: "60px 20px" }}>
               <div style={{ fontSize: 40, marginBottom: 16, opacity: 0.25 }}>◎</div>
-              <div style={{ fontSize: 12, color: "rgba(255,255,255,0.3)", fontFamily: "'Share Tech Mono', monospace", marginBottom: 20 }}>
+              <div style={{ fontSize: 12, color: "rgba(243,233,220,0.3)", fontFamily: "'Manrope', monospace", marginBottom: 20 }}>
                 NENHUMA ENTRADA HOJE
               </div>
-              <p style={{ fontSize: 12, color: "rgba(255,255,255,0.2)", marginBottom: 24, lineHeight: 1.6 }}>
-                Registrar seu dia leva apenas 2 minutos.<br />O ORION vai analisar seus padroes e gerar insights.
+              <p style={{ fontSize: 12, color: "rgba(243,233,220,0.2)", marginBottom: 24, lineHeight: 1.6 }}>
+                Registrar seu dia leva apenas 2 minutos.<br />O NEXUS vai analisar seus padroes e gerar insights.
               </p>
               <button onClick={() => setShowWizard(true)}
-                style={{ padding: "12px 28px", background: `${PINK}15`, border: `1px solid ${PINK}40`, color: PINK, borderRadius: 10, cursor: "pointer", fontFamily: "'Share Tech Mono', monospace", fontSize: 11, letterSpacing: "0.1em" }}>
+                style={{ padding: "12px 28px", background: `${PINK}15`, border: `1px solid ${PINK}40`, color: PINK, borderRadius: 10, cursor: "pointer", fontFamily: "'Manrope', monospace", fontSize: 11, letterSpacing: "0.1em" }}>
                 ◎ COMECAR ENTRADA GUIADA
               </button>
             </motion.div>
@@ -577,10 +577,10 @@ export function JournalPage(): JSX.Element {
                   </div>
                 ); })()}
                 <div>
-                  <div style={{ fontSize: 13, fontFamily: "'Share Tech Mono', monospace", color: "rgba(255,255,255,0.85)" }}>
+                  <div style={{ fontSize: 13, fontFamily: "'Manrope', monospace", color: "rgba(243,233,220,0.85)" }}>
                     {MOODS.find(m => m.value === today.mood)?.label ?? ""}
                   </div>
-                  <div style={{ fontSize: 10, color: "rgba(255,255,255,0.3)", fontFamily: "'Share Tech Mono', monospace" }}>
+                  <div style={{ fontSize: 10, color: "rgba(243,233,220,0.3)", fontFamily: "'Manrope', monospace" }}>
                     Energia: {ENERGY_LABELS[today.energy - 1]} · {todayStr}
                   </div>
                 </div>
@@ -588,39 +588,39 @@ export function JournalPage(): JSX.Element {
 
               {today.gratitude?.filter(Boolean).length > 0 && (
                 <div style={{ padding: "14px 16px", background: `${GOLD}08`, border: `1px solid ${GOLD}20`, borderRadius: 10 }}>
-                  <div style={{ fontSize: 9, color: GOLD, fontFamily: "'Share Tech Mono', monospace", marginBottom: 8 }}>✦ GRATIDAO</div>
+                  <div style={{ fontSize: 9, color: GOLD, fontFamily: "'Manrope', monospace", marginBottom: 8 }}>✦ GRATIDAO</div>
                   {today.gratitude.filter(Boolean).map((g, i) => (
-                    <div key={i} style={{ fontSize: 12, color: "rgba(255,255,255,0.7)", fontFamily: "'Rajdhani', sans-serif", marginBottom: 4 }}>• {g}</div>
+                    <div key={i} style={{ fontSize: 12, color: "rgba(243,233,220,0.7)", fontFamily: "'Manrope', sans-serif", marginBottom: 4 }}>• {g}</div>
                   ))}
                 </div>
               )}
 
               {today.highlight && (
                 <div style={{ padding: "14px 16px", background: `${GREEN}08`, border: `1px solid ${GREEN}20`, borderRadius: 10 }}>
-                  <div style={{ fontSize: 9, color: GREEN, fontFamily: "'Share Tech Mono', monospace", marginBottom: 6 }}>▲ DESTAQUE</div>
-                  <p style={{ margin: 0, fontSize: 12, color: "rgba(255,255,255,0.8)", fontFamily: "'Rajdhani', sans-serif", lineHeight: 1.6 }}>{today.highlight}</p>
+                  <div style={{ fontSize: 9, color: GREEN, fontFamily: "'Manrope', monospace", marginBottom: 6 }}>▲ DESTAQUE</div>
+                  <p style={{ margin: 0, fontSize: 12, color: "rgba(243,233,220,0.8)", fontFamily: "'Manrope', sans-serif", lineHeight: 1.6 }}>{today.highlight}</p>
                 </div>
               )}
 
               {today.challenge && (
                 <div style={{ padding: "14px 16px", background: `${RED}06`, border: `1px solid ${RED}18`, borderRadius: 10 }}>
-                  <div style={{ fontSize: 9, color: RED, fontFamily: "'Share Tech Mono', monospace", marginBottom: 6 }}>◧ DESAFIO</div>
-                  <p style={{ margin: 0, fontSize: 12, color: "rgba(255,255,255,0.75)", fontFamily: "'Rajdhani', sans-serif", lineHeight: 1.6 }}>{today.challenge}</p>
+                  <div style={{ fontSize: 9, color: RED, fontFamily: "'Manrope', monospace", marginBottom: 6 }}>◧ DESAFIO</div>
+                  <p style={{ margin: 0, fontSize: 12, color: "rgba(243,233,220,0.75)", fontFamily: "'Manrope', sans-serif", lineHeight: 1.6 }}>{today.challenge}</p>
                 </div>
               )}
 
               {today.reflection && (
-                <div style={{ padding: "14px 16px", background: "rgba(255,255,255,0.02)", border: "1px solid rgba(255,255,255,0.06)", borderRadius: 10 }}>
-                  <div style={{ fontSize: 9, color: "rgba(255,255,255,0.3)", fontFamily: "'Share Tech Mono', monospace", marginBottom: 6 }}>◎ REFLEXAO</div>
-                  <p style={{ margin: 0, fontSize: 12, color: "rgba(255,255,255,0.7)", fontFamily: "'Rajdhani', sans-serif", lineHeight: 1.6 }}>{today.reflection}</p>
+                <div style={{ padding: "14px 16px", background: "rgba(243,233,220,0.02)", border: "1px solid rgba(243,233,220,0.06)", borderRadius: 10 }}>
+                  <div style={{ fontSize: 9, color: "rgba(243,233,220,0.3)", fontFamily: "'Manrope', monospace", marginBottom: 6 }}>◎ REFLEXAO</div>
+                  <p style={{ margin: 0, fontSize: 12, color: "rgba(243,233,220,0.7)", fontFamily: "'Manrope', sans-serif", lineHeight: 1.6 }}>{today.reflection}</p>
                 </div>
               )}
 
               {today.intentions?.filter(Boolean).length > 0 && (
                 <div style={{ padding: "14px 16px", background: `${CYAN}06`, border: `1px solid ${CYAN}18`, borderRadius: 10 }}>
-                  <div style={{ fontSize: 9, color: CYAN, fontFamily: "'Share Tech Mono', monospace", marginBottom: 8 }}>◈ INTENCOES PARA AMANHA</div>
+                  <div style={{ fontSize: 9, color: CYAN, fontFamily: "'Manrope', monospace", marginBottom: 8 }}>◈ INTENCOES PARA AMANHA</div>
                   {today.intentions.filter(Boolean).map((intent, i) => (
-                    <div key={i} style={{ fontSize: 12, color: "rgba(255,255,255,0.7)", fontFamily: "'Rajdhani', sans-serif", marginBottom: 4 }}>→ {intent}</div>
+                    <div key={i} style={{ fontSize: 12, color: "rgba(243,233,220,0.7)", fontFamily: "'Manrope', sans-serif", marginBottom: 4 }}>→ {intent}</div>
                   ))}
                 </div>
               )}
@@ -628,7 +628,7 @@ export function JournalPage(): JSX.Element {
               {today.tags?.length > 0 && (
                 <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
                   {today.tags.map(tag => (
-                    <span key={tag} style={{ padding: "3px 10px", background: `${PURPLE}12`, border: `1px solid ${PURPLE}28`, borderRadius: 20, fontSize: 10, color: PURPLE, fontFamily: "'Rajdhani', sans-serif" }}>
+                    <span key={tag} style={{ padding: "3px 10px", background: `${PURPLE}12`, border: `1px solid ${PURPLE}28`, borderRadius: 20, fontSize: 10, color: PURPLE, fontFamily: "'Manrope', sans-serif" }}>
                       {tag}
                     </span>
                   ))}
@@ -636,8 +636,8 @@ export function JournalPage(): JSX.Element {
               )}
 
               <button onClick={() => { setSelectedDate(todayStr); setTab("insight"); }}
-                style={{ padding: "12px", background: `${PURPLE}12`, border: `1px solid ${PURPLE}35`, color: PURPLE, borderRadius: 10, cursor: "pointer", fontFamily: "'Share Tech Mono', monospace", fontSize: 10, letterSpacing: "0.08em" }}>
-                ◉ VER ANALISE DO ORION
+                style={{ padding: "12px", background: `${PURPLE}12`, border: `1px solid ${PURPLE}35`, color: PURPLE, borderRadius: 10, cursor: "pointer", fontFamily: "'Manrope', monospace", fontSize: 10, letterSpacing: "0.08em" }}>
+                ◉ VER ANALISE DO NEXUS
               </button>
             </motion.div>
           )}
@@ -649,7 +649,7 @@ export function JournalPage(): JSX.Element {
         <div style={{ display: "grid", gridTemplateColumns: "1fr 1.6fr", gap: 20 }}>
           <div style={{ display: "flex", flexDirection: "column", gap: 8, maxHeight: "60vh", overflowY: "auto" }}>
             {history.length === 0 && (
-              <div style={{ fontSize: 11, color: "rgba(255,255,255,0.2)", fontFamily: "'Share Tech Mono', monospace", textAlign: "center", padding: 40 }}>
+              <div style={{ fontSize: 11, color: "rgba(243,233,220,0.2)", fontFamily: "'Manrope', monospace", textAlign: "center", padding: 40 }}>
                 NENHUMA ENTRADA AINDA
               </div>
             )}
@@ -661,17 +661,17 @@ export function JournalPage(): JSX.Element {
           <div>
             {viewEntry ? (
               <motion.div key={viewEntry.date} initial={{ opacity: 0 }} animate={{ opacity: 1 }}
-                style={{ display: "flex", flexDirection: "column", gap: 12, padding: "16px 20px", background: "rgba(255,255,255,0.015)", border: "1px solid rgba(255,255,255,0.05)", borderRadius: 12 }}>
-                <div style={{ fontSize: 10, color: CYAN, fontFamily: "'Share Tech Mono', monospace", marginBottom: 4 }}>{viewEntry.date}</div>
-                {viewEntry.highlight && <p style={{ margin: 0, fontSize: 12, color: "rgba(255,255,255,0.8)", fontFamily: "'Rajdhani', sans-serif", lineHeight: 1.6 }}>{viewEntry.highlight}</p>}
-                {viewEntry.reflection && <p style={{ margin: 0, fontSize: 11, color: "rgba(255,255,255,0.5)", fontFamily: "'Rajdhani', sans-serif", lineHeight: 1.6 }}>{viewEntry.reflection}</p>}
+                style={{ display: "flex", flexDirection: "column", gap: 12, padding: "16px 20px", background: "rgba(243,233,220,0.015)", border: "1px solid rgba(243,233,220,0.05)", borderRadius: 12 }}>
+                <div style={{ fontSize: 10, color: CYAN, fontFamily: "'Manrope', monospace", marginBottom: 4 }}>{viewEntry.date}</div>
+                {viewEntry.highlight && <p style={{ margin: 0, fontSize: 12, color: "rgba(243,233,220,0.8)", fontFamily: "'Manrope', sans-serif", lineHeight: 1.6 }}>{viewEntry.highlight}</p>}
+                {viewEntry.reflection && <p style={{ margin: 0, fontSize: 11, color: "rgba(243,233,220,0.5)", fontFamily: "'Manrope', sans-serif", lineHeight: 1.6 }}>{viewEntry.reflection}</p>}
                 <button onClick={() => { setTab("insight"); }}
-                  style={{ padding: "8px", background: `${PURPLE}12`, border: `1px solid ${PURPLE}30`, color: PURPLE, borderRadius: 8, cursor: "pointer", fontFamily: "'Share Tech Mono', monospace", fontSize: 9 }}>
-                  VER ANALISE ORION
+                  style={{ padding: "8px", background: `${PURPLE}12`, border: `1px solid ${PURPLE}30`, color: PURPLE, borderRadius: 8, cursor: "pointer", fontFamily: "'Manrope', monospace", fontSize: 9 }}>
+                  VER ANALISE NEXUS
                 </button>
               </motion.div>
             ) : (
-              <div style={{ textAlign: "center", padding: 40, color: "rgba(255,255,255,0.2)", fontFamily: "'Share Tech Mono', monospace", fontSize: 10 }}>
+              <div style={{ textAlign: "center", padding: 40, color: "rgba(243,233,220,0.2)", fontFamily: "'Manrope', monospace", fontSize: 10 }}>
                 SELECIONE UMA ENTRADA
               </div>
             )}
@@ -687,7 +687,7 @@ export function JournalPage(): JSX.Element {
           ) : today ? (
             <InsightPanel date={todayStr} />
           ) : (
-            <div style={{ textAlign: "center", padding: 60, color: "rgba(255,255,255,0.2)", fontFamily: "'Share Tech Mono', monospace", fontSize: 11 }}>
+            <div style={{ textAlign: "center", padding: 60, color: "rgba(243,233,220,0.2)", fontFamily: "'Manrope', monospace", fontSize: 11 }}>
               ESCREVA UMA ENTRADA PRIMEIRO
             </div>
           )}

@@ -6,15 +6,15 @@ import { useChefRecipe, useSavedRecipes, useSaveRecipe, useDeleteSavedRecipe } f
 import { TimelineRail, type TimelineNode } from "../../components/visual/TimelineRail.js";
 import { TagPill } from "../../components/visual/TagPill.js";
 
-const PRIMARY = "#F59E0B";
-const ACCENT = "#10B981";
+const PRIMARY = "#E0A458";
+const ACCENT = "#96B280";
 
 const GOAL_OPTIONS = [
-  { value: "rapido" as const,      label: "RAPIDO",      icon: "⚡", color: "#F59E0B" },
-  { value: "saudavel" as const,    label: "SAUDAVEL",    icon: "♡",  color: "#10B981" },
-  { value: "barato" as const,      label: "BARATO",      icon: "$",  color: "#7C3AED" },
-  { value: "comfort" as const,     label: "COMFORT",     icon: "♨",  color: "#EC4899" },
-  { value: "high_protein" as const,label: "HIGH PROTEIN",icon: "▲",  color: "#EF4444" },
+  { value: "rapido" as const,      label: "RAPIDO",      icon: "⚡", color: "#E0A458" },
+  { value: "saudavel" as const,    label: "SAUDAVEL",    icon: "♡",  color: "#96B280" },
+  { value: "barato" as const,      label: "BARATO",      icon: "$",  color: "#A8636E" },
+  { value: "comfort" as const,     label: "COMFORT",     icon: "♨",  color: "#C77D8A" },
+  { value: "high_protein" as const,label: "HIGH PROTEIN",icon: "▲",  color: "#C8685C" },
 ];
 
 const COMMON_INGREDIENTS = ["frango","arroz","ovos","tomate","cebola","alho","batata","queijo","macarrao","atum","feijao","carne moida","legumes"];
@@ -90,7 +90,7 @@ export function ChefPage(): JSX.Element {
             ["cook",  `🍳 COZINHAR`],
             ["saved", `⭐ COLEÇÃO (${savedList.length})`],
           ] as const).map(([id, label]) => (
-            <button key={id} onClick={() => setTab(id)} className="hud-label" style={{ padding: "8px 16px", fontSize: 10, background: tab === id ? `${PRIMARY}15` : "transparent", border: "none", borderBottom: tab === id ? `2px solid ${PRIMARY}` : "2px solid transparent", color: tab === id ? PRIMARY : "rgba(255,255,255,0.4)", cursor: "pointer" }}>
+            <button key={id} onClick={() => setTab(id)} className="hud-label" style={{ padding: "8px 16px", fontSize: 10, background: tab === id ? `${PRIMARY}15` : "transparent", border: "none", borderBottom: tab === id ? `2px solid ${PRIMARY}` : "2px solid transparent", color: tab === id ? PRIMARY : "rgba(243,233,220,0.4)", cursor: "pointer" }}>
               {label}
             </button>
           ))}
@@ -102,12 +102,12 @@ export function ChefPage(): JSX.Element {
             <section className="hud-hero">
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: 14, flexWrap: "wrap" }}>
                 <div style={{ flex: 1, minWidth: 220 }}>
-                  <span className="hud-label" style={{ color: "rgba(255,255,255,0.4)", fontSize: 8 }}>COZINHA INTELIGENTE</span>
+                  <span className="hud-label" style={{ color: "rgba(243,233,220,0.4)", fontSize: 8 }}>COZINHA INTELIGENTE</span>
                   <div style={{ display: "flex", alignItems: "center", gap: 12, marginTop: 8 }}>
                     <span style={{ fontSize: 30, color: currentGoal.color }}>{currentGoal.icon}</span>
-                    <strong style={{ fontFamily: "'Share Tech Mono', monospace", fontSize: 22, color: currentGoal.color, letterSpacing: "0.1em" }}>MODO {currentGoal.label}</strong>
+                    <strong style={{ fontFamily: "'Manrope', monospace", fontSize: 22, color: currentGoal.color, letterSpacing: "0.1em" }}>MODO {currentGoal.label}</strong>
                   </div>
-                  <p style={{ fontSize: 12, color: "rgba(255,255,255,0.5)", marginTop: 8, maxWidth: 480, lineHeight: 1.5 }}>
+                  <p style={{ fontSize: 12, color: "rgba(243,233,220,0.5)", marginTop: 8, maxWidth: 480, lineHeight: 1.5 }}>
                     Lista seus ingredientes, escolhe o objetivo, e a IA monta receita com passos, substituições e lista de compras.
                   </p>
                 </div>
@@ -125,7 +125,7 @@ export function ChefPage(): JSX.Element {
                 {QUICK_IDEAS.map((idea) => (
                   <motion.button key={idea.text} whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.97 }}
                     onClick={() => handleQuickIdea(idea.text)}
-                    style={{ padding: "7px 12px", fontSize: 11, background: `${PRIMARY}08`, border: `1px solid ${PRIMARY}25`, color: "rgba(255,255,255,0.65)", borderRadius: 6, cursor: "pointer", fontFamily: "'Rajdhani', sans-serif", display: "flex", alignItems: "center", gap: 5 }}>
+                    style={{ padding: "7px 12px", fontSize: 11, background: `${PRIMARY}08`, border: `1px solid ${PRIMARY}25`, color: "rgba(243,233,220,0.65)", borderRadius: 6, cursor: "pointer", fontFamily: "'Manrope', sans-serif", display: "flex", alignItems: "center", gap: 5 }}>
                     {idea.icon} {idea.text}
                   </motion.button>
                 ))}
@@ -145,10 +145,10 @@ export function ChefPage(): JSX.Element {
               </div>
 
               {ingredients.length > 0 && (
-                <div style={{ display: "flex", flexWrap: "wrap", gap: 5, marginBottom: 12, padding: 10, borderRadius: 8, background: "rgba(255,255,255,0.015)", border: `1px solid ${ACCENT}22` }}>
+                <div style={{ display: "flex", flexWrap: "wrap", gap: 5, marginBottom: 12, padding: 10, borderRadius: 8, background: "rgba(243,233,220,0.015)", border: `1px solid ${ACCENT}22` }}>
                   {ingredients.map((item) => (
                     <button key={item} onClick={() => setIngredients((p) => p.filter((i) => i !== item))}
-                      style={{ display: "inline-flex", alignItems: "center", gap: 5, padding: "4px 10px", fontSize: 11, fontFamily: "'Share Tech Mono', monospace", color: ACCENT, background: `${ACCENT}18`, border: `1px solid ${ACCENT}44`, borderRadius: 4, cursor: "pointer" }}>
+                      style={{ display: "inline-flex", alignItems: "center", gap: 5, padding: "4px 10px", fontSize: 11, fontFamily: "'Manrope', monospace", color: ACCENT, background: `${ACCENT}18`, border: `1px solid ${ACCENT}44`, borderRadius: 4, cursor: "pointer" }}>
                       {item}<span style={{ color: `${ACCENT}80`, fontSize: 10 }}>×</span>
                     </button>
                   ))}
@@ -156,10 +156,10 @@ export function ChefPage(): JSX.Element {
               )}
 
               <div style={{ marginBottom: 12 }}>
-                <div className="hud-label" style={{ color: "rgba(255,255,255,0.35)", fontSize: 8, marginBottom: 6 }}>SUGESTÕES RÁPIDAS</div>
+                <div className="hud-label" style={{ color: "rgba(243,233,220,0.35)", fontSize: 8, marginBottom: 6 }}>SUGESTÕES RÁPIDAS</div>
                 <div style={{ display: "flex", flexWrap: "wrap", gap: 4 }}>
                   {COMMON_INGREDIENTS.filter((i) => !ingredients.includes(i)).map((item) => (
-                    <TagPill key={item} label={item} color="rgba(255,255,255,0.5)" onClick={() => addIngredient(item)} size="xs" />
+                    <TagPill key={item} label={item} color="rgba(243,233,220,0.5)" onClick={() => addIngredient(item)} size="xs" />
                   ))}
                 </div>
               </div>
@@ -167,7 +167,7 @@ export function ChefPage(): JSX.Element {
               <div className="hud-divider" />
               <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: 14 }}>
                 <div>
-                  <div className="hud-label" style={{ color: "rgba(255,255,255,0.4)", fontSize: 8, marginBottom: 8 }}>OBJETIVO</div>
+                  <div className="hud-label" style={{ color: "rgba(243,233,220,0.4)", fontSize: 8, marginBottom: 8 }}>OBJETIVO</div>
                   <div style={{ display: "flex", flexWrap: "wrap", gap: 5 }}>
                     {GOAL_OPTIONS.map((g) => (
                       <TagPill key={g.value} icon={g.icon} label={g.label} color={g.color} variant={goal === g.value ? "solid" : "outline"} active={goal === g.value} onClick={() => setGoal(g.value)} />
@@ -175,15 +175,15 @@ export function ChefPage(): JSX.Element {
                   </div>
                 </div>
                 <div>
-                  <div className="hud-label" style={{ color: "rgba(255,255,255,0.4)", fontSize: 8, marginBottom: 8 }}>PORÇÕES</div>
+                  <div className="hud-label" style={{ color: "rgba(243,233,220,0.4)", fontSize: 8, marginBottom: 8 }}>PORÇÕES</div>
                   <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
                     <button onClick={() => setServings((s) => Math.max(1, s - 1))} className="orion-command" style={{ padding: "6px 12px", color: PRIMARY, borderColor: `${PRIMARY}44` }}>−</button>
-                    <strong style={{ fontFamily: "'Share Tech Mono', monospace", fontSize: 22, color: PRIMARY, minWidth: 28, textAlign: "center" }}>{servings}</strong>
+                    <strong style={{ fontFamily: "'Manrope', monospace", fontSize: 22, color: PRIMARY, minWidth: 28, textAlign: "center" }}>{servings}</strong>
                     <button onClick={() => setServings((s) => Math.min(10, s + 1))} className="orion-command" style={{ padding: "6px 12px", color: PRIMARY, borderColor: `${PRIMARY}44` }}>+</button>
                   </div>
                 </div>
                 <div>
-                  <div className="hud-label" style={{ color: "rgba(255,255,255,0.4)", fontSize: 8, marginBottom: 8 }}>RESTRIÇÕES</div>
+                  <div className="hud-label" style={{ color: "rgba(243,233,220,0.4)", fontSize: 8, marginBottom: 8 }}>RESTRIÇÕES</div>
                   <input className="orion-input" value={restrictions} onChange={(e) => setRestrictions(e.target.value)} placeholder="Sem glúten, vegetariano..." />
                 </div>
               </div>
@@ -203,14 +203,14 @@ export function ChefPage(): JSX.Element {
                   <section className="dash-section">
                     <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: 12, marginBottom: 14, flexWrap: "wrap" }}>
                       <div>
-                        <span className="hud-label" style={{ color: "rgba(255,255,255,0.4)", fontSize: 8 }}>RECEITA PRONTA</span>
-                        <strong style={{ display: "block", fontFamily: "'Share Tech Mono', monospace", fontSize: 20, color: PRIMARY, marginTop: 4 }}>{recipe.data.title}</strong>
+                        <span className="hud-label" style={{ color: "rgba(243,233,220,0.4)", fontSize: 8 }}>RECEITA PRONTA</span>
+                        <strong style={{ display: "block", fontFamily: "'Manrope', monospace", fontSize: 20, color: PRIMARY, marginTop: 4 }}>{recipe.data.title}</strong>
                       </div>
                       <div style={{ display: "flex", gap: 6, alignItems: "center", flexWrap: "wrap" }}>
                         <TagPill icon="◷" label={`${recipe.data.prepMinutes}min`} color={ACCENT} variant="solid" />
                         <TagPill label={`${recipe.data.servings} porções`} color={PRIMARY} variant="outline" />
                         <motion.button whileHover={{ scale: 1.05 }} onClick={() => setShowSaveForm((p) => !p)}
-                          style={{ padding: "6px 12px", fontSize: 10, background: showSaveForm ? `${PRIMARY}25` : `${PRIMARY}10`, border: `1px solid ${PRIMARY}50`, color: PRIMARY, borderRadius: 5, cursor: "pointer", fontFamily: "'Share Tech Mono', monospace" }}>
+                          style={{ padding: "6px 12px", fontSize: 10, background: showSaveForm ? `${PRIMARY}25` : `${PRIMARY}10`, border: `1px solid ${PRIMARY}50`, color: PRIMARY, borderRadius: 5, cursor: "pointer", fontFamily: "'Manrope', monospace" }}>
                           {showSaveForm ? "× FECHAR" : "⭐ SALVAR NA COLEÇÃO"}
                         </motion.button>
                       </div>
@@ -222,11 +222,11 @@ export function ChefPage(): JSX.Element {
                         <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} style={{ overflow: "hidden", marginBottom: 14 }}>
                           <div style={{ padding: 14, background: `${PRIMARY}08`, border: `1px solid ${PRIMARY}25`, borderRadius: 8 }}>
                             <div style={{ marginBottom: 10 }}>
-                              <div className="hud-label" style={{ fontSize: 8, color: "rgba(255,255,255,0.4)", marginBottom: 6 }}>AVALIAÇÃO (obrigatório)</div>
+                              <div className="hud-label" style={{ fontSize: 8, color: "rgba(243,233,220,0.4)", marginBottom: 6 }}>AVALIAÇÃO (obrigatório)</div>
                               <div style={{ display: "flex", gap: 4 }}>
                                 {[1,2,3,4,5].map((n) => (
                                   <motion.button key={n} whileHover={{ scale: 1.15 }} onClick={() => setSaveRating(n)}
-                                    style={{ fontSize: 24, background: "transparent", border: "none", cursor: "pointer", color: n <= saveRating ? PRIMARY : "rgba(255,255,255,0.15)", filter: n <= saveRating ? `drop-shadow(0 0 4px ${PRIMARY})` : "none" }}>
+                                    style={{ fontSize: 24, background: "transparent", border: "none", cursor: "pointer", color: n <= saveRating ? PRIMARY : "rgba(243,233,220,0.15)", filter: n <= saveRating ? `drop-shadow(0 0 4px ${PRIMARY})` : "none" }}>
                                     ⭐
                                   </motion.button>
                                 ))}
@@ -235,10 +235,10 @@ export function ChefPage(): JSX.Element {
                             <textarea value={saveNotes} onChange={(e) => setSaveNotes(e.target.value)}
                               placeholder="Notas pessoais (ficou bom? o que mudaria? qual ocasião?)"
                               rows={2}
-                              style={{ width: "100%", padding: "8px 10px", background: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 6, color: "#fff", fontSize: 12, fontFamily: "'Rajdhani', sans-serif", outline: "none", marginBottom: 10, resize: "vertical", boxSizing: "border-box" }} />
+                              style={{ width: "100%", padding: "8px 10px", background: "rgba(243,233,220,0.03)", border: "1px solid rgba(243,233,220,0.08)", borderRadius: 6, color: "#F3E9DC", fontSize: 12, fontFamily: "'Manrope', sans-serif", outline: "none", marginBottom: 10, resize: "vertical", boxSizing: "border-box" }} />
                             <motion.button whileHover={{ scale: 1.03 }} onClick={handleSave}
                               disabled={saveRating === 0 || saveR.isPending}
-                              style={{ padding: "8px 16px", fontSize: 10, background: `${PRIMARY}20`, border: `1px solid ${PRIMARY}`, color: PRIMARY, borderRadius: 6, cursor: saveRating > 0 ? "pointer" : "not-allowed", opacity: saveRating > 0 ? 1 : 0.4, fontFamily: "'Share Tech Mono', monospace" }}>
+                              style={{ padding: "8px 16px", fontSize: 10, background: `${PRIMARY}20`, border: `1px solid ${PRIMARY}`, color: PRIMARY, borderRadius: 6, cursor: saveRating > 0 ? "pointer" : "not-allowed", opacity: saveRating > 0 ? 1 : 0.4, fontFamily: "'Manrope', monospace" }}>
                               {saveR.isPending ? "◌ SALVANDO..." : "✓ SALVAR NA COLEÇÃO"}
                             </motion.button>
                             {saveR.isSuccess && <span style={{ marginLeft: 10, fontSize: 11, color: ACCENT }}>✓ Salva com sucesso!</span>}
@@ -247,7 +247,7 @@ export function ChefPage(): JSX.Element {
                       )}
                     </AnimatePresence>
 
-                    <p style={{ fontSize: 13, color: "rgba(255,255,255,0.65)", lineHeight: 1.6, marginBottom: 14 }}>{recipe.data.summary}</p>
+                    <p style={{ fontSize: 13, color: "rgba(243,233,220,0.65)", lineHeight: 1.6, marginBottom: 14 }}>{recipe.data.summary}</p>
                     <TimelineRail color={PRIMARY} nodes={recipe.data.steps.map<TimelineNode>((step, i) => ({ id: `step-${i}`, badge: `PASSO ${String(i + 1).padStart(2, "0")}`, title: step }))} />
                   </section>
 
@@ -256,7 +256,7 @@ export function ChefPage(): JSX.Element {
                       <div className="hud-label" style={{ color: ACCENT, fontSize: 10, marginBottom: 10 }}>◯ LISTA DE COMPRAS</div>
                       <ul style={{ listStyle: "none", padding: 0, margin: 0, display: "flex", flexDirection: "column", gap: 6 }}>
                         {recipe.data.shoppingList.map((item) => (
-                          <li key={item} style={{ fontSize: 12.5, color: "rgba(255,255,255,0.72)", paddingLeft: 18, position: "relative", lineHeight: 1.5 }}>
+                          <li key={item} style={{ fontSize: 12.5, color: "rgba(243,233,220,0.72)", paddingLeft: 18, position: "relative", lineHeight: 1.5 }}>
                             <span style={{ position: "absolute", left: 0, top: 3, width: 10, height: 10, border: `1.5px solid ${ACCENT}99`, borderRadius: 2 }} />{item}
                           </li>
                         ))}
@@ -266,7 +266,7 @@ export function ChefPage(): JSX.Element {
                       <div className="hud-label" style={{ color: PRIMARY, fontSize: 10, marginBottom: 10 }}>⇄ SUBSTITUIÇÕES</div>
                       <ul style={{ listStyle: "none", padding: 0, margin: 0, display: "flex", flexDirection: "column", gap: 8 }}>
                         {recipe.data.swaps.map((swap) => (
-                          <li key={swap} style={{ fontSize: 12, color: "rgba(255,255,255,0.68)", paddingLeft: 16, position: "relative", lineHeight: 1.5 }}>
+                          <li key={swap} style={{ fontSize: 12, color: "rgba(243,233,220,0.68)", paddingLeft: 16, position: "relative", lineHeight: 1.5 }}>
                             <span style={{ position: "absolute", left: 0, top: 5, color: PRIMARY, fontSize: 11 }}>⇄</span>{swap}
                           </li>
                         ))}
@@ -283,35 +283,35 @@ export function ChefPage(): JSX.Element {
         {tab === "saved" && (
           <div>
             {saved.isLoading && (
-              <div className="hud-label" style={{ color: "rgba(255,255,255,0.4)", padding: 40, textAlign: "center" }}>◌ carregando coleção...</div>
+              <div className="hud-label" style={{ color: "rgba(243,233,220,0.4)", padding: 40, textAlign: "center" }}>◌ carregando coleção...</div>
             )}
             {!saved.isLoading && savedList.length === 0 && (
-              <div style={{ padding: 40, textAlign: "center", background: "rgba(255,255,255,0.015)", border: `1px dashed ${PRIMARY}25`, borderRadius: 12 }}>
+              <div style={{ padding: 40, textAlign: "center", background: "rgba(243,233,220,0.015)", border: `1px dashed ${PRIMARY}25`, borderRadius: 12 }}>
                 <div style={{ fontSize: 32, marginBottom: 12 }}>📖</div>
-                <div style={{ fontSize: 14, color: "rgba(255,255,255,0.5)", marginBottom: 6 }}>Coleção vazia</div>
-                <div style={{ fontSize: 12, color: "rgba(255,255,255,0.3)" }}>Gere uma receita e clique em ⭐ SALVAR NA COLEÇÃO para guardar aqui.</div>
+                <div style={{ fontSize: 14, color: "rgba(243,233,220,0.5)", marginBottom: 6 }}>Coleção vazia</div>
+                <div style={{ fontSize: 12, color: "rgba(243,233,220,0.3)" }}>Gere uma receita e clique em ⭐ SALVAR NA COLEÇÃO para guardar aqui.</div>
               </div>
             )}
             {savedList.length > 0 && (
               <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
                 {savedList.map((r) => (
-                  <div key={r.id} style={{ background: "rgba(255,255,255,0.02)", border: `1px solid ${PRIMARY}20`, borderLeft: `3px solid ${PRIMARY}`, borderRadius: 10, overflow: "hidden" }}>
+                  <div key={r.id} style={{ background: "rgba(243,233,220,0.02)", border: `1px solid ${PRIMARY}20`, borderLeft: `3px solid ${PRIMARY}`, borderRadius: 10, overflow: "hidden" }}>
                     <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", padding: "14px 16px", cursor: "pointer" }}
                       onClick={() => setExpandedId(expandedId === r.id ? null : r.id)}>
                       <div style={{ flex: 1 }}>
                         <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-                          <strong style={{ fontSize: 14, color: "rgba(255,255,255,0.9)", fontFamily: "'Share Tech Mono', monospace" }}>{r.title}</strong>
+                          <strong style={{ fontSize: 14, color: "rgba(243,233,220,0.9)", fontFamily: "'Manrope', monospace" }}>{r.title}</strong>
                           <span style={{ fontSize: 11, color: PRIMARY }}>{"⭐".repeat(r.rating)}</span>
                         </div>
-                        <div style={{ fontSize: 10, color: "rgba(255,255,255,0.35)", fontFamily: "'Share Tech Mono', monospace", marginTop: 4 }}>
+                        <div style={{ fontSize: 10, color: "rgba(243,233,220,0.35)", fontFamily: "'Manrope', monospace", marginTop: 4 }}>
                           {r.prepMinutes}min · {r.servings} porções · {new Date(r.createdAt).toLocaleDateString("pt-BR")} · GOAL: {r.goal.toUpperCase()}
                         </div>
                         {r.notes && <div style={{ fontSize: 11, color: `${PRIMARY}aa`, marginTop: 4, fontStyle: "italic" }}>"{r.notes}"</div>}
                       </div>
                       <div style={{ display: "flex", gap: 6, alignItems: "center" }}>
-                        <span style={{ fontSize: 11, color: "rgba(255,255,255,0.3)" }}>{expandedId === r.id ? "▲" : "▼"}</span>
+                        <span style={{ fontSize: 11, color: "rgba(243,233,220,0.3)" }}>{expandedId === r.id ? "▲" : "▼"}</span>
                         <button onClick={(e) => { e.stopPropagation(); deleteR.mutate(r.id); }}
-                          style={{ padding: "4px 8px", fontSize: 11, background: "transparent", border: "1px solid rgba(239,68,68,0.25)", color: "rgba(239,68,68,0.55)", borderRadius: 4, cursor: "pointer" }}>
+                          style={{ padding: "4px 8px", fontSize: 11, background: "transparent", border: "1px solid rgba(200,104,92,0.25)", color: "rgba(200,104,92,0.55)", borderRadius: 4, cursor: "pointer" }}>
                           ×
                         </button>
                       </div>
@@ -321,16 +321,16 @@ export function ChefPage(): JSX.Element {
                       {expandedId === r.id && (
                         <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} style={{ overflow: "hidden" }}>
                           <div style={{ padding: "0 16px 16px" }}>
-                            <p style={{ fontSize: 12, color: "rgba(255,255,255,0.6)", lineHeight: 1.6, marginBottom: 12 }}>{r.summary}</p>
+                            <p style={{ fontSize: 12, color: "rgba(243,233,220,0.6)", lineHeight: 1.6, marginBottom: 12 }}>{r.summary}</p>
                             <div style={{ display: "flex", flexWrap: "wrap", gap: 4, marginBottom: 12 }}>
                               {(r.ingredients as string[]).map((ing) => (
-                                <span key={ing} style={{ padding: "2px 8px", fontSize: 10, background: `${ACCENT}12`, border: `1px solid ${ACCENT}25`, borderRadius: 3, color: ACCENT, fontFamily: "'Share Tech Mono', monospace" }}>{ing}</span>
+                                <span key={ing} style={{ padding: "2px 8px", fontSize: 10, background: `${ACCENT}12`, border: `1px solid ${ACCENT}25`, borderRadius: 3, color: ACCENT, fontFamily: "'Manrope', monospace" }}>{ing}</span>
                               ))}
                             </div>
-                            <div style={{ fontSize: 11, color: "rgba(255,255,255,0.4)" }}>
+                            <div style={{ fontSize: 11, color: "rgba(243,233,220,0.4)" }}>
                               {(r.steps as string[]).map((step, i) => (
                                 <div key={i} style={{ paddingLeft: 16, position: "relative", marginBottom: 5, lineHeight: 1.5 }}>
-                                  <span style={{ position: "absolute", left: 0, color: PRIMARY, fontFamily: "'Share Tech Mono', monospace" }}>{i + 1}.</span>{step}
+                                  <span style={{ position: "absolute", left: 0, color: PRIMARY, fontFamily: "'Manrope', monospace" }}>{i + 1}.</span>{step}
                                 </div>
                               ))}
                             </div>

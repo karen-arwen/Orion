@@ -43,9 +43,9 @@ function getTimeLabel(time: TimeOfDay): string {
 }
 
 function getTimeColor(time: TimeOfDay): string {
-  if (time === "morning") return "#F59E0B";
-  if (time === "afternoon") return "#00D4FF";
-  return "#7C3AED";
+  if (time === "morning") return "#E0A458";
+  if (time === "afternoon") return "#D4AF6A";
+  return "#A8636E";
 }
 
 interface DashPanelProps {
@@ -67,7 +67,7 @@ interface DashData {
 
 const card = (color: string, extra?: React.CSSProperties): React.CSSProperties => ({
   padding: "14px 16px",
-  background: "rgba(255,255,255,0.018)",
+  background: "rgba(243,233,220,0.018)",
   border: `1px solid ${color}18`,
   borderRadius: 10,
   ...extra,
@@ -75,15 +75,15 @@ const card = (color: string, extra?: React.CSSProperties): React.CSSProperties =
 
 const label: React.CSSProperties = {
   fontSize: 9,
-  fontFamily: "'Share Tech Mono', monospace",
+  fontFamily: "'Manrope', monospace",
   letterSpacing: "0.08em",
-  color: "rgba(255,255,255,0.3)",
+  color: "rgba(243,233,220,0.3)",
   textTransform: "uppercase" as const,
   marginBottom: 6,
 };
 
 const mono: React.CSSProperties = {
-  fontFamily: "'Share Tech Mono', monospace",
+  fontFamily: "'Manrope', monospace",
 };
 
 export function DashPanel({
@@ -182,8 +182,8 @@ export function DashPanel({
             <div style={{
               fontSize: 22,
               fontWeight: 600,
-              fontFamily: "'Rajdhani', sans-serif",
-              color: "rgba(255,255,255,0.88)",
+              fontFamily: "'Manrope', sans-serif",
+              color: "rgba(243,233,220,0.88)",
             }}>
               {getGreeting(profile.name, time)}
             </div>
@@ -218,10 +218,10 @@ export function DashPanel({
       {/* Vitals compactos */}
       <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 8, marginBottom: 16 }}>
         {[
-          { lbl: "ENERGIA", val: `${vitals.energy}%`, col: vitals.energy < 45 ? "#F59E0B" : "#10B981" },
+          { lbl: "ENERGIA", val: `${vitals.energy}%`, col: vitals.energy < 45 ? "#E0A458" : "#96B280" },
           { lbl: "FOCO", val: `${vitals.focus}%`, col: profile.theme.secondary },
           { lbl: "MODO", val: profile.mode, col: profile.theme.accent },
-          { lbl: "CONECTORES", val: String(connectedProviders.length), col: connectedProviders.length ? "#10B981" : "#F59E0B" },
+          { lbl: "CONECTORES", val: String(connectedProviders.length), col: connectedProviders.length ? "#96B280" : "#E0A458" },
         ].map((v, i) => (
           <motion.div
             key={v.lbl}
@@ -261,18 +261,18 @@ export function DashPanel({
       />
 
       {criticalAlerts.length > 0 && (
-        <div style={{ ...card("#EF4444", { borderLeft: "3px solid #EF4444", marginBottom: 16 }) }}>
-          <div style={{ ...label, color: "#EF4444" }}>
+        <div style={{ ...card("#C8685C", { borderLeft: "3px solid #C8685C", marginBottom: 16 }) }}>
+          <div style={{ ...label, color: "#C8685C" }}>
             {criticalAlerts.length} ALERTA{criticalAlerts.length > 1 ? "S" : ""} CRITICO{criticalAlerts.length > 1 ? "S" : ""}
           </div>
           {criticalAlerts.slice(0, 3).map((a) => (
             <div key={a.id} style={{
               fontSize: 12,
-              color: "rgba(255,255,255,0.7)",
+              color: "rgba(243,233,220,0.7)",
               padding: "6px 0",
-              borderBottom: "1px solid rgba(255,255,255,0.04)",
+              borderBottom: "1px solid rgba(243,233,220,0.04)",
             }}>
-              <span style={{ color: "#EF4444", marginRight: 8 }}>{a.icon ?? "!"}</span>
+              <span style={{ color: "#C8685C", marginRight: 8 }}>{a.icon ?? "!"}</span>
               {a.title}
             </div>
           ))}
@@ -289,7 +289,7 @@ export function DashPanel({
               <div style={{ ...label, color: timeColor }}>BRIEFING DO DIA</div>
               <div style={{
                 fontSize: 12,
-                color: "rgba(255,255,255,0.72)",
+                color: "rgba(243,233,220,0.72)",
                 lineHeight: 1.55,
                 whiteSpace: "pre-wrap",
               }}>
@@ -302,9 +302,9 @@ export function DashPanel({
           <div style={{ ...card(c, { marginBottom: 16 }) }}>
             <div style={{ ...label, color: c }}>PRIORIDADES DO DIA</div>
             {loading ? (
-              <div style={{ color: "rgba(255,255,255,0.3)", fontSize: 11 }}>Carregando...</div>
+              <div style={{ color: "rgba(243,233,220,0.3)", fontSize: 11 }}>Carregando...</div>
             ) : data?.tasks.length === 0 ? (
-              <div style={{ color: "rgba(255,255,255,0.3)", fontSize: 11 }}>Nenhuma tarefa aberta. Dia livre?</div>
+              <div style={{ color: "rgba(243,233,220,0.3)", fontSize: 11 }}>Nenhuma tarefa aberta. Dia livre?</div>
             ) : (
               data?.tasks.slice(0, 5).map((t, i) => (
                 <div key={t.id} style={{
@@ -312,20 +312,20 @@ export function DashPanel({
                   justifyContent: "space-between",
                   alignItems: "center",
                   padding: "8px 0",
-                  borderBottom: i < (data?.tasks.length ?? 0) - 1 ? "1px solid rgba(255,255,255,0.04)" : "none",
+                  borderBottom: i < (data?.tasks.length ?? 0) - 1 ? "1px solid rgba(243,233,220,0.04)" : "none",
                 }}>
                   <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
                     <span style={{
                       ...mono,
                       fontSize: 9,
-                      color: t.priority >= 3 ? "#EF4444" : t.priority >= 2 ? "#F59E0B" : "rgba(255,255,255,0.3)",
+                      color: t.priority >= 3 ? "#C8685C" : t.priority >= 2 ? "#E0A458" : "rgba(243,233,220,0.3)",
                     }}>
                       P{t.priority}
                     </span>
-                    <span style={{ fontSize: 12, color: "rgba(255,255,255,0.7)" }}>{t.title}</span>
+                    <span style={{ fontSize: 12, color: "rgba(243,233,220,0.7)" }}>{t.title}</span>
                   </div>
                   {t.dueAt && (
-                    <span style={{ ...mono, fontSize: 9, color: "rgba(255,255,255,0.25)" }}>
+                    <span style={{ ...mono, fontSize: 9, color: "rgba(243,233,220,0.25)" }}>
                       {new Date(t.dueAt).toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit" })}
                     </span>
                   )}
@@ -359,9 +359,9 @@ export function DashPanel({
             <div style={{ ...card(c) }}>
               <div style={{ ...label, color: c }}>FOCO HOJE</div>
               <div style={{ ...mono, fontSize: 28, color: c }}>
-                {data?.focusToday.minutes ?? 0}<span style={{ fontSize: 12, color: "rgba(255,255,255,0.3)" }}>min</span>
+                {data?.focusToday.minutes ?? 0}<span style={{ fontSize: 12, color: "rgba(243,233,220,0.3)" }}>min</span>
               </div>
-              <div style={{ fontSize: 10, color: "rgba(255,255,255,0.3)", marginTop: 2 }}>
+              <div style={{ fontSize: 10, color: "rgba(243,233,220,0.3)", marginTop: 2 }}>
                 {data?.focusToday.sessions ?? 0} sessoes
               </div>
             </div>
@@ -369,11 +369,11 @@ export function DashPanel({
               <div style={{ ...label, color: profile.theme.secondary }}>TAREFAS</div>
               <div style={{ ...mono, fontSize: 28, color: profile.theme.secondary }}>
                 {data?.tasks.filter((t) => t.status === "doing").length ?? 0}
-                <span style={{ fontSize: 12, color: "rgba(255,255,255,0.3)" }}>
+                <span style={{ fontSize: 12, color: "rgba(243,233,220,0.3)" }}>
                   /{data?.tasks.length ?? 0}
                 </span>
               </div>
-              <div style={{ fontSize: 10, color: "rgba(255,255,255,0.3)", marginTop: 2 }}>em andamento</div>
+              <div style={{ fontSize: 10, color: "rgba(243,233,220,0.3)", marginTop: 2 }}>em andamento</div>
             </div>
           </div>
 
@@ -381,7 +381,7 @@ export function DashPanel({
           <div style={{ ...card(profile.theme.accent, { marginBottom: 16 }) }}>
             <div style={{ ...label, color: profile.theme.accent }}>HABITOS DO DIA</div>
             {data?.habits.length === 0 ? (
-              <div style={{ color: "rgba(255,255,255,0.3)", fontSize: 11 }}>Nenhum habito ativo.</div>
+              <div style={{ color: "rgba(243,233,220,0.3)", fontSize: 11 }}>Nenhum habito ativo.</div>
             ) : (
               <div style={{ display: "flex", flexWrap: "wrap", gap: 8, marginTop: 4 }}>
                 {data?.habits.map((h) => (
@@ -389,13 +389,13 @@ export function DashPanel({
                     padding: "6px 12px",
                     borderRadius: 20,
                     fontSize: 11,
-                    border: `1px solid ${h.doneToday ? "#10B981" : "rgba(255,255,255,0.1)"}`,
-                    color: h.doneToday ? "#10B981" : "rgba(255,255,255,0.5)",
-                    background: h.doneToday ? "#10B98112" : "transparent",
+                    border: `1px solid ${h.doneToday ? "#96B280" : "rgba(243,233,220,0.1)"}`,
+                    color: h.doneToday ? "#96B280" : "rgba(243,233,220,0.5)",
+                    background: h.doneToday ? "#96B28012" : "transparent",
                   }}>
                     {h.doneToday ? "✓" : "○"} {h.name}
                     {h.streak > 0 && (
-                      <span style={{ ...mono, fontSize: 9, marginLeft: 6, color: "#F59E0B" }}>{h.streak}d</span>
+                      <span style={{ ...mono, fontSize: 9, marginLeft: 6, color: "#E0A458" }}>{h.streak}d</span>
                     )}
                   </div>
                 ))}
@@ -408,10 +408,10 @@ export function DashPanel({
             <div style={{ ...card(c, { marginBottom: 16 }) }}>
               <div style={{ ...label, color: c }}>EM ANDAMENTO</div>
               {data?.tasks.filter((t) => t.status === "doing").map((t) => (
-                <div key={t.id} style={{ padding: "6px 0", fontSize: 12, color: "rgba(255,255,255,0.7)" }}>
+                <div key={t.id} style={{ padding: "6px 0", fontSize: 12, color: "rgba(243,233,220,0.7)" }}>
                   {t.title}
                   {t.estMinutes && (
-                    <span style={{ ...mono, fontSize: 9, color: "rgba(255,255,255,0.25)", marginLeft: 8 }}>
+                    <span style={{ ...mono, fontSize: 9, color: "rgba(243,233,220,0.25)", marginLeft: 8 }}>
                       ~{t.estMinutes}min
                     </span>
                   )}
@@ -441,9 +441,9 @@ export function DashPanel({
         <>
           {/* Resumo do dia */}
           <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 10, marginBottom: 16 }}>
-            <div style={{ ...card("#10B981"), textAlign: "center" }}>
-              <div style={{ ...label, color: "#10B981" }}>FOCO</div>
-              <div style={{ ...mono, fontSize: 22, color: "#10B981" }}>{data?.focusToday.minutes ?? 0}m</div>
+            <div style={{ ...card("#96B280"), textAlign: "center" }}>
+              <div style={{ ...label, color: "#96B280" }}>FOCO</div>
+              <div style={{ ...mono, fontSize: 22, color: "#96B280" }}>{data?.focusToday.minutes ?? 0}m</div>
             </div>
             <div style={{ ...card(profile.theme.accent), textAlign: "center" }}>
               <div style={{ ...label, color: profile.theme.accent }}>HABITOS</div>
@@ -469,10 +469,10 @@ export function DashPanel({
                   justifyContent: "space-between",
                   padding: "6px 0",
                   fontSize: 12,
-                  color: "rgba(255,255,255,0.6)",
+                  color: "rgba(243,233,220,0.6)",
                 }}>
                   <span>{t.title}</span>
-                  <span style={{ ...mono, fontSize: 9, color: t.priority >= 3 ? "#EF4444" : "rgba(255,255,255,0.2)" }}>
+                  <span style={{ ...mono, fontSize: 9, color: t.priority >= 3 ? "#C8685C" : "rgba(243,233,220,0.2)" }}>
                     P{t.priority}
                   </span>
                 </div>
@@ -481,9 +481,9 @@ export function DashPanel({
           )}
 
           {/* Sugestão de sono */}
-          <div style={{ ...card("#7C3AED", { marginBottom: 16, borderLeft: "3px solid #7C3AED" }) }}>
-            <div style={{ ...label, color: "#7C3AED" }}>SONO</div>
-            <div style={{ fontSize: 12, color: "rgba(255,255,255,0.65)", lineHeight: 1.5 }}>
+          <div style={{ ...card("#A8636E", { marginBottom: 16, borderLeft: "3px solid #A8636E" }) }}>
+            <div style={{ ...label, color: "#A8636E" }}>SONO</div>
+            <div style={{ fontSize: 12, color: "rgba(243,233,220,0.65)", lineHeight: 1.5 }}>
               {data?.sleepStats.avgHours
                 ? data.sleepStats.avgHours < 7
                   ? `Media de ${data.sleepStats.avgHours}h nos ultimos dias. Tente dormir mais cedo hoje.`
@@ -517,12 +517,12 @@ export function DashPanel({
           {activeProjects.slice(0, 4).map((p) => (
             <div key={p.id} style={{ marginBottom: 10 }}>
               <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 4 }}>
-                <span style={{ fontSize: 11, color: "rgba(255,255,255,0.7)", fontWeight: 600 }}>{p.name}</span>
-                <span style={{ ...mono, fontSize: 9, color: "rgba(255,255,255,0.25)" }}>
+                <span style={{ fontSize: 11, color: "rgba(243,233,220,0.7)", fontWeight: 600 }}>{p.name}</span>
+                <span style={{ ...mono, fontSize: 9, color: "rgba(243,233,220,0.25)" }}>
                   {p.progress}%
                 </span>
               </div>
-              <div style={{ height: 3, background: "rgba(255,255,255,0.04)", borderRadius: 2 }}>
+              <div style={{ height: 3, background: "rgba(243,233,220,0.04)", borderRadius: 2 }}>
                 <div style={{
                   width: `${p.progress}%`,
                   height: "100%",

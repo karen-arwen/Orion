@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useUser } from "@clerk/clerk-react";
+import { Bell, Gauge, LayoutGrid, MessageCircle, Swords } from "lucide-react";
 import type { OrionMode, OrionModule, UserProfile } from "@orion/types";
 import { Particles } from "../visual/Particles.js";
 import { TopBar } from "../panels/TopBar.js";
@@ -16,6 +17,8 @@ import { NotificationCenter } from "../notifications/NotificationCenter.js";
 import { InstallPrompt } from "../visual/InstallPrompt.js";
 import { OnboardingTour, shouldShowTour } from "../visual/OnboardingTour.js";
 import { useUserStore } from "../../stores/user.store.js";
+import { useGameStore } from "../../stores/game.store.js";
+import { api } from "../../lib/api.js";
 import { useChatStore } from "../../stores/chat.store.js";
 import { useAlertsStore } from "../../stores/alerts.store.js";
 import { useProjectsStore } from "../../stores/projects.store.js";
@@ -24,13 +27,13 @@ import { useApproveDecision, useDecisions, useDismissDecision, useExecutedDecisi
 type Tab = "chat" | "dash" | "mission" | "auto";
 
 const TABS: Array<{ id: Tab; label: string }> = [
-  { id: "chat", label: "◈ NEXUS CHAT" },
-  { id: "dash", label: "⬡ PAINEL" },
-  { id: "auto", label: "⚙ AUTOMAÇÕES" },
+  { id: "chat", label: "Lumi" },
+  { id: "dash", label: "Painel" },
+  { id: "auto", label: "Automações" },
 ];
 
 /**
- * Painel Stark do O.R.I.O.N — layout em 3 colunas:
+ * Painel Stark do NEXUS — layout em 3 colunas:
  *   sidebar (módulos) · centro (chat/dash/auto) · right rail (alertas/status)
  */
 /**
@@ -106,10 +109,10 @@ const ROUTED_MODULES: Array<{ id: string; label: string; detail: string; route: 
   { id: "sec",      label: "SEGURANCA",      detail: "Senhas, privacidade, guard",       route: "/m/security" },
   { id: "dev",      label: "DEV EXECUTOR",   detail: "Workspace, preview e escrita aprovada", route: "/m/dev" },
   { id: "autonomy", label: "AUTONOMY CORE",  detail: "Niveis de autonomia por modulo",     route: "/autonomy" },
-  { id: "behavioral", label: "PERFIL ADAPTATIVO", detail: "Como o ORION aprendeu seu estilo", route: "/profile/behavioral" },
+  { id: "behavioral", label: "PERFIL ADAPTATIVO", detail: "Como o NEXUS aprendeu seu estilo", route: "/profile/behavioral" },
   { id: "quest",      label: "NEXUS / XP",        detail: "Conquistas, missoes e progresso",    route: "/m/quest" },
   { id: "routines",   label: "ROTINAS",           detail: "Sequencias diarias e streaks",       route: "/m/routines" },
-  { id: "journal",    label: "DIARIO",            detail: "Entrada guiada e analise ORION",     route: "/m/journal" },
+  { id: "journal",    label: "DIARIO",            detail: "Entrada guiada e analise NEXUS",     route: "/m/journal" },
   { id: "projects",   label: "PROJETOS",          detail: "Milestones, timeline e deteccao de parado", route: "/m/projects" },
 ];
 
@@ -142,13 +145,13 @@ export function OrionLayout(): JSX.Element {
         name: user.firstName ?? "Operador",
         email: user.primaryEmailAddress?.emailAddress ?? "",
         avatar: (user.firstName?.[0] ?? "O") + (user.lastName?.[0] ?? "P"),
-        avatarColor: "#00D4FF",
+        avatarColor: "#D4AF6A",
         bio: "",
         mode: "NORMAL",
         plan: "FREE",
         timezone: "America/Sao_Paulo",
         language: "pt-BR",
-        theme: { primary: "#00D4FF", secondary: "#7C3AED", accent: "#F59E0B" },
+        theme: { primary: "#D4AF6A", secondary: "#A8636E", accent: "#E0A458" },
         onboardedAt: null,
         createdAt: new Date().toISOString(),
       };
@@ -157,6 +160,8 @@ export function OrionLayout(): JSX.Element {
       fetchAlerts();
       fetchProjects();
       refreshIntegrations();
+      // NEXUS: carrega o perfil de jogo (rank da Lumi no topo/chat)
+      void api.quest.profile().then((p) => useGameStore.getState().setProfile(p)).catch(() => {});
       // Show tour after 2s if first visit
       if (shouldShowTour()) {
         setTimeout(() => setShowTour(true), 2000);
@@ -310,7 +315,7 @@ export function OrionLayout(): JSX.Element {
     {
       id: "qa-analyze-week",
       label: "Analisar minha semana",
-      detail: "ORION analisa padroes da semana",
+      detail: "NEXUS analisa padroes da semana",
       group: "acao",
       run: () => handleSend("Analise minha semana: energia, habitos, tarefas, sono. Me de um panorama completo com insights e proximos passos."),
     },
@@ -324,7 +329,7 @@ export function OrionLayout(): JSX.Element {
     {
       id: "qa-coach-session",
       label: "Sessao de coaching",
-      detail: "ORION como coach pessoal",
+      detail: "NEXUS como coach pessoal",
       group: "acao",
       run: () => handleSend("Quero uma sessao de coaching rapida. Analise meu momento atual — carreira, projetos, habitos, energia — e me de 3 acoes concretas pra esta semana."),
     },
@@ -343,9 +348,9 @@ export function OrionLayout(): JSX.Element {
         height: "100vh",
         display: "flex",
         flexDirection: "column",
-        background: "linear-gradient(135deg, #030509 0%, #050810 50%, #030509 100%)",
-        fontFamily: "'Rajdhani', sans-serif",
-        color: "#fff",
+        background: "linear-gradient(135deg, #1B1310 0%, #1F1612 50%, #1B1310 100%)",
+        fontFamily: "'Manrope', sans-serif",
+        color: "#F3E9DC",
         overflow: "hidden",
         position: "relative",
       }}
@@ -401,22 +406,24 @@ export function OrionLayout(): JSX.Element {
             style={{
               display: "flex",
               borderBottom: `1px solid ${color}12`,
-              background: "#030509",
+              background: "#1B1310",
               flexShrink: 0,
             }}
           >
-            {[...TABS.slice(0, 2), { id: "mission" as Tab, label: "MISSION" }, ...TABS.slice(2)].map((t) => (
+            {[...TABS.slice(0, 2), { id: "mission" as Tab, label: "Controle" }, ...TABS.slice(2)].map((t) => (
               <button
                 key={t.id}
                 onClick={() => setTab(t.id)}
-                className="hud-label"
                 style={{
-                  padding: "11px 18px",
-                  fontSize: 10,
-                  background: tab === t.id ? `${color}08` : "transparent",
+                  padding: "12px 20px",
+                  fontSize: 13.5,
+                  fontFamily: "var(--nx-sans)",
+                  fontWeight: tab === t.id ? 700 : 500,
+                  letterSpacing: "0.01em",
+                  background: "transparent",
                   border: "none",
                   borderBottom: tab === t.id ? `2px solid ${color}` : "2px solid transparent",
-                  color: tab === t.id ? color : "rgba(255,255,255,0.16)",
+                  color: tab === t.id ? color : "rgba(243,233,220,0.5)",
                   cursor: "pointer",
                 }}
               >
@@ -434,8 +441,8 @@ export function OrionLayout(): JSX.Element {
                 style={{
                   position: "absolute", top: 10, left: showHistory ? 248 : 8, zIndex: 10,
                   width: 22, height: 22, borderRadius: 4, border: `1px solid ${color}25`,
-                  background: showHistory ? `${color}15` : "rgba(255,255,255,0.04)",
-                  color: showHistory ? color : "rgba(255,255,255,0.25)",
+                  background: showHistory ? `${color}15` : "rgba(243,233,220,0.04)",
+                  color: showHistory ? color : "rgba(243,233,220,0.25)",
                   cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center",
                   fontSize: 10, transition: "left 0.2s, color 0.2s", flexShrink: 0,
                 }}
@@ -495,20 +502,24 @@ export function OrionLayout(): JSX.Element {
       {/* Bottom nav - mobile only */}
       <nav className="orion-bottom-nav">
         <button className={tab === "chat" ? "active" : ""} onClick={() => setTab("chat")}>
-          <span className="nav-icon">&#9670;</span>
-          CHAT
+          <MessageCircle className="nav-icon" size={20} strokeWidth={1.6} />
+          Lumi
         </button>
         <button className={tab === "dash" ? "active" : ""} onClick={() => setTab("dash")}>
-          <span className="nav-icon">&#11045;</span>
-          PAINEL
+          <Gauge className="nav-icon" size={20} strokeWidth={1.6} />
+          Painel
+        </button>
+        <button className="nx-nav-quest" onClick={() => navigate("/m/quest")} aria-label="Missões">
+          <span className="nx-nav-quest-orb"><Swords size={20} strokeWidth={1.8} /></span>
+          Missões
         </button>
         <button onClick={() => setSidebarOpen(true)}>
-          <span className="nav-icon">&#9776;</span>
-          MODULOS
+          <LayoutGrid className="nav-icon" size={20} strokeWidth={1.6} />
+          Módulos
         </button>
         <button onClick={() => setNotificationsOpen(true)}>
-          <span className="nav-icon">&#128276;</span>
-          ALERTAS
+          <Bell className="nav-icon" size={20} strokeWidth={1.6} />
+          Alertas
         </button>
       </nav>
 

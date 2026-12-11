@@ -11,7 +11,7 @@ import { PALETTES, useThemeStore } from "../../stores/theme.store.js";
 
 /* ═══════════════════════════════════════════════════════════════════
    NEXUS · Missões
-   Hábitos e tarefas do ORION viram missões. Concluir aqui marca o hábito
+   Hábitos e tarefas do NEXUS viram missões. Concluir aqui marca o hábito
    ou fecha a tarefa — e vice-versa.
 ═══════════════════════════════════════════════════════════════════ */
 

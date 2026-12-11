@@ -2,7 +2,7 @@ import type { Config } from "tailwindcss";
 
 /* ═══════════════════════════════════════════════════════════════════
    Tailwind config do O.R.I.O.N.
-   Paleta HUD sci-fi · Share Tech Mono + Rajdhani.
+   Paleta NEXUS · espresso + dourado · Manrope + Cormorant Garamond.
 ═══════════════════════════════════════════════════════════════════ */
 
 export default {
@@ -11,25 +11,26 @@ export default {
     extend: {
       colors: {
         orion: {
-          bg: "#030509",
-          surface: "#0A0F1A",
-          primary: "#00D4FF",
-          secondary: "#7C3AED",
-          accent: "#F59E0B",
-          success: "#10B981",
-          danger: "#EF4444",
-          pink: "#EC4899",
-          muted: "#64748B",
+          bg: "#1B1310",
+          surface: "#241A15",
+          primary: "#D4AF6A",
+          secondary: "#A8636E",
+          accent: "#E0A458",
+          success: "#96B280",
+          danger: "#C8685C",
+          pink: "#C77D8A",
+          muted: "#8C7B6E",
         },
       },
       fontFamily: {
-        hud: ["'Share Tech Mono'", "monospace"],
-        body: ["'Rajdhani'", "sans-serif"],
-        mono: ["'Share Tech Mono'", "ui-monospace", "monospace"],
+        hud: ["'Manrope'", "system-ui", "sans-serif"],
+        serif: ["'Cormorant Garamond'", "Georgia", "serif"],
+        body: ["'Manrope'", "system-ui", "sans-serif"],
+        mono: ["'Manrope'", "ui-monospace", "monospace"],
       },
       boxShadow: {
-        glow: "0 0 16px rgba(0, 212, 255, 0.4)",
-        "glow-purple": "0 0 16px rgba(124, 58, 237, 0.4)",
+        glow: "0 0 16px rgba(212, 175, 106, 0.35)",
+        "glow-purple": "0 0 16px rgba(168, 99, 110, 0.35)",
       },
       keyframes: {
         spin: { to: { transform: "rotate(360deg)" } },

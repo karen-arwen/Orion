@@ -13,16 +13,16 @@ import {
   useCreateTaskFromEmail,
 } from "../../hooks/modules/useComms.js";
 
-const CYAN   = "#00D4FF";
-const PURPLE = "#7C3AED";
-const GREEN  = "#10B981";
-const RED    = "#EF4444";
-const YELLOW = "#F59E0B";
+const CYAN   = "#D4AF6A";
+const PURPLE = "#A8636E";
+const GREEN  = "#96B280";
+const RED    = "#C8685C";
+const YELLOW = "#E0A458";
 
 const URGENCY: Record<string, { label: string; color: string; dot: string }> = {
   urgent:   { label: "URGENTE",   color: RED,    dot: "●" },
   relevant: { label: "RELEVANTE", color: CYAN,   dot: "○" },
-  noise:    { label: "RUÍDO",     color: "rgba(255,255,255,0.2)", dot: "·" },
+  noise:    { label: "RUÍDO",     color: "rgba(243,233,220,0.2)", dot: "·" },
 };
 
 type Filter = "all" | "unread" | "starred";
@@ -136,7 +136,7 @@ export function CommsPage(): JSX.Element {
         <AnimatePresence>
           {toastMsg && (
             <motion.div initial={{ opacity: 0, y: -20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -20 }}
-              style={{ position: "fixed", top: 80, left: "50%", transform: "translateX(-50%)", zIndex: 999, padding: "10px 22px", background: `linear-gradient(135deg, ${CYAN}CC, ${PURPLE}AA)`, borderRadius: 8, color: "#fff", fontSize: 12, fontFamily: "'Share Tech Mono', monospace" }}>
+              style={{ position: "fixed", top: 80, left: "50%", transform: "translateX(-50%)", zIndex: 999, padding: "10px 22px", background: `linear-gradient(135deg, ${CYAN}CC, ${PURPLE}AA)`, borderRadius: 8, color: "#F3E9DC", fontSize: 12, fontFamily: "'Manrope', monospace" }}>
               {toastMsg}
             </motion.div>
           )}
@@ -146,16 +146,16 @@ export function CommsPage(): JSX.Element {
         <div style={{ display: "flex", gap: 8, marginBottom: 16, flexWrap: "wrap", alignItems: "center" }}>
           {(["all","unread","starred"] as Filter[]).map(f => (
             <button key={f} onClick={() => setFilter(f)} className="hud-label"
-              style={{ padding: "7px 13px", fontSize: 9, background: filter === f ? `${CYAN}15` : "transparent", border: `1px solid ${filter === f ? CYAN : "rgba(255,255,255,0.1)"}`, color: filter === f ? CYAN : "rgba(255,255,255,0.4)", borderRadius: 5, cursor: "pointer" }}>
+              style={{ padding: "7px 13px", fontSize: 9, background: filter === f ? `${CYAN}15` : "transparent", border: `1px solid ${filter === f ? CYAN : "rgba(243,233,220,0.1)"}`, color: filter === f ? CYAN : "rgba(243,233,220,0.4)", borderRadius: 5, cursor: "pointer" }}>
               {f === "all" ? "◈ TODOS" : f === "unread" ? "● NÃO LIDOS" : "★ MARCADOS"}
             </button>
           ))}
           <button onClick={() => inbox.refetch()} className="hud-label"
-            style={{ padding: "7px 12px", fontSize: 9, background: "transparent", border: "1px solid rgba(255,255,255,0.08)", color: "rgba(255,255,255,0.35)", borderRadius: 5, cursor: "pointer", marginLeft: "auto" }}>
+            style={{ padding: "7px 12px", fontSize: 9, background: "transparent", border: "1px solid rgba(243,233,220,0.08)", color: "rgba(243,233,220,0.35)", borderRadius: 5, cursor: "pointer", marginLeft: "auto" }}>
             ↻ {inbox.isFetching ? "ATUALIZANDO..." : "ATUALIZAR"}
           </button>
           <button onClick={() => setShowSummary(p => !p)} className="hud-label"
-            style={{ padding: "7px 12px", fontSize: 9, background: showSummary ? `${PURPLE}18` : "transparent", border: `1px solid ${showSummary ? PURPLE : "rgba(255,255,255,0.08)"}`, color: showSummary ? PURPLE : "rgba(255,255,255,0.35)", borderRadius: 5, cursor: "pointer" }}>
+            style={{ padding: "7px 12px", fontSize: 9, background: showSummary ? `${PURPLE}18` : "transparent", border: `1px solid ${showSummary ? PURPLE : "rgba(243,233,220,0.08)"}`, color: showSummary ? PURPLE : "rgba(243,233,220,0.35)", borderRadius: 5, cursor: "pointer" }}>
             ✦ RESUMO IA
           </button>
         </div>
@@ -165,11 +165,11 @@ export function CommsPage(): JSX.Element {
           {[
             { label: "URGENTE", value: urgent.length, color: RED },
             { label: "RELEVANTE", value: relevant.length, color: CYAN },
-            { label: "RUÍDO", value: noise.length, color: "rgba(255,255,255,0.25)" },
+            { label: "RUÍDO", value: noise.length, color: "rgba(243,233,220,0.25)" },
           ].map(s => (
-            <div key={s.label} style={{ padding: 10, textAlign: "center", background: "rgba(255,255,255,0.02)", border: `1px solid ${s.color}18`, borderRadius: 8 }}>
-              <div className="hud-label" style={{ fontSize: 8, color: "rgba(255,255,255,0.3)", marginBottom: 3 }}>{s.label}</div>
-              <div style={{ fontSize: 22, fontFamily: "'Share Tech Mono', monospace", color: s.color }}>{s.value}</div>
+            <div key={s.label} style={{ padding: 10, textAlign: "center", background: "rgba(243,233,220,0.02)", border: `1px solid ${s.color}18`, borderRadius: 8 }}>
+              <div className="hud-label" style={{ fontSize: 8, color: "rgba(243,233,220,0.3)", marginBottom: 3 }}>{s.label}</div>
+              <div style={{ fontSize: 22, fontFamily: "'Manrope', monospace", color: s.color }}>{s.value}</div>
             </div>
           ))}
         </div>
@@ -179,8 +179,8 @@ export function CommsPage(): JSX.Element {
           {showSummary && (
             <motion.div initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: "auto" }} exit={{ opacity: 0, height: 0 }} style={{ overflow: "hidden", marginBottom: 16 }}>
               <div style={{ padding: 16, background: `linear-gradient(135deg, ${PURPLE}10, transparent)`, border: `1px solid ${PURPLE}30`, borderRadius: 10 }}>
-                <div className="hud-label" style={{ color: PURPLE, fontSize: 9, marginBottom: 8 }}>✦ RESUMO EXECUTIVO ORION</div>
-                <div style={{ whiteSpace: "pre-wrap", fontFamily: "'Share Tech Mono', monospace", fontSize: 12, color: "rgba(255,255,255,0.82)", lineHeight: 1.7 }}>
+                <div className="hud-label" style={{ color: PURPLE, fontSize: 9, marginBottom: 8 }}>✦ RESUMO EXECUTIVO NEXUS</div>
+                <div style={{ whiteSpace: "pre-wrap", fontFamily: "'Manrope', monospace", fontSize: 12, color: "rgba(243,233,220,0.82)", lineHeight: 1.7 }}>
                   {summary.isLoading ? "◌ gerando análise..." : summary.data?.summary ?? "—"}
                 </div>
               </div>
@@ -192,46 +192,46 @@ export function CommsPage(): JSX.Element {
         <AnimatePresence>
           {openId && openEmail_ && (
             <motion.div initial={{ opacity: 0, x: 30 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: 30 }}
-              style={{ marginBottom: 16, background: "rgba(255,255,255,0.025)", border: `1px solid ${CYAN}30`, borderRadius: 12, overflow: "hidden" }}>
+              style={{ marginBottom: 16, background: "rgba(243,233,220,0.025)", border: `1px solid ${CYAN}30`, borderRadius: 12, overflow: "hidden" }}>
               {/* Header */}
               <div style={{ padding: "14px 18px", borderBottom: `1px solid ${CYAN}15`, display: "flex", justifyContent: "space-between", alignItems: "flex-start" }}>
                 <div>
-                  <div style={{ fontFamily: "'Share Tech Mono', monospace", fontSize: 15, color: "rgba(255,255,255,0.92)", marginBottom: 4 }}>{openEmail_.subject}</div>
-                  <div style={{ fontSize: 11, color: "rgba(255,255,255,0.4)" }}>
-                    De: <strong style={{ color: "rgba(255,255,255,0.65)" }}>{openEmail_.from}</strong>
+                  <div style={{ fontFamily: "'Manrope', monospace", fontSize: 15, color: "rgba(243,233,220,0.92)", marginBottom: 4 }}>{openEmail_.subject}</div>
+                  <div style={{ fontSize: 11, color: "rgba(243,233,220,0.4)" }}>
+                    De: <strong style={{ color: "rgba(243,233,220,0.65)" }}>{openEmail_.from}</strong>
                     <span style={{ margin: "0 8px" }}>·</span>{openEmail_.date}
                   </div>
                 </div>
                 <button onClick={() => setOpenId(null)}
-                  style={{ background: "transparent", border: "none", color: "rgba(255,255,255,0.3)", fontSize: 18, cursor: "pointer" }}>×</button>
+                  style={{ background: "transparent", border: "none", color: "rgba(243,233,220,0.3)", fontSize: 18, cursor: "pointer" }}>×</button>
               </div>
 
               {/* Body */}
               <div style={{ padding: "16px 18px", maxHeight: 300, overflowY: "auto" }}>
                 {emailQ.isLoading
-                  ? <div className="hud-label" style={{ color: "rgba(255,255,255,0.3)" }}>◌ carregando email...</div>
-                  : <pre style={{ whiteSpace: "pre-wrap", fontFamily: "'Rajdhani', sans-serif", fontSize: 13, color: "rgba(255,255,255,0.75)", lineHeight: 1.65, margin: 0 }}>{emailQ.data?.body}</pre>
+                  ? <div className="hud-label" style={{ color: "rgba(243,233,220,0.3)" }}>◌ carregando email...</div>
+                  : <pre style={{ whiteSpace: "pre-wrap", fontFamily: "'Manrope', sans-serif", fontSize: 13, color: "rgba(243,233,220,0.75)", lineHeight: 1.65, margin: 0 }}>{emailQ.data?.body}</pre>
                 }
               </div>
 
               {/* Action bar */}
-              <div style={{ padding: "12px 18px", borderTop: `1px solid rgba(255,255,255,0.05)`, display: "flex", gap: 8, flexWrap: "wrap", alignItems: "center" }}>
+              <div style={{ padding: "12px 18px", borderTop: `1px solid rgba(243,233,220,0.05)`, display: "flex", gap: 8, flexWrap: "wrap", alignItems: "center" }}>
                 <motion.button whileHover={{ scale: 1.03 }}
                   onClick={() => { setShowReplyBox(p => !p); if (!showReplyBox) setReplyBody(""); }}
-                  style={{ padding: "7px 14px", fontSize: 10, background: showReplyBox ? `${CYAN}18` : `${CYAN}08`, border: `1px solid ${CYAN}44`, color: CYAN, borderRadius: 5, cursor: "pointer", fontFamily: "'Share Tech Mono', monospace" }}>
+                  style={{ padding: "7px 14px", fontSize: 10, background: showReplyBox ? `${CYAN}18` : `${CYAN}08`, border: `1px solid ${CYAN}44`, color: CYAN, borderRadius: 5, cursor: "pointer", fontFamily: "'Manrope', monospace" }}>
                   ↩ RESPONDER
                 </motion.button>
                 <motion.button whileHover={{ scale: 1.03 }} onClick={() => handleDraft(openId)} disabled={draft.isPending}
-                  style={{ padding: "7px 14px", fontSize: 10, background: `${PURPLE}10`, border: `1px solid ${PURPLE}44`, color: PURPLE, borderRadius: 5, cursor: "pointer", fontFamily: "'Share Tech Mono', monospace" }}>
+                  style={{ padding: "7px 14px", fontSize: 10, background: `${PURPLE}10`, border: `1px solid ${PURPLE}44`, color: PURPLE, borderRadius: 5, cursor: "pointer", fontFamily: "'Manrope', monospace" }}>
                   {draft.isPending ? "◌ GERANDO..." : "✦ RASCUNHO IA"}
                 </motion.button>
                 <motion.button whileHover={{ scale: 1.03 }} onClick={() => handleArchive(openId)}
-                  style={{ padding: "7px 12px", fontSize: 10, background: "transparent", border: "1px solid rgba(255,255,255,0.1)", color: "rgba(255,255,255,0.4)", borderRadius: 5, cursor: "pointer", fontFamily: "'Share Tech Mono', monospace" }}>
+                  style={{ padding: "7px 12px", fontSize: 10, background: "transparent", border: "1px solid rgba(243,233,220,0.1)", color: "rgba(243,233,220,0.4)", borderRadius: 5, cursor: "pointer", fontFamily: "'Manrope', monospace" }}>
                   ○ ARQUIVAR
                 </motion.button>
                 <div style={{ position: "relative" }}>
                   <button onClick={() => setSnoozeFor(snoozeFor === openId ? null : openId)}
-                    style={{ padding: "7px 12px", fontSize: 10, background: snoozeFor === openId ? `${YELLOW}10` : "transparent", border: `1px solid ${snoozeFor === openId ? YELLOW : "rgba(255,255,255,0.1)"}`, color: snoozeFor === openId ? YELLOW : "rgba(255,255,255,0.4)", borderRadius: 5, cursor: "pointer", fontFamily: "'Share Tech Mono', monospace" }}>
+                    style={{ padding: "7px 12px", fontSize: 10, background: snoozeFor === openId ? `${YELLOW}10` : "transparent", border: `1px solid ${snoozeFor === openId ? YELLOW : "rgba(243,233,220,0.1)"}`, color: snoozeFor === openId ? YELLOW : "rgba(243,233,220,0.4)", borderRadius: 5, cursor: "pointer", fontFamily: "'Manrope', monospace" }}>
                     ◷ ADIAR
                   </button>
                   <AnimatePresence>
@@ -240,7 +240,7 @@ export function CommsPage(): JSX.Element {
                         style={{ position: "absolute", bottom: "calc(100% + 6px)", left: 0, background: "#0A0F16", border: `1px solid ${YELLOW}44`, borderRadius: 8, padding: 8, zIndex: 50, minWidth: 140 }}>
                         {SNOOZE_OPTS.map(o => (
                           <button key={o.hours} onClick={() => handleSnooze(openEmail_!, o.hours)}
-                            style={{ display: "block", width: "100%", padding: "6px 10px", fontSize: 11, background: "transparent", border: "none", color: "rgba(255,255,255,0.7)", cursor: "pointer", textAlign: "left", fontFamily: "'Share Tech Mono', monospace" }}
+                            style={{ display: "block", width: "100%", padding: "6px 10px", fontSize: 11, background: "transparent", border: "none", color: "rgba(243,233,220,0.7)", cursor: "pointer", textAlign: "left", fontFamily: "'Manrope', monospace" }}
                             onMouseEnter={e => (e.currentTarget.style.background = `${YELLOW}10`)}
                             onMouseLeave={e => (e.currentTarget.style.background = "transparent")}>
                             {o.label}
@@ -252,19 +252,19 @@ export function CommsPage(): JSX.Element {
                 </div>
                 <div style={{ position: "relative" }}>
                   <button onClick={() => setShowTaskForm(showTaskForm === openId ? null : openId)}
-                    style={{ padding: "7px 12px", fontSize: 10, background: showTaskForm === openId ? `${GREEN}10` : "transparent", border: `1px solid ${showTaskForm === openId ? GREEN : "rgba(255,255,255,0.1)"}`, color: showTaskForm === openId ? GREEN : "rgba(255,255,255,0.4)", borderRadius: 5, cursor: "pointer", fontFamily: "'Share Tech Mono', monospace" }}>
+                    style={{ padding: "7px 12px", fontSize: 10, background: showTaskForm === openId ? `${GREEN}10` : "transparent", border: `1px solid ${showTaskForm === openId ? GREEN : "rgba(243,233,220,0.1)"}`, color: showTaskForm === openId ? GREEN : "rgba(243,233,220,0.4)", borderRadius: 5, cursor: "pointer", fontFamily: "'Manrope', monospace" }}>
                     + TAREFA
                   </button>
                   <AnimatePresence>
                     {showTaskForm === openId && (
                       <motion.div initial={{ opacity: 0, y: 4 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 4 }}
                         style={{ position: "absolute", bottom: "calc(100% + 6px)", left: 0, background: "#0A0F16", border: `1px solid ${GREEN}44`, borderRadius: 8, padding: 12, zIndex: 50, minWidth: 260 }}>
-                        <div className="hud-label" style={{ fontSize: 8, color: "rgba(255,255,255,0.3)", marginBottom: 6 }}>TÍTULO DA TAREFA</div>
+                        <div className="hud-label" style={{ fontSize: 8, color: "rgba(243,233,220,0.3)", marginBottom: 6 }}>TÍTULO DA TAREFA</div>
                         <input value={taskTitle} onChange={e => setTaskTitle(e.target.value)}
                           placeholder={`Email: ${openEmail_!.subject}`}
-                          style={{ width: "100%", padding: "6px 8px", background: "rgba(255,255,255,0.04)", border: `1px solid ${GREEN}33`, borderRadius: 4, color: "#fff", fontSize: 11, fontFamily: "'Rajdhani', sans-serif", outline: "none", boxSizing: "border-box", marginBottom: 8 }} />
+                          style={{ width: "100%", padding: "6px 8px", background: "rgba(243,233,220,0.04)", border: `1px solid ${GREEN}33`, borderRadius: 4, color: "#F3E9DC", fontSize: 11, fontFamily: "'Manrope', sans-serif", outline: "none", boxSizing: "border-box", marginBottom: 8 }} />
                         <button onClick={() => handleCreateTask(openId)} disabled={mkTask.isPending}
-                          style={{ padding: "6px 12px", fontSize: 10, background: `${GREEN}15`, border: `1px solid ${GREEN}55`, color: GREEN, borderRadius: 4, cursor: "pointer", fontFamily: "'Share Tech Mono', monospace" }}>
+                          style={{ padding: "6px 12px", fontSize: 10, background: `${GREEN}15`, border: `1px solid ${GREEN}55`, color: GREEN, borderRadius: 4, cursor: "pointer", fontFamily: "'Manrope', monospace" }}>
                           {mkTask.isPending ? "◌" : "✓ CRIAR"}
                         </button>
                       </motion.div>
@@ -283,17 +283,17 @@ export function CommsPage(): JSX.Element {
                         ↩ RESPOSTA PARA {fmtFrom(openEmail_?.from ?? "")}
                       </div>
                       <textarea value={replyBody} onChange={e => setReplyBody(e.target.value)} rows={5}
-                        placeholder="Escreva sua resposta ou clique em 'Rascunho IA' para o ORION gerar…"
-                        style={{ width: "100%", padding: "10px 12px", background: "rgba(255,255,255,0.03)", border: `1px solid ${CYAN}22`, borderRadius: 7, color: "#fff", fontSize: 12.5, fontFamily: "'Rajdhani', sans-serif", outline: "none", resize: "vertical", boxSizing: "border-box", lineHeight: 1.6 }} />
+                        placeholder="Escreva sua resposta ou clique em 'Rascunho IA' para o NEXUS gerar…"
+                        style={{ width: "100%", padding: "10px 12px", background: "rgba(243,233,220,0.03)", border: `1px solid ${CYAN}22`, borderRadius: 7, color: "#F3E9DC", fontSize: 12.5, fontFamily: "'Manrope', sans-serif", outline: "none", resize: "vertical", boxSizing: "border-box", lineHeight: 1.6 }} />
                       <div style={{ display: "flex", gap: 8, marginTop: 8 }}>
                         <motion.button whileHover={{ scale: 1.03 }}
                           onClick={() => handleSend({ id: openId, threadId: openEmail_!.threadId, from: openEmail_!.from, subject: openEmail_!.subject })}
                           disabled={!replyBody.trim() || send.isPending}
-                          style={{ padding: "8px 18px", fontSize: 10, background: `${CYAN}15`, border: `1px solid ${CYAN}`, color: CYAN, borderRadius: 5, cursor: replyBody.trim() ? "pointer" : "not-allowed", opacity: replyBody.trim() ? 1 : 0.4, fontFamily: "'Share Tech Mono', monospace", boxShadow: `0 0 8px ${CYAN}22` }}>
+                          style={{ padding: "8px 18px", fontSize: 10, background: `${CYAN}15`, border: `1px solid ${CYAN}`, color: CYAN, borderRadius: 5, cursor: replyBody.trim() ? "pointer" : "not-allowed", opacity: replyBody.trim() ? 1 : 0.4, fontFamily: "'Manrope', monospace", boxShadow: `0 0 8px ${CYAN}22` }}>
                           {send.isPending ? "◌ ENVIANDO..." : "▷ ENVIAR"}
                         </motion.button>
                         <button onClick={() => { setShowReplyBox(false); setReplyBody(""); }}
-                          style={{ padding: "8px 14px", fontSize: 10, background: "transparent", border: "1px solid rgba(255,255,255,0.1)", color: "rgba(255,255,255,0.35)", borderRadius: 5, cursor: "pointer", fontFamily: "'Share Tech Mono', monospace" }}>
+                          style={{ padding: "8px 14px", fontSize: 10, background: "transparent", border: "1px solid rgba(243,233,220,0.1)", color: "rgba(243,233,220,0.35)", borderRadius: 5, cursor: "pointer", fontFamily: "'Manrope', monospace" }}>
                           CANCELAR
                         </button>
                       </div>
@@ -307,7 +307,7 @@ export function CommsPage(): JSX.Element {
 
         {/* Loading / Error */}
         {inbox.isLoading && (
-          <div className="hud-label" style={{ color: "rgba(255,255,255,0.35)", padding: 48, textAlign: "center" }}>◌ classificando emails com IA...</div>
+          <div className="hud-label" style={{ color: "rgba(243,233,220,0.35)", padding: 48, textAlign: "center" }}>◌ classificando emails com IA...</div>
         )}
         {inbox.error && (
           <div style={{ padding: 16, background: `${RED}08`, border: `1px solid ${RED}25`, borderRadius: 8, color: RED, fontSize: 12 }}>
@@ -337,21 +337,21 @@ export function CommsPage(): JSX.Element {
                         <motion.div key={email.id} layout
                           whileHover={{ borderColor: `${meta.color}44` }}
                           onClick={() => openEmail(email.id)}
-                          style={{ padding: "12px 16px", background: isOpen ? `${meta.color}06` : "rgba(255,255,255,0.02)", border: `1px solid ${isOpen ? meta.color + "44" : "rgba(255,255,255,0.06)"}`, borderLeft: `3px solid ${meta.color}`, borderRadius: 8, cursor: "pointer", display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: 10 }}>
+                          style={{ padding: "12px 16px", background: isOpen ? `${meta.color}06` : "rgba(243,233,220,0.02)", border: `1px solid ${isOpen ? meta.color + "44" : "rgba(243,233,220,0.06)"}`, borderLeft: `3px solid ${meta.color}`, borderRadius: 8, cursor: "pointer", display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: 10 }}>
                           <div style={{ flex: 1, minWidth: 0 }}>
                             <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 3 }}>
-                              <strong style={{ fontSize: 12, color: "rgba(255,255,255,0.9)", fontFamily: "'Share Tech Mono', monospace", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis", maxWidth: 220 }}>{fmtFrom(email.from)}</strong>
+                              <strong style={{ fontSize: 12, color: "rgba(243,233,220,0.9)", fontFamily: "'Manrope', monospace", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis", maxWidth: 220 }}>{fmtFrom(email.from)}</strong>
                               {email.unread && <span style={{ width: 6, height: 6, borderRadius: "50%", background: meta.color, flexShrink: 0 }} />}
-                              <span style={{ fontSize: 10, color: "rgba(255,255,255,0.35)", marginLeft: "auto", whiteSpace: "nowrap" }}>{email.date?.split(" ").slice(0,3).join(" ")}</span>
+                              <span style={{ fontSize: 10, color: "rgba(243,233,220,0.35)", marginLeft: "auto", whiteSpace: "nowrap" }}>{email.date?.split(" ").slice(0,3).join(" ")}</span>
                             </div>
-                            <div style={{ fontSize: 12.5, color: "rgba(255,255,255,0.75)", marginBottom: 3, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{email.subject}</div>
-                            <div style={{ fontSize: 11, color: "rgba(255,255,255,0.3)", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{email.reason || email.snippet}</div>
+                            <div style={{ fontSize: 12.5, color: "rgba(243,233,220,0.75)", marginBottom: 3, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{email.subject}</div>
+                            <div style={{ fontSize: 11, color: "rgba(243,233,220,0.3)", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{email.reason || email.snippet}</div>
                           </div>
                           <div style={{ display: "flex", gap: 5, flexShrink: 0 }} onClick={e => e.stopPropagation()}>
                             <button onClick={() => handleDraft(email.id)} title="Rascunho IA"
                               style={{ padding: "4px 7px", fontSize: 9, background: `${PURPLE}10`, border: `1px solid ${PURPLE}33`, color: PURPLE, borderRadius: 4, cursor: "pointer" }}>✦</button>
                             <button onClick={() => handleArchive(email.id)} title="Arquivar"
-                              style={{ padding: "4px 7px", fontSize: 9, background: "transparent", border: "1px solid rgba(255,255,255,0.1)", color: "rgba(255,255,255,0.3)", borderRadius: 4, cursor: "pointer" }}>○</button>
+                              style={{ padding: "4px 7px", fontSize: 9, background: "transparent", border: "1px solid rgba(243,233,220,0.1)", color: "rgba(243,233,220,0.3)", borderRadius: 4, cursor: "pointer" }}>○</button>
                           </div>
                         </motion.div>
                       );
@@ -364,8 +364,8 @@ export function CommsPage(): JSX.Element {
             {visibleItems.length === 0 && !inbox.isLoading && (
               <div style={{ padding: 48, textAlign: "center", border: `1px dashed ${CYAN}20`, borderRadius: 12 }}>
                 <div style={{ fontSize: 28, marginBottom: 10 }}>◈</div>
-                <div style={{ fontSize: 13, color: "rgba(255,255,255,0.4)", fontFamily: "'Share Tech Mono', monospace" }}>CAIXA VAZIA</div>
-                <div style={{ fontSize: 11, color: "rgba(255,255,255,0.2)", marginTop: 5 }}>Nenhum email nos últimos 3 dias</div>
+                <div style={{ fontSize: 13, color: "rgba(243,233,220,0.4)", fontFamily: "'Manrope', monospace" }}>CAIXA VAZIA</div>
+                <div style={{ fontSize: 11, color: "rgba(243,233,220,0.2)", marginTop: 5 }}>Nenhum email nos últimos 3 dias</div>
               </div>
             )}
           </div>

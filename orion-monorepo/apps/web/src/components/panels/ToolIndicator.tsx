@@ -4,7 +4,7 @@ import type { ActiveTool } from "../../stores/chat.store.js";
 /* ═══════════════════════════════════════════════════════════════════
    ToolIndicator — indicador HUD de ferramentas ativas.
 
-   Aparece no chat quando o ORION está executando uma tool em tempo
+   Aparece no chat quando o NEXUS está executando uma tool em tempo
    real. Design sci-fi: nome da tool com animação de scan.
 
    Estados:
@@ -35,7 +35,7 @@ const TOOL_LABELS: Record<string, string> = {
   todoist_create_task: "TODOIST · CRIANDO",
   linear_list_issues: "LINEAR · ISSUES",
   linear_create_issue: "LINEAR · CRIANDO",
-  orion_action: "ORION · AGINDO",
+  orion_action: "NEXUS · AGINDO",
   workspace_scan: "WORKSPACE · SCAN",
   workspace_read_file: "WORKSPACE · LENDO",
   workspace_prepare_file: "WORKSPACE · PREPARANDO",
@@ -88,7 +88,7 @@ function ToolChip({ tool, color }: { tool: ActiveTool; color: string }): JSX.Ele
   const isDone = tool.status === "done";
   const isError = tool.status === "error";
 
-  const chipColor = isError ? "#EF4444" : isDone ? "#10B981" : color;
+  const chipColor = isError ? "#C8685C" : isDone ? "#96B280" : color;
 
   return (
     <div style={{
@@ -100,7 +100,7 @@ function ToolChip({ tool, color }: { tool: ActiveTool; color: string }): JSX.Ele
       border: `1px solid ${chipColor}40`,
       background: `${chipColor}0a`,
       width: "fit-content",
-      fontFamily: "'Share Tech Mono', monospace",
+      fontFamily: "'Manrope', monospace",
       fontSize: "10px",
       letterSpacing: "0.08em",
       color: chipColor,

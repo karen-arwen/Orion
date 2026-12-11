@@ -4,10 +4,10 @@ import { ModuleShell } from "../../components/layout/ModuleShell.js";
 import { ModuleChat } from "../../components/panels/ModuleChat.js";
 import { useCreateWishlistItem, useRemoveWishlistItem, useUpdateWishlistItem, useWishlist } from "../../hooks/modules/useShop.js";
 
-const PRIMARY = "#F59E0B";
-const ACCENT = "#00D4FF";
-const GREEN = "#10B981";
-const RED = "#EF4444";
+const PRIMARY = "#E0A458";
+const ACCENT = "#D4AF6A";
+const GREEN = "#96B280";
+const RED = "#C8685C";
 
 function brl(value: number | null | undefined): string {
   if (value == null) return "—";
@@ -87,9 +87,9 @@ export function ShopPage(): JSX.Element {
         {/* ── Hero Stats ── */}
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(140px, 1fr))", gap: 10, marginBottom: 20 }}>
           <HeroStat label="MONITORANDO" value={`${allItems.length}`} sub="produtos" color={PRIMARY} icon="◬" />
-          <HeroStat label="ALERTAS" value={`${alertItems.length}`} sub={alertItems.length > 0 ? "prontos pra comprar!" : "nenhum ativo"} color={alertItems.length > 0 ? GREEN : "rgba(255,255,255,0.3)"} icon={"\u{1F514}"} />
+          <HeroStat label="ALERTAS" value={`${alertItems.length}`} sub={alertItems.length > 0 ? "prontos pra comprar!" : "nenhum ativo"} color={alertItems.length > 0 ? GREEN : "rgba(243,233,220,0.3)"} icon={"\u{1F514}"} />
           <HeroStat label="VALOR TOTAL" value={brl(totalValue)} sub="na wishlist" color={ACCENT} icon="◈" />
-          <HeroStat label="ECONOMIA" value={potentialSavings > 0 ? brl(potentialSavings) : "—"} sub={potentialSavings > 0 ? "se comprar no alvo" : "defina precos alvo"} color={potentialSavings > 0 ? GREEN : "rgba(255,255,255,0.3)"} icon="↓" />
+          <HeroStat label="ECONOMIA" value={potentialSavings > 0 ? brl(potentialSavings) : "—"} sub={potentialSavings > 0 ? "se comprar no alvo" : "defina precos alvo"} color={potentialSavings > 0 ? GREEN : "rgba(243,233,220,0.3)"} icon="↓" />
         </div>
 
         {/* ── Alert Banner ── */}
@@ -116,11 +116,11 @@ export function ShopPage(): JSX.Element {
                     border: `1px solid ${GREEN}30`,
                     borderRadius: 6,
                     fontSize: 12,
-                    color: "rgba(255,255,255,0.85)",
+                    color: "rgba(243,233,220,0.85)",
                   }}>
                     <strong>{item.name}</strong>
                     {item.dropPct != null && (
-                      <span style={{ color: GREEN, fontFamily: "'Share Tech Mono', monospace", marginLeft: 8 }}>
+                      <span style={{ color: GREEN, fontFamily: "'Manrope', monospace", marginLeft: 8 }}>
                         ↓{item.dropPct}%
                       </span>
                     )}
@@ -146,10 +146,10 @@ export function ShopPage(): JSX.Element {
               {(["easy", "manual"] as const).map((m) => (
                 <button key={m} onClick={() => setMode(m)} style={{
                   padding: "4px 10px", fontSize: 9,
-                  fontFamily: "'Share Tech Mono', monospace",
+                  fontFamily: "'Manrope', monospace",
                   background: mode === m ? `${PRIMARY}20` : "transparent",
-                  border: `1px solid ${mode === m ? PRIMARY : "rgba(255,255,255,0.1)"}`,
-                  color: mode === m ? PRIMARY : "rgba(255,255,255,0.4)",
+                  border: `1px solid ${mode === m ? PRIMARY : "rgba(243,233,220,0.1)"}`,
+                  color: mode === m ? PRIMARY : "rgba(243,233,220,0.4)",
                   borderRadius: 4, cursor: "pointer",
                 }}>
                   {m === "easy" ? "RAPIDO" : "DETALHADO"}
@@ -160,8 +160,8 @@ export function ShopPage(): JSX.Element {
 
           {mode === "easy" ? (
             <div>
-              <div style={{ fontSize: 11, color: "rgba(255,255,255,0.4)", marginBottom: 8 }}>
-                Fala o que quer comprar. O ORION monitora pra voce.
+              <div style={{ fontSize: 11, color: "rgba(243,233,220,0.4)", marginBottom: 8 }}>
+                Fala o que quer comprar. O NEXUS monitora pra voce.
               </div>
               <div style={{ display: "flex", gap: 8 }}>
                 <input
@@ -171,10 +171,10 @@ export function ShopPage(): JSX.Element {
                   placeholder="Ex: Samsung Galaxy S26 Ultra, AirPods Pro, Nike Air Max..."
                   style={{
                     flex: 1, padding: "10px 14px",
-                    background: "rgba(255,255,255,0.03)",
-                    border: `1px solid rgba(255,255,255,0.1)`,
-                    borderRadius: 8, color: "#fff", fontSize: 13,
-                    fontFamily: "'Rajdhani', sans-serif", outline: "none",
+                    background: "rgba(243,233,220,0.03)",
+                    border: `1px solid rgba(243,233,220,0.1)`,
+                    borderRadius: 8, color: "#F3E9DC", fontSize: 13,
+                    fontFamily: "'Manrope', sans-serif", outline: "none",
                   }}
                 />
                 <motion.button
@@ -225,10 +225,10 @@ export function ShopPage(): JSX.Element {
                 onClick={() => setActiveCategory(c.id)}
                 style={{
                   padding: "6px 12px", fontSize: 9,
-                  fontFamily: "'Share Tech Mono', monospace",
-                  background: activeCategory === c.id ? `${PRIMARY}20` : "rgba(255,255,255,0.02)",
-                  border: `1px solid ${activeCategory === c.id ? PRIMARY : "rgba(255,255,255,0.08)"}`,
-                  color: activeCategory === c.id ? PRIMARY : "rgba(255,255,255,0.4)",
+                  fontFamily: "'Manrope', monospace",
+                  background: activeCategory === c.id ? `${PRIMARY}20` : "rgba(243,233,220,0.02)",
+                  border: `1px solid ${activeCategory === c.id ? PRIMARY : "rgba(243,233,220,0.08)"}`,
+                  color: activeCategory === c.id ? PRIMARY : "rgba(243,233,220,0.4)",
                   borderRadius: 20, cursor: "pointer",
                 }}
               >
@@ -243,10 +243,10 @@ export function ShopPage(): JSX.Element {
                 onClick={() => setSortBy(key as typeof sortBy)}
                 style={{
                   padding: "4px 8px", fontSize: 8,
-                  fontFamily: "'Share Tech Mono', monospace",
-                  background: sortBy === key ? "rgba(255,255,255,0.08)" : "transparent",
-                  border: `1px solid ${sortBy === key ? "rgba(255,255,255,0.2)" : "rgba(255,255,255,0.06)"}`,
-                  color: sortBy === key ? "rgba(255,255,255,0.7)" : "rgba(255,255,255,0.3)",
+                  fontFamily: "'Manrope', monospace",
+                  background: sortBy === key ? "rgba(243,233,220,0.08)" : "transparent",
+                  border: `1px solid ${sortBy === key ? "rgba(243,233,220,0.2)" : "rgba(243,233,220,0.06)"}`,
+                  color: sortBy === key ? "rgba(243,233,220,0.7)" : "rgba(243,233,220,0.3)",
                   borderRadius: 3, cursor: "pointer",
                 }}
               >
@@ -258,7 +258,7 @@ export function ShopPage(): JSX.Element {
 
         {/* ── Loading ── */}
         {isLoading && (
-          <div className="hud-label" style={{ color: "rgba(255,255,255,0.3)", padding: 30, textAlign: "center" }}>
+          <div className="hud-label" style={{ color: "rgba(243,233,220,0.3)", padding: 30, textAlign: "center" }}>
             Carregando wishlist...
           </div>
         )}
@@ -267,15 +267,15 @@ export function ShopPage(): JSX.Element {
         {!isLoading && sorted.length === 0 && (
           <div style={{
             padding: 40, textAlign: "center",
-            background: "rgba(255,255,255,0.015)",
+            background: "rgba(243,233,220,0.015)",
             border: `1px dashed ${PRIMARY}25`, borderRadius: 12,
           }}>
             <div style={{ fontSize: 40, marginBottom: 12 }}>{"\u{1F6D2}"}</div>
-            <div style={{ fontSize: 14, color: "rgba(255,255,255,0.6)", marginBottom: 8 }}>
+            <div style={{ fontSize: 14, color: "rgba(243,233,220,0.6)", marginBottom: 8 }}>
               {activeCategory !== "all" ? "Nenhum produto nesta categoria" : "Wishlist vazia"}
             </div>
-            <div style={{ fontSize: 12, color: "rgba(255,255,255,0.35)", maxWidth: 400, margin: "0 auto" }}>
-              Adicione produtos acima ou use o chat para pedir ao ORION que pesquise e monitore precos pra voce.
+            <div style={{ fontSize: 12, color: "rgba(243,233,220,0.35)", maxWidth: 400, margin: "0 auto" }}>
+              Adicione produtos acima ou use o chat para pedir ao NEXUS que pesquise e monitore precos pra voce.
             </div>
           </div>
         )}
@@ -297,8 +297,8 @@ export function ShopPage(): JSX.Element {
                 whileHover={{ scale: 1.01 }}
                 style={{
                   padding: 16,
-                  background: item.shouldAlert ? `${GREEN}06` : "rgba(255,255,255,0.02)",
-                  border: `1px solid ${item.shouldAlert ? `${GREEN}40` : "rgba(255,255,255,0.08)"}`,
+                  background: item.shouldAlert ? `${GREEN}06` : "rgba(243,233,220,0.02)",
+                  border: `1px solid ${item.shouldAlert ? `${GREEN}40` : "rgba(243,233,220,0.08)"}`,
                   borderLeft: `4px solid ${item.shouldAlert ? GREEN : `${PRIMARY}60`}`,
                   borderRadius: 10,
                 }}
@@ -308,7 +308,7 @@ export function ShopPage(): JSX.Element {
                   <div style={{ flex: 1 }}>
                     <div style={{ display: "flex", alignItems: "center", gap: 6, marginBottom: 4 }}>
                       <span style={{ fontSize: 10, color: `${PRIMARY}88` }}>{catMeta.icon}</span>
-                      <span className="hud-label" style={{ fontSize: 8, color: "rgba(255,255,255,0.3)" }}>
+                      <span className="hud-label" style={{ fontSize: 8, color: "rgba(243,233,220,0.3)" }}>
                         {catMeta.label}
                       </span>
                       {item.shouldAlert && (
@@ -318,7 +318,7 @@ export function ShopPage(): JSX.Element {
                       )}
                     </div>
                     <a href={item.url} target="_blank" rel="noreferrer" style={{
-                      color: "rgba(255,255,255,0.9)", fontWeight: 600,
+                      color: "rgba(243,233,220,0.9)", fontWeight: 600,
                       textDecoration: "none", fontSize: 14, lineHeight: 1.3,
                     }}>
                       {item.name}
@@ -329,8 +329,8 @@ export function ShopPage(): JSX.Element {
                     style={{
                       padding: "2px 6px", fontSize: 10,
                       background: "transparent",
-                      border: "1px solid rgba(239,68,68,0.15)",
-                      color: "rgba(239,68,68,0.5)",
+                      border: "1px solid rgba(200,104,92,0.15)",
+                      color: "rgba(200,104,92,0.5)",
                       borderRadius: 4, cursor: "pointer",
                     }}
                   >
@@ -342,15 +342,15 @@ export function ShopPage(): JSX.Element {
                 <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8, marginBottom: 10 }}>
                   <div style={{
                     padding: "8px 10px",
-                    background: "rgba(255,255,255,0.02)",
-                    border: "1px solid rgba(255,255,255,0.06)",
+                    background: "rgba(243,233,220,0.02)",
+                    border: "1px solid rgba(243,233,220,0.06)",
                     borderRadius: 6,
                   }}>
-                    <div className="hud-label" style={{ fontSize: 7, color: "rgba(255,255,255,0.3)", marginBottom: 2 }}>ATUAL</div>
+                    <div className="hud-label" style={{ fontSize: 7, color: "rgba(243,233,220,0.3)", marginBottom: 2 }}>ATUAL</div>
                     <div style={{
-                      fontSize: 16, fontFamily: "'Share Tech Mono', monospace",
+                      fontSize: 16, fontFamily: "'Manrope', monospace",
                       fontWeight: 700,
-                      color: hasCurrent ? (isGoodDeal ? GREEN : "rgba(255,255,255,0.8)") : "rgba(255,255,255,0.25)",
+                      color: hasCurrent ? (isGoodDeal ? GREEN : "rgba(243,233,220,0.8)") : "rgba(243,233,220,0.25)",
                     }}>
                       {hasCurrent ? brl(item.currentPrice) : "—"}
                     </div>
@@ -363,9 +363,9 @@ export function ShopPage(): JSX.Element {
                   }}>
                     <div className="hud-label" style={{ fontSize: 7, color: `${PRIMARY}88`, marginBottom: 2 }}>ALVO</div>
                     <div style={{
-                      fontSize: 16, fontFamily: "'Share Tech Mono', monospace",
+                      fontSize: 16, fontFamily: "'Manrope', monospace",
                       fontWeight: 700,
-                      color: hasTarget ? PRIMARY : "rgba(255,255,255,0.25)",
+                      color: hasTarget ? PRIMARY : "rgba(243,233,220,0.25)",
                     }}>
                       {hasTarget ? brl(item.targetPrice) : "—"}
                     </div>
@@ -375,7 +375,7 @@ export function ShopPage(): JSX.Element {
                 {/* Price bar */}
                 {hasTarget && hasCurrent && (
                   <div style={{ marginBottom: 10 }}>
-                    <div style={{ height: 4, background: "rgba(255,255,255,0.05)", borderRadius: 99, overflow: "hidden" }}>
+                    <div style={{ height: 4, background: "rgba(243,233,220,0.05)", borderRadius: 99, overflow: "hidden" }}>
                       <motion.div
                         initial={{ width: 0 }}
                         animate={{ width: `${Math.min(100, (item.targetPrice! / item.currentPrice!) * 100)}%` }}
@@ -389,8 +389,8 @@ export function ShopPage(): JSX.Element {
                       />
                     </div>
                     <div style={{
-                      fontSize: 9, fontFamily: "'Share Tech Mono', monospace",
-                      color: isGoodDeal ? GREEN : "rgba(255,255,255,0.3)",
+                      fontSize: 9, fontFamily: "'Manrope', monospace",
+                      color: isGoodDeal ? GREEN : "rgba(243,233,220,0.3)",
                       marginTop: 4,
                     }}>
                       {isGoodDeal
@@ -408,7 +408,7 @@ export function ShopPage(): JSX.Element {
                     background: `${GREEN}12`,
                     border: `1px solid ${GREEN}30`,
                     borderRadius: 4,
-                    fontSize: 10, fontFamily: "'Share Tech Mono', monospace",
+                    fontSize: 10, fontFamily: "'Manrope', monospace",
                     color: GREEN,
                   }}>
                     {"↓"} {item.dropPct}% queda detectada
@@ -438,7 +438,7 @@ export function ShopPage(): JSX.Element {
                 border: `1px solid ${PRIMARY}30`,
                 color: `${PRIMARY}99`,
                 borderRadius: 4, cursor: "pointer",
-                fontFamily: "'Share Tech Mono', monospace",
+                fontFamily: "'Manrope', monospace",
               }}
             >
               {showBuyingTips ? "FECHAR" : "VER DICAS"}
@@ -453,10 +453,10 @@ export function ShopPage(): JSX.Element {
                 style={{ overflow: "hidden" }}
               >
                 <div style={{ display: "flex", flexDirection: "column", gap: 8, marginTop: 12 }}>
-                  <Tip text="Defina um preco alvo realista. O ORION avisa quando chegar la." color={PRIMARY} />
+                  <Tip text="Defina um preco alvo realista. O NEXUS avisa quando chegar la." color={PRIMARY} />
                   <Tip text="Melhores epocas: Black Friday (nov), Amazon Prime Day (jul), volta as aulas (jan/fev)." color={ACCENT} />
                   <Tip text="Compare sempre em pelo menos 3 lojas antes de comprar." color={GREEN} />
-                  <Tip text="Use o chat pra pedir ao ORION que pesquise reviews e compare opcoes." color="#7C3AED" />
+                  <Tip text="Use o chat pra pedir ao NEXUS que pesquise reviews e compare opcoes." color="#A8636E" />
                   {allItems.length > 0 && totalValue > 1000 && (
                     <Tip text={`Sua wishlist soma ${brl(totalValue)}. Priorize os itens com maior queda de preco.`} color={RED} />
                   )}
@@ -465,7 +465,7 @@ export function ShopPage(): JSX.Element {
             )}
           </AnimatePresence>
           {!showBuyingTips && (
-            <div style={{ fontSize: 11, color: "rgba(255,255,255,0.3)", marginTop: 6 }}>
+            <div style={{ fontSize: 11, color: "rgba(243,233,220,0.3)", marginTop: 6 }}>
               Estrategias de economia e melhores momentos pra comprar.
             </div>
           )}
@@ -492,15 +492,15 @@ function HeroStat(props: { label: string; value: string; sub: string; color: str
       borderRadius: 10, textAlign: "center",
     }}>
       <div style={{ fontSize: 18, marginBottom: 4, filter: `drop-shadow(0 0 4px ${props.color}40)` }}>{props.icon}</div>
-      <div className="hud-label" style={{ fontSize: 8, color: "rgba(255,255,255,0.3)", marginBottom: 4 }}>{props.label}</div>
+      <div className="hud-label" style={{ fontSize: 8, color: "rgba(243,233,220,0.3)", marginBottom: 4 }}>{props.label}</div>
       <div style={{
-        fontSize: 18, fontFamily: "'Share Tech Mono', monospace",
+        fontSize: 18, fontFamily: "'Manrope', monospace",
         fontWeight: 700, color: props.color,
         textShadow: `0 0 10px ${props.color}30`,
       }}>
         {props.value}
       </div>
-      <div style={{ fontSize: 9, color: "rgba(255,255,255,0.3)", marginTop: 2 }}>{props.sub}</div>
+      <div style={{ fontSize: 9, color: "rgba(243,233,220,0.3)", marginTop: 2 }}>{props.sub}</div>
     </div>
   );
 }
@@ -512,7 +512,7 @@ function Tip(props: { text: string; color: string }): JSX.Element {
       background: `${props.color}08`,
       border: `1px solid ${props.color}20`,
       borderRadius: 6,
-      fontSize: 12, color: "rgba(255,255,255,0.7)", lineHeight: 1.5,
+      fontSize: 12, color: "rgba(243,233,220,0.7)", lineHeight: 1.5,
     }}>
       {props.text}
     </div>

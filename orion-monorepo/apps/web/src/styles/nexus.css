@@ -272,3 +272,33 @@ html {
     transition-duration: 0.001ms !important;
   }
 }
+
+/* ── Shell (ORION → NEXUS) ───────────────────────────────────── */
+@media (max-width: 768px) {
+  .nx-hide-sm { display: none !important; }
+  .orion-bottom-nav {
+    height: calc(64px + var(--nx-safe-bottom)) !important;
+    background: rgb(var(--nx-bg) / 0.92) !important;
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-top: 1px solid rgb(var(--nx-gold) / 0.14) !important;
+  }
+  .orion-bottom-nav button {
+    font-family: var(--nx-sans) !important;
+    font-size: 10.5px !important;
+    font-weight: 600;
+    letter-spacing: 0.02em !important;
+    gap: 4px !important;
+    color: rgb(var(--nx-muted) / 0.8) !important;
+  }
+  .orion-bottom-nav button.active { color: rgb(var(--nx-gold-hi)) !important; }
+  .nx-nav-quest { color: rgb(var(--nx-gold)) !important; margin-top: -18px; }
+  .nx-nav-quest-orb {
+    display: grid; place-items: center;
+    width: 46px; height: 46px; border-radius: 999px;
+    color: rgb(var(--nx-bg));
+    background: radial-gradient(circle at 35% 30%, rgb(var(--nx-gold-hi)), rgb(var(--nx-gold)) 55%, rgb(var(--nx-gold-lo)));
+    box-shadow: 0 6px 20px rgb(var(--nx-gold) / 0.35), 0 0 0 4px rgb(var(--nx-bg));
+  }
+  .orion-center-panel { padding-bottom: calc(72px + var(--nx-safe-bottom)) !important; }
+}

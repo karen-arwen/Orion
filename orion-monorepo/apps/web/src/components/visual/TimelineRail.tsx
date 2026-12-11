@@ -24,7 +24,7 @@ interface TimelineRailProps {
   color?: string;
 }
 
-export function TimelineRail({ nodes, color = "#00D4FF" }: TimelineRailProps): JSX.Element {
+export function TimelineRail({ nodes, color = "#D4AF6A" }: TimelineRailProps): JSX.Element {
   return (
     <div style={{ position: "relative", paddingLeft: 28, display: "flex", flexDirection: "column", gap: 16 }}>
       {/* Trilho vertical */}
@@ -57,13 +57,13 @@ export function TimelineRail({ nodes, color = "#00D4FF" }: TimelineRailProps): J
                 width: 22,
                 height: 22,
                 borderRadius: "50%",
-                background: "#030509",
+                background: "#1B1310",
                 border: `1.5px solid ${c}`,
                 boxShadow: `0 0 10px ${c}55, inset 0 0 4px ${c}44`,
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
-                fontFamily: "'Share Tech Mono', monospace",
+                fontFamily: "'Manrope', monospace",
                 fontSize: 10,
                 color: c,
                 textShadow: `0 0 5px ${c}AA`,
@@ -95,12 +95,12 @@ export function TimelineRail({ nodes, color = "#00D4FF" }: TimelineRailProps): J
                 >
                   {node.badge}
                 </span>
-                <strong style={{ fontSize: 13, color: "rgba(255,255,255,0.85)", fontWeight: 600 }}>
+                <strong style={{ fontSize: 13, color: "rgba(243,233,220,0.85)", fontWeight: 600 }}>
                   {node.title}
                 </strong>
               </div>
               {node.body && (
-                <div style={{ fontSize: 12, color: "rgba(255,255,255,0.6)", lineHeight: 1.55 }}>
+                <div style={{ fontSize: 12, color: "rgba(243,233,220,0.6)", lineHeight: 1.55 }}>
                   {node.body}
                 </div>
               )}

@@ -75,7 +75,7 @@ export function AlertCard({ alert, onApprove, onDismiss }: AlertCardProps): JSX.
           <div
             style={{
               fontSize: 11,
-              color: "rgba(255,255,255,0.55)",
+              color: "rgba(243,233,220,0.55)",
               lineHeight: 1.5,
               marginBottom: 8,
             }}
@@ -103,10 +103,10 @@ export function AlertCard({ alert, onApprove, onDismiss }: AlertCardProps): JSX.
               style={{
                 padding: "3px 9px",
                 fontSize: 9,
-                fontFamily: "'Share Tech Mono', monospace",
+                fontFamily: "'Manrope', monospace",
                 background: "transparent",
-                border: "1px solid rgba(255,255,255,0.07)",
-                color: "rgba(255,255,255,0.19)",
+                border: "1px solid rgba(243,233,220,0.07)",
+                color: "rgba(243,233,220,0.19)",
                 borderRadius: 4,
                 cursor: "pointer",
               }}

@@ -3,17 +3,17 @@ import type { MemoryRecord, MemoryType } from "@orion/types";
 import { useCreateMemory, useDeleteMemory, useMemories, useUpdateMemory } from "../../hooks/useMemories.js";
 
 const TYPES: Array<{ id: MemoryType | "all"; label: string; color: string }> = [
-  { id: "all", label: "TODAS", color: "#00D4FF" },
-  { id: "preference", label: "PREFERENCIAS", color: "#10B981" },
-  { id: "feedback", label: "FEEDBACK", color: "#F59E0B" },
-  { id: "fact", label: "FATOS", color: "#7C3AED" },
-  { id: "project", label: "PROJETOS", color: "#EC4899" },
-  { id: "relationship", label: "PESSOAS", color: "#38BDF8" },
-  { id: "event", label: "EVENTOS", color: "#64748B" },
+  { id: "all", label: "TODAS", color: "#D4AF6A" },
+  { id: "preference", label: "PREFERENCIAS", color: "#96B280" },
+  { id: "feedback", label: "FEEDBACK", color: "#E0A458" },
+  { id: "fact", label: "FATOS", color: "#A8636E" },
+  { id: "project", label: "PROJETOS", color: "#C77D8A" },
+  { id: "relationship", label: "PESSOAS", color: "#E0C48A" },
+  { id: "event", label: "EVENTOS", color: "#8C7B6E" },
 ];
 
 function typeColor(type: MemoryType): string {
-  return TYPES.find((item) => item.id === type)?.color ?? "#00D4FF";
+  return TYPES.find((item) => item.id === type)?.color ?? "#D4AF6A";
 }
 
 function shortDate(value: string): string {
@@ -75,14 +75,14 @@ export function MemoryCenter({ color, onSendToChat }: MemoryCenterProps): JSX.El
           <div className="hud-label" style={{ color, fontSize: 10 }}>
             MEMORY CENTER
           </div>
-          <div style={{ fontSize: 11, color: "rgba(255,255,255,0.32)", marginTop: 4 }}>
+          <div style={{ fontSize: 11, color: "rgba(243,233,220,0.32)", marginTop: 4 }}>
             Controle fino do que o Orion aprende, fixa e esquece.
           </div>
         </div>
         <div style={{ display: "grid", gridTemplateColumns: "repeat(3, auto)", gap: 10, textAlign: "right" }}>
           <MemoryStat label="TOTAL" value={data?.total ?? 0} color={color} />
-          <MemoryStat label="FIXAS" value={data?.stats.pinned ?? 0} color="#F59E0B" />
-          <MemoryStat label="PESO" value={`${Math.round((data?.stats.averageImportance ?? 0) * 100)}%`} color="#10B981" />
+          <MemoryStat label="FIXAS" value={data?.stats.pinned ?? 0} color="#E0A458" />
+          <MemoryStat label="PESO" value={`${Math.round((data?.stats.averageImportance ?? 0) * 100)}%`} color="#96B280" />
         </div>
       </div>
 
@@ -98,9 +98,9 @@ export function MemoryCenter({ color, onSendToChat }: MemoryCenterProps): JSX.El
           onClick={() => setOnlyPinned((value) => !value)}
           className="orion-command"
           style={{
-            color: onlyPinned ? "#F59E0B" : "rgba(255,255,255,0.42)",
-            borderColor: onlyPinned ? "#F59E0B66" : "rgba(255,255,255,0.1)",
-            background: onlyPinned ? "rgba(245,158,11,0.12)" : "rgba(255,255,255,0.02)",
+            color: onlyPinned ? "#E0A458" : "rgba(243,233,220,0.42)",
+            borderColor: onlyPinned ? "#E0A45866" : "rgba(243,233,220,0.1)",
+            background: onlyPinned ? "rgba(224,164,88,0.12)" : "rgba(243,233,220,0.02)",
           }}
         >
           FIXADAS
@@ -115,9 +115,9 @@ export function MemoryCenter({ color, onSendToChat }: MemoryCenterProps): JSX.El
             onClick={() => setType(item.id)}
             className="hud-label"
             style={{
-              color: type === item.id ? item.color : "rgba(255,255,255,0.28)",
-              borderColor: type === item.id ? `${item.color}66` : "rgba(255,255,255,0.08)",
-              background: type === item.id ? `${item.color}14` : "rgba(255,255,255,0.015)",
+              color: type === item.id ? item.color : "rgba(243,233,220,0.28)",
+              borderColor: type === item.id ? `${item.color}66` : "rgba(243,233,220,0.08)",
+              background: type === item.id ? `${item.color}14` : "rgba(243,233,220,0.015)",
             }}
           >
             {item.label}
@@ -151,7 +151,7 @@ export function MemoryCenter({ color, onSendToChat }: MemoryCenterProps): JSX.El
       </div>
 
       {memories.isLoading ? (
-        <div style={{ color: "rgba(255,255,255,0.35)", fontSize: 12, padding: "12px 0" }}>Carregando memoria...</div>
+        <div style={{ color: "rgba(243,233,220,0.35)", fontSize: 12, padding: "12px 0" }}>Carregando memoria...</div>
       ) : (data?.items.length ?? 0) === 0 ? (
         <div className="memory-empty">
           <strong>Nenhuma memoria nesse filtro.</strong>
@@ -197,7 +197,7 @@ export function MemoryCenter({ color, onSendToChat }: MemoryCenterProps): JSX.El
                 <div className="memory-edit-box">
                   <textarea className="orion-input" value={editingText} onChange={(event) => setEditingText(event.target.value)} />
                   <div style={{ display: "flex", gap: 8 }}>
-                    <button type="button" onClick={() => void saveEditing()} className="orion-command" style={{ color: "#10B981", borderColor: "#10B98155", background: "rgba(16,185,129,0.12)" }}>
+                    <button type="button" onClick={() => void saveEditing()} className="orion-command" style={{ color: "#96B280", borderColor: "#96B28055", background: "rgba(150,178,128,0.12)" }}>
                       SALVAR
                     </button>
                     <button type="button" onClick={() => setEditing(null)} className="orion-command">
@@ -232,8 +232,8 @@ export function MemoryCenter({ color, onSendToChat }: MemoryCenterProps): JSX.El
 function MemoryStat(props: { label: string; value: string | number; color: string }): JSX.Element {
   return (
     <div>
-      <div style={{ color: props.color, fontFamily: "'Share Tech Mono', monospace", fontSize: 16 }}>{props.value}</div>
-      <div className="hud-label" style={{ color: "rgba(255,255,255,0.25)", fontSize: 8 }}>
+      <div style={{ color: props.color, fontFamily: "'Manrope', monospace", fontSize: 16 }}>{props.value}</div>
+      <div className="hud-label" style={{ color: "rgba(243,233,220,0.25)", fontSize: 8 }}>
         {props.label}
       </div>
     </div>

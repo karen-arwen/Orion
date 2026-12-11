@@ -4,8 +4,8 @@ import { useNavigate } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { api } from "../../lib/api.js";
 
-const CYAN = "#00D4FF";
-const DIM  = "rgba(255,255,255,0.3)";
+const CYAN = "#D4AF6A";
+const DIM  = "rgba(243,233,220,0.3)";
 
 const MODULE_ROUTES: Record<string, string> = {
   life:       "/m/life",
@@ -135,7 +135,7 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps): JSX.Elem
         onClick={onClose}
         style={{
           position: "fixed", inset: 0,
-          background: "rgba(3,5,9,0.88)",
+          background: "rgba(27,19,16,0.88)",
           backdropFilter: "blur(8px)",
           zIndex: 9999,
           display: "flex", alignItems: "flex-start", justifyContent: "center",
@@ -151,45 +151,45 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps): JSX.Elem
           onClick={e => e.stopPropagation()}
           style={{
             width: "min(700px, 94vw)",
-            background: "rgba(3,5,9,0.98)",
+            background: "rgba(27,19,16,0.98)",
             border: `1px solid ${CYAN}30`,
             borderRadius: 14,
-            boxShadow: `0 0 0 1px rgba(0,212,255,0.06), 0 0 40px ${CYAN}12, 0 32px 80px rgba(0,0,0,0.7)`,
+            boxShadow: `0 0 0 1px rgba(212,175,106,0.06), 0 0 40px ${CYAN}12, 0 32px 80px rgba(0,0,0,0.7)`,
             overflow: "hidden",
           }}>
 
           {/* Search input */}
-          <div style={{ display: "flex", alignItems: "center", padding: "16px 20px", borderBottom: `1px solid rgba(255,255,255,0.05)`, gap: 14 }}>
+          <div style={{ display: "flex", alignItems: "center", padding: "16px 20px", borderBottom: `1px solid rgba(243,233,220,0.05)`, gap: 14 }}>
             <span style={{ fontSize: 18, color: CYAN, opacity: 0.6, flexShrink: 0 }}>⌕</span>
             <input
               ref={inputRef}
               value={q}
               onChange={e => setQ(e.target.value)}
-              placeholder="Buscar em todo o ORION... (tarefas, notas, transações, contatos)"
+              placeholder="Buscar em todo o NEXUS... (tarefas, notas, transações, contatos)"
               style={{
                 flex: 1, background: "transparent", border: "none", outline: "none",
-                color: "#fff", fontSize: 15, fontFamily: "'Rajdhani', sans-serif",
+                color: "#F3E9DC", fontSize: 15, fontFamily: "'Manrope', sans-serif",
                 letterSpacing: 0.3,
               }}
             />
             {isFetching && (
-              <span style={{ fontSize: 11, color: CYAN, fontFamily: "'Share Tech Mono', monospace" }}>◌</span>
+              <span style={{ fontSize: 11, color: CYAN, fontFamily: "'Manrope', monospace" }}>◌</span>
             )}
             <kbd style={{
-              padding: "3px 7px", background: "rgba(255,255,255,0.05)",
-              border: "1px solid rgba(255,255,255,0.1)", borderRadius: 4,
-              fontSize: 10, color: DIM, fontFamily: "'Share Tech Mono', monospace", flexShrink: 0,
+              padding: "3px 7px", background: "rgba(243,233,220,0.05)",
+              border: "1px solid rgba(243,233,220,0.1)", borderRadius: 4,
+              fontSize: 10, color: DIM, fontFamily: "'Manrope', monospace", flexShrink: 0,
             }}>ESC</kbd>
           </div>
 
           {/* Category label */}
           {q.trim().length < 2 && (
-            <div style={{ padding: "10px 20px 4px", fontSize: 9, color: "rgba(255,255,255,0.22)", fontFamily: "'Share Tech Mono', monospace", letterSpacing: 1.5 }}>
+            <div style={{ padding: "10px 20px 4px", fontSize: 9, color: "rgba(243,233,220,0.22)", fontFamily: "'Manrope', monospace", letterSpacing: 1.5 }}>
               MÓDULOS — NAVEGAÇÃO RÁPIDA
             </div>
           )}
           {q.trim().length >= 2 && !isFetching && (
-            <div style={{ padding: "10px 20px 4px", fontSize: 9, color: "rgba(255,255,255,0.22)", fontFamily: "'Share Tech Mono', monospace", letterSpacing: 1.5 }}>
+            <div style={{ padding: "10px 20px 4px", fontSize: 9, color: "rgba(243,233,220,0.22)", fontFamily: "'Manrope', monospace", letterSpacing: 1.5 }}>
               {filtered.length} RESULTADO{filtered.length !== 1 ? "S" : ""}
             </div>
           )}
@@ -197,7 +197,7 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps): JSX.Elem
           {/* Results list */}
           <div ref={listRef} style={{ maxHeight: "52vh", overflowY: "auto", padding: "4px 0 8px" }}>
             {filtered.length === 0 && q.trim().length >= 2 && !isFetching && (
-              <div style={{ padding: "24px 20px", textAlign: "center", color: DIM, fontSize: 13, fontFamily: "'Share Tech Mono', monospace" }}>
+              <div style={{ padding: "24px 20px", textAlign: "center", color: DIM, fontSize: 13, fontFamily: "'Manrope', monospace" }}>
                 Nada encontrado para <span style={{ color: CYAN }}>"{q}"</span>
               </div>
             )}
@@ -216,15 +216,15 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps): JSX.Elem
           {/* Footer */}
           <div style={{
             padding: "8px 20px",
-            borderTop: "1px solid rgba(255,255,255,0.04)",
+            borderTop: "1px solid rgba(243,233,220,0.04)",
             display: "flex", gap: 18, alignItems: "center",
-            fontSize: 9, color: "rgba(255,255,255,0.18)",
-            fontFamily: "'Share Tech Mono', monospace",
+            fontSize: 9, color: "rgba(243,233,220,0.18)",
+            fontFamily: "'Manrope', monospace",
           }}>
             <span>↑↓ NAVEGAR</span>
             <span>↵ ABRIR</span>
             <span>ESC FECHAR</span>
-            <span style={{ marginLeft: "auto", color: `${CYAN}44`, letterSpacing: 2 }}>O.R.I.O.N SEARCH</span>
+            <span style={{ marginLeft: "auto", color: `${CYAN}44`, letterSpacing: 2 }}>NEXUS SEARCH</span>
           </div>
         </motion.div>
       </motion.div>
@@ -233,15 +233,15 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps): JSX.Elem
 }
 
 const TYPE_COLOR: Record<string, string> = {
-  task:        "#00D4FF",
-  note:        "#7C3AED",
-  transaction: "#F59E0B",
-  contact:     "#10B981",
-  goal:        "#EC4899",
-  media:       "#F97316",
-  travel:      "#14B8A6",
-  journal:     "#8B5CF6",
-  nav:         "rgba(255,255,255,0.35)",
+  task:        "#D4AF6A",
+  note:        "#A8636E",
+  transaction: "#E0A458",
+  contact:     "#96B280",
+  goal:        "#C77D8A",
+  media:       "#D08A55",
+  travel:      "#8FA68A",
+  journal:     "#B07A84",
+  nav:         "rgba(243,233,220,0.35)",
 };
 
 function ResultRow({ item, idx, selected, onPick, onHover }: {
@@ -269,8 +269,8 @@ function ResultRow({ item, idx, selected, onPick, onHover }: {
       <div style={{ flex: 1, minWidth: 0 }}>
         <div style={{
           fontSize: 13,
-          color: selected ? "#fff" : "rgba(255,255,255,0.78)",
-          fontFamily: "'Rajdhani', sans-serif",
+          color: selected ? "#F3E9DC" : "rgba(243,233,220,0.78)",
+          fontFamily: "'Manrope', sans-serif",
           whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis",
         }}>
           {item.title}
@@ -278,8 +278,8 @@ function ResultRow({ item, idx, selected, onPick, onHover }: {
         {item.subtitle && (
           <div style={{
             fontSize: 10,
-            color: "rgba(255,255,255,0.32)",
-            fontFamily: "'Share Tech Mono', monospace",
+            color: "rgba(243,233,220,0.32)",
+            fontFamily: "'Manrope', monospace",
             whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis",
             marginTop: 1,
           }}>
@@ -289,7 +289,7 @@ function ResultRow({ item, idx, selected, onPick, onHover }: {
       </div>
       <span style={{
         fontSize: 8, color: c,
-        fontFamily: "'Share Tech Mono', monospace",
+        fontFamily: "'Manrope', monospace",
         background: `${c}10`, padding: "3px 7px", borderRadius: 3,
         flexShrink: 0, letterSpacing: 1,
       }}>

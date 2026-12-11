@@ -37,12 +37,12 @@ export const ALL_MODULES: readonly OrionModule[] = [
 ];
 
 export const MODULE_CATS: Record<string, ModuleCategoryMeta> = {
-  core:     { label: "CORE",        color: "#00D4FF" },
-  growth:   { label: "CRESCIMENTO", color: "#F59E0B" },
-  wellness: { label: "BEM-ESTAR",   color: "#10B981" },
-  create:   { label: "CRIAÇÃO",     color: "#7C3AED" },
-  explore:  { label: "EXPLORAR",    color: "#EC4899" },
-  system:   { label: "SISTEMA",     color: "#64748B" },
+  core:     { label: "CORE",        color: "#D4AF6A" },
+  growth:   { label: "CRESCIMENTO", color: "#E0A458" },
+  wellness: { label: "BEM-ESTAR",   color: "#96B280" },
+  create:   { label: "CRIAÇÃO",     color: "#A8636E" },
+  explore:  { label: "EXPLORAR",    color: "#C77D8A" },
+  system:   { label: "SISTEMA",     color: "#8C7B6E" },
 };
 
 export const QUICK_COMMANDS: readonly string[] = [

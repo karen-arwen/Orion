@@ -14,21 +14,21 @@ import { ModuleSkeleton } from "../components/visual/HudSkeleton.js";
 // ── Source icons & colors ───────────────────────────────────────────
 
 const SOURCE_CONFIG: Record<string, { icon: string; color: string; label: string }> = {
-  gmail: { icon: "✉", color: "#00D4FF", label: "Gmail" },
+  gmail: { icon: "✉", color: "#D4AF6A", label: "Gmail" },
   slack: { icon: "◆", color: "#E01E5A", label: "Slack" },
-  github: { icon: "⬡", color: "#8B5CF6", label: "GitHub" },
-  calendar: { icon: "◫", color: "#10B981", label: "Calendar" },
-  system: { icon: "◈", color: "#F59E0B", label: "ORION" },
+  github: { icon: "⬡", color: "#B07A84", label: "GitHub" },
+  calendar: { icon: "◫", color: "#96B280", label: "Calendar" },
+  system: { icon: "◈", color: "#E0A458", label: "NEXUS" },
   discord: { icon: "◉", color: "#5865F2", label: "Discord" },
   whatsapp: { icon: "◎", color: "#25D366", label: "WhatsApp" },
-  webhook: { icon: "⟡", color: "#6366F1", label: "Webhook" },
+  webhook: { icon: "⟡", color: "#9C7B5B", label: "Webhook" },
 };
 
 const URGENCY_COLORS: Record<string, string> = {
-  critical: "#FF4444",
-  urgent: "#F59E0B",
-  normal: "#00D4FF",
-  low: "rgba(255,255,255,0.3)",
+  critical: "#C8685C",
+  urgent: "#E0A458",
+  normal: "#D4AF6A",
+  low: "rgba(243,233,220,0.3)",
 };
 
 type FilterTab = "all" | "unread" | "actionable" | "critical";
@@ -85,16 +85,16 @@ export function InboxPage(): JSX.Element {
           <h1
             style={{
               fontSize: 20,
-              fontFamily: "'Rajdhani', sans-serif",
+              fontFamily: "'Manrope', sans-serif",
               fontWeight: 600,
-              color: "#00D4FF",
+              color: "#D4AF6A",
               margin: 0,
               letterSpacing: "0.05em",
             }}
           >
             ◈ UNIVERSAL INBOX
           </h1>
-          <p style={{ fontSize: 12, color: "rgba(255,255,255,0.4)", margin: "4px 0 0", fontFamily: "'Share Tech Mono', monospace" }}>
+          <p style={{ fontSize: 12, color: "rgba(243,233,220,0.4)", margin: "4px 0 0", fontFamily: "'Manrope', monospace" }}>
             Feed unificado — tudo que precisa da sua atenção
           </p>
         </div>
@@ -104,12 +104,12 @@ export function InboxPage(): JSX.Element {
             disabled={syncInbox.isPending}
             style={{
               padding: "6px 14px",
-              background: "rgba(0, 212, 255, 0.1)",
-              border: "1px solid rgba(0, 212, 255, 0.25)",
+              background: "rgba(212,175,106, 0.1)",
+              border: "1px solid rgba(212,175,106, 0.25)",
               borderRadius: 8,
-              color: "#00D4FF",
+              color: "#D4AF6A",
               fontSize: 11,
-              fontFamily: "'Share Tech Mono', monospace",
+              fontFamily: "'Manrope', monospace",
               cursor: "pointer",
               letterSpacing: "0.05em",
               opacity: syncInbox.isPending ? 0.5 : 1,
@@ -122,11 +122,11 @@ export function InboxPage(): JSX.Element {
             style={{
               padding: "6px 14px",
               background: "transparent",
-              border: "1px solid rgba(255,255,255,0.1)",
+              border: "1px solid rgba(243,233,220,0.1)",
               borderRadius: 8,
-              color: "rgba(255,255,255,0.5)",
+              color: "rgba(243,233,220,0.5)",
               fontSize: 11,
-              fontFamily: "'Share Tech Mono', monospace",
+              fontFamily: "'Manrope', monospace",
               cursor: "pointer",
               letterSpacing: "0.05em",
             }}
@@ -145,25 +145,25 @@ export function InboxPage(): JSX.Element {
           marginBottom: 20,
         }}>
           {[
-            { label: "TOTAL", value: stats.total, color: "#00D4FF" },
-            { label: "NÃO LIDOS", value: stats.unread, color: "#F59E0B" },
-            { label: "URGENTE", value: stats.critical, color: "#FF4444" },
-            { label: "AÇÃO", value: stats.actionable, color: "#10B981" },
+            { label: "TOTAL", value: stats.total, color: "#D4AF6A" },
+            { label: "NÃO LIDOS", value: stats.unread, color: "#E0A458" },
+            { label: "URGENTE", value: stats.critical, color: "#C8685C" },
+            { label: "AÇÃO", value: stats.actionable, color: "#96B280" },
           ].map((s) => (
             <div
               key={s.label}
               style={{
                 padding: "12px 14px",
-                background: "rgba(0, 212, 255, 0.03)",
-                border: "1px solid rgba(0, 212, 255, 0.08)",
+                background: "rgba(212,175,106, 0.03)",
+                border: "1px solid rgba(212,175,106, 0.08)",
                 borderRadius: 10,
                 textAlign: "center",
               }}
             >
-              <div style={{ fontSize: 10, color: "rgba(255,255,255,0.35)", letterSpacing: "0.15em", fontFamily: "'Share Tech Mono', monospace" }}>
+              <div style={{ fontSize: 10, color: "rgba(243,233,220,0.35)", letterSpacing: "0.15em", fontFamily: "'Manrope', monospace" }}>
                 {s.label}
               </div>
-              <div style={{ fontSize: 22, fontWeight: 600, color: s.color, fontFamily: "'Rajdhani', sans-serif", marginTop: 2 }}>
+              <div style={{ fontSize: 22, fontWeight: 600, color: s.color, fontFamily: "'Manrope', sans-serif", marginTop: 2 }}>
                 {s.value}
               </div>
             </div>
@@ -179,12 +179,12 @@ export function InboxPage(): JSX.Element {
             onClick={() => setActiveTab(tab.id)}
             style={{
               padding: "6px 14px",
-              background: activeTab === tab.id ? "rgba(0, 212, 255, 0.15)" : "transparent",
-              border: `1px solid ${activeTab === tab.id ? "rgba(0, 212, 255, 0.4)" : "rgba(255,255,255,0.08)"}`,
+              background: activeTab === tab.id ? "rgba(212,175,106, 0.15)" : "transparent",
+              border: `1px solid ${activeTab === tab.id ? "rgba(212,175,106, 0.4)" : "rgba(243,233,220,0.08)"}`,
               borderRadius: 8,
-              color: activeTab === tab.id ? "#00D4FF" : "rgba(255,255,255,0.4)",
+              color: activeTab === tab.id ? "#D4AF6A" : "rgba(243,233,220,0.4)",
               fontSize: 11,
-              fontFamily: "'Share Tech Mono', monospace",
+              fontFamily: "'Manrope', monospace",
               cursor: "pointer",
               letterSpacing: "0.05em",
               transition: "all 0.2s",
@@ -200,7 +200,7 @@ export function InboxPage(): JSX.Element {
         {/* Source pills */}
         {sources.length > 0 && (
           <>
-            <div style={{ width: 1, height: 24, background: "rgba(255,255,255,0.08)", margin: "0 6px", alignSelf: "center" }} />
+            <div style={{ width: 1, height: 24, background: "rgba(243,233,220,0.08)", margin: "0 6px", alignSelf: "center" }} />
             {sources.map(([src, count]) => {
               const cfg = SOURCE_CONFIG[src] ?? { icon: "•", color: "#888", label: src };
               const active = sourceFilter === src;
@@ -211,11 +211,11 @@ export function InboxPage(): JSX.Element {
                   style={{
                     padding: "4px 10px",
                     background: active ? `${cfg.color}20` : "transparent",
-                    border: `1px solid ${active ? cfg.color + "60" : "rgba(255,255,255,0.06)"}`,
+                    border: `1px solid ${active ? cfg.color + "60" : "rgba(243,233,220,0.06)"}`,
                     borderRadius: 20,
-                    color: active ? cfg.color : "rgba(255,255,255,0.35)",
+                    color: active ? cfg.color : "rgba(243,233,220,0.35)",
                     fontSize: 10,
-                    fontFamily: "'Share Tech Mono', monospace",
+                    fontFamily: "'Manrope', monospace",
                     cursor: "pointer",
                     display: "flex",
                     alignItems: "center",
@@ -242,12 +242,12 @@ export function InboxPage(): JSX.Element {
           style={{
             width: "100%",
             padding: "10px 14px",
-            background: "rgba(0, 212, 255, 0.03)",
-            border: "1px solid rgba(0, 212, 255, 0.1)",
+            background: "rgba(212,175,106, 0.03)",
+            border: "1px solid rgba(212,175,106, 0.1)",
             borderRadius: 10,
-            color: "#fff",
+            color: "#F3E9DC",
             fontSize: 13,
-            fontFamily: "'Share Tech Mono', monospace",
+            fontFamily: "'Manrope', monospace",
             outline: "none",
           }}
         />
@@ -262,8 +262,8 @@ export function InboxPage(): JSX.Element {
             style={{
               textAlign: "center",
               padding: "48px 0",
-              color: "rgba(255,255,255,0.25)",
-              fontFamily: "'Share Tech Mono', monospace",
+              color: "rgba(243,233,220,0.25)",
+              fontFamily: "'Manrope', monospace",
               fontSize: 13,
             }}
           >
@@ -289,8 +289,8 @@ export function InboxPage(): JSX.Element {
               style={{
                 padding: "14px 16px",
                 marginBottom: 6,
-                background: isUnread ? "rgba(0, 212, 255, 0.04)" : "transparent",
-                border: `1px solid ${isUnread ? "rgba(0, 212, 255, 0.12)" : "rgba(255,255,255,0.04)"}`,
+                background: isUnread ? "rgba(212,175,106, 0.04)" : "transparent",
+                border: `1px solid ${isUnread ? "rgba(212,175,106, 0.12)" : "rgba(243,233,220,0.04)"}`,
                 borderRadius: 10,
                 cursor: "pointer",
                 transition: "all 0.2s",
@@ -332,8 +332,8 @@ export function InboxPage(): JSX.Element {
                   <span style={{
                     fontSize: 13,
                     fontWeight: isUnread ? 600 : 400,
-                    color: isUnread ? "#fff" : "rgba(255,255,255,0.7)",
-                    fontFamily: "'Rajdhani', sans-serif",
+                    color: isUnread ? "#F3E9DC" : "rgba(243,233,220,0.7)",
+                    fontFamily: "'Manrope', sans-serif",
                     overflow: "hidden",
                     textOverflow: "ellipsis",
                     whiteSpace: "nowrap",
@@ -344,11 +344,11 @@ export function InboxPage(): JSX.Element {
                     <span style={{
                       fontSize: 9,
                       padding: "1px 6px",
-                      background: "rgba(16, 185, 129, 0.15)",
-                      color: "#10B981",
+                      background: "rgba(150,178,128, 0.15)",
+                      color: "#96B280",
                       borderRadius: 4,
                       letterSpacing: "0.1em",
-                      fontFamily: "'Share Tech Mono', monospace",
+                      fontFamily: "'Manrope', monospace",
                     }}>
                       AÇÃO
                     </span>
@@ -358,7 +358,7 @@ export function InboxPage(): JSX.Element {
                 {Boolean(item.preview) && (
                   <div style={{
                     fontSize: 12,
-                    color: "rgba(255,255,255,0.35)",
+                    color: "rgba(243,233,220,0.35)",
                     overflow: "hidden",
                     textOverflow: "ellipsis",
                     whiteSpace: "nowrap",
@@ -370,11 +370,11 @@ export function InboxPage(): JSX.Element {
 
                 <div style={{ display: "flex", alignItems: "center", gap: 8, marginTop: 4 }}>
                   {Boolean(item.sender) && (
-                    <span style={{ fontSize: 10, color: "rgba(255,255,255,0.25)" }}>
+                    <span style={{ fontSize: 10, color: "rgba(243,233,220,0.25)" }}>
                       {item.sender as string}
                     </span>
                   )}
-                  <span style={{ fontSize: 10, color: "rgba(255,255,255,0.15)" }}>
+                  <span style={{ fontSize: 10, color: "rgba(243,233,220,0.15)" }}>
                     {formatTime(item.createdAt as string)}
                   </span>
                 </div>
@@ -412,8 +412,8 @@ const actionBtnStyle: React.CSSProperties = {
   height: 28,
   borderRadius: 6,
   background: "transparent",
-  border: "1px solid rgba(255,255,255,0.08)",
-  color: "rgba(255,255,255,0.3)",
+  border: "1px solid rgba(243,233,220,0.08)",
+  color: "rgba(243,233,220,0.3)",
   fontSize: 12,
   cursor: "pointer",
   display: "flex",

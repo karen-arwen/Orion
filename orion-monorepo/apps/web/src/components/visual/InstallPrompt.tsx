@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 
 /* ═══════════════════════════════════════════════════════════════════
-   INSTALL PROMPT — incentiva instalar o ORION como app.
+   INSTALL PROMPT — incentiva instalar o NEXUS como app.
    Aparece depois de 3 visitas ou 2 min de uso. Estilo HUD discreto.
 ═══════════════════════════════════════════════════════════════════ */
 
@@ -64,7 +64,7 @@ export function InstallPrompt({ color }: { color: string }): JSX.Element | null 
           transform: "translateX(-50%)",
           zIndex: 500,
           padding: "12px 20px",
-          background: "rgba(3,5,9,0.95)",
+          background: "rgba(27,19,16,0.95)",
           border: `1px solid ${color}30`,
           borderRadius: 12,
           backdropFilter: "blur(20px)",
@@ -79,15 +79,15 @@ export function InstallPrompt({ color }: { color: string }): JSX.Element | null 
           <div style={{
             fontSize: 12,
             fontWeight: 600,
-            color: "rgba(255,255,255,0.85)",
-            fontFamily: "'Rajdhani', sans-serif",
+            color: "rgba(243,233,220,0.85)",
+            fontFamily: "'Manrope', sans-serif",
           }}>
-            Instalar O.R.I.O.N
+            Instalar NEXUS
           </div>
           <div style={{
             fontSize: 10,
-            color: "rgba(255,255,255,0.4)",
-            fontFamily: "'Share Tech Mono', monospace",
+            color: "rgba(243,233,220,0.4)",
+            fontFamily: "'Manrope', monospace",
             marginTop: 2,
           }}>
             Acesso rapido, notificacoes e modo offline
@@ -98,7 +98,7 @@ export function InstallPrompt({ color }: { color: string }): JSX.Element | null 
           style={{
             padding: "6px 14px",
             fontSize: 10,
-            fontFamily: "'Share Tech Mono', monospace",
+            fontFamily: "'Manrope', monospace",
             background: `${color}18`,
             border: `1px solid ${color}40`,
             color,
@@ -117,7 +117,7 @@ export function InstallPrompt({ color }: { color: string }): JSX.Element | null 
             height: 20,
             background: "none",
             border: "none",
-            color: "rgba(255,255,255,0.2)",
+            color: "rgba(243,233,220,0.2)",
             cursor: "pointer",
             fontSize: 14,
           }}

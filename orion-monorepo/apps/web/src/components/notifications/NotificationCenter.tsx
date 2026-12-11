@@ -92,7 +92,7 @@ export function NotificationCenter({
             <strong>{decisions.length ? `${decisions.length} ações` : alerts.length ? "alertas ativos" : "sem bloqueios"}</strong>
           </div>
           <div>
-            <span className="hud-label" style={{ color: "#F59E0B" }}>Prioridade</span>
+            <span className="hud-label" style={{ color: "#E0A458" }}>Prioridade</span>
             <strong>{critical > 0 ? `${critical} atenção` : "normal"}</strong>
           </div>
         </div>
@@ -204,7 +204,7 @@ function DecisionPreviewCard({
             {preview.body && (
               preview.provider === "workspace" || preview.body.includes("SEARCH") || preview.body.includes("+++") || preview.body.includes("---")
                 ? <DiffViewer content={preview.body} />
-                : <pre style={{ whiteSpace: "pre-wrap", fontSize: 11, color: "rgba(255,255,255,0.5)", margin: "6px 0 0", maxHeight: 200, overflow: "auto" }}>{preview.body}</pre>
+                : <pre style={{ whiteSpace: "pre-wrap", fontSize: 11, color: "rgba(243,233,220,0.5)", margin: "6px 0 0", maxHeight: 200, overflow: "auto" }}>{preview.body}</pre>
             )}
           </div>
         )}

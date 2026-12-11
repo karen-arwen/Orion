@@ -12,7 +12,7 @@ interface State {
 }
 
 /**
- * ErrorBoundary global do ORION — captura crashes React e exibe
+ * ErrorBoundary global do NEXUS — captura crashes React e exibe
  * fallback HUD sci-fi em vez de tela branca.
  */
 export class ErrorBoundary extends Component<Props, State> {
@@ -44,21 +44,21 @@ export class ErrorBoundary extends Component<Props, State> {
     return (
       <div style={{
         minHeight: "100vh",
-        background: "#030509",
+        background: "#1B1310",
         display: "flex",
         alignItems: "center",
         justifyContent: "center",
-        fontFamily: "'Share Tech Mono', monospace",
-        color: "#00D4FF",
+        fontFamily: "'Manrope', monospace",
+        color: "#D4AF6A",
         padding: "2rem",
       }}>
         <div style={{
           maxWidth: 560,
           width: "100%",
-          border: "1px solid rgba(0, 212, 255, 0.2)",
+          border: "1px solid rgba(212,175,106, 0.2)",
           borderRadius: 12,
           padding: "2.5rem",
-          background: "rgba(0, 212, 255, 0.03)",
+          background: "rgba(212,175,106, 0.03)",
           backdropFilter: "blur(8px)",
         }}>
           {/* Status indicator */}
@@ -72,11 +72,11 @@ export class ErrorBoundary extends Component<Props, State> {
               width: 12,
               height: 12,
               borderRadius: "50%",
-              background: "#FF4444",
-              boxShadow: "0 0 12px #FF444480",
+              background: "#C8685C",
+              boxShadow: "0 0 12px #C8685C80",
               animation: "orion-error-pulse 2s ease-in-out infinite",
             }} />
-            <span style={{ fontSize: 11, letterSpacing: "0.3em", color: "#FF6B6B" }}>
+            <span style={{ fontSize: 11, letterSpacing: "0.3em", color: "#D88A7E" }}>
               SYSTEM FAULT DETECTED
             </span>
           </div>
@@ -86,7 +86,7 @@ export class ErrorBoundary extends Component<Props, State> {
             fontSize: 20,
             fontWeight: 400,
             margin: "0 0 8px",
-            fontFamily: "'Rajdhani', sans-serif",
+            fontFamily: "'Manrope', sans-serif",
             letterSpacing: "0.05em",
           }}>
             Módulo Desconectado
@@ -94,7 +94,7 @@ export class ErrorBoundary extends Component<Props, State> {
 
           <p style={{
             fontSize: 13,
-            color: "rgba(0, 212, 255, 0.6)",
+            color: "rgba(212,175,106, 0.6)",
             lineHeight: 1.6,
             margin: "0 0 24px",
           }}>
@@ -104,8 +104,8 @@ export class ErrorBoundary extends Component<Props, State> {
           {/* Error details */}
           {this.state.error && (
             <div style={{
-              background: "rgba(255, 68, 68, 0.05)",
-              border: "1px solid rgba(255, 68, 68, 0.15)",
+              background: "rgba(200,104,92, 0.05)",
+              border: "1px solid rgba(200,104,92, 0.15)",
               borderRadius: 8,
               padding: "12px 16px",
               marginBottom: 24,
@@ -115,7 +115,7 @@ export class ErrorBoundary extends Component<Props, State> {
               overflow: "auto",
               wordBreak: "break-word",
             }}>
-              <div style={{ marginBottom: 4, color: "#FF6B6B", fontWeight: 600 }}>
+              <div style={{ marginBottom: 4, color: "#D88A7E", fontWeight: 600 }}>
                 {this.state.error.name}
               </div>
               {this.state.error.message}
@@ -130,22 +130,22 @@ export class ErrorBoundary extends Component<Props, State> {
                 flex: 1,
                 padding: "10px 16px",
                 background: "transparent",
-                border: "1px solid rgba(0, 212, 255, 0.3)",
+                border: "1px solid rgba(212,175,106, 0.3)",
                 borderRadius: 8,
-                color: "#00D4FF",
-                fontFamily: "'Share Tech Mono', monospace",
+                color: "#D4AF6A",
+                fontFamily: "'Manrope', monospace",
                 fontSize: 12,
                 letterSpacing: "0.1em",
                 cursor: "pointer",
                 transition: "all 0.2s",
               }}
               onMouseEnter={(e) => {
-                e.currentTarget.style.background = "rgba(0, 212, 255, 0.1)";
-                e.currentTarget.style.borderColor = "rgba(0, 212, 255, 0.5)";
+                e.currentTarget.style.background = "rgba(212,175,106, 0.1)";
+                e.currentTarget.style.borderColor = "rgba(212,175,106, 0.5)";
               }}
               onMouseLeave={(e) => {
                 e.currentTarget.style.background = "transparent";
-                e.currentTarget.style.borderColor = "rgba(0, 212, 255, 0.3)";
+                e.currentTarget.style.borderColor = "rgba(212,175,106, 0.3)";
               }}
             >
               ↻ RECONECTAR
@@ -155,21 +155,21 @@ export class ErrorBoundary extends Component<Props, State> {
               style={{
                 flex: 1,
                 padding: "10px 16px",
-                background: "rgba(0, 212, 255, 0.15)",
-                border: "1px solid rgba(0, 212, 255, 0.4)",
+                background: "rgba(212,175,106, 0.15)",
+                border: "1px solid rgba(212,175,106, 0.4)",
                 borderRadius: 8,
-                color: "#00D4FF",
-                fontFamily: "'Share Tech Mono', monospace",
+                color: "#D4AF6A",
+                fontFamily: "'Manrope', monospace",
                 fontSize: 12,
                 letterSpacing: "0.1em",
                 cursor: "pointer",
                 transition: "all 0.2s",
               }}
               onMouseEnter={(e) => {
-                e.currentTarget.style.background = "rgba(0, 212, 255, 0.25)";
+                e.currentTarget.style.background = "rgba(212,175,106, 0.25)";
               }}
               onMouseLeave={(e) => {
-                e.currentTarget.style.background = "rgba(0, 212, 255, 0.15)";
+                e.currentTarget.style.background = "rgba(212,175,106, 0.15)";
               }}
             >
               ⟲ REINICIAR

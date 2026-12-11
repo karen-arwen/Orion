@@ -28,9 +28,9 @@ export function Sidebar({ profile, activeModule, onModuleClick, vitals }: Sideba
   const liveCount = ALL_MODULES.filter((m) => m.hasReal).length;
 
   const vitalsList: VitalRender[] = [
-    { label: "ENERGIA", value: vitals.energy, color: "#10B981", icon: "⚡" },
+    { label: "ENERGIA", value: vitals.energy, color: "#96B280", icon: "⚡" },
     { label: "FOCO", value: vitals.focus, color, icon: "◎" },
-    { label: "HUMOR", value: vitals.mood, color: "#F59E0B", icon: "✦" },
+    { label: "HUMOR", value: vitals.mood, color: "#E0A458", icon: "✦" },
   ];
 
   return (
@@ -39,7 +39,7 @@ export function Sidebar({ profile, activeModule, onModuleClick, vitals }: Sideba
         borderRight: `1px solid ${color}15`,
         display: "flex",
         flexDirection: "column",
-        background: "linear-gradient(180deg, rgba(255,255,255,0.012), transparent 60%)",
+        background: "linear-gradient(180deg, rgba(243,233,220,0.012), transparent 60%)",
         overflow: "hidden",
         position: "relative",
       }}
@@ -67,14 +67,14 @@ export function Sidebar({ profile, activeModule, onModuleClick, vitals }: Sideba
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
           <span
             className="hud-label"
-            style={{ fontSize: 8, color: "rgba(255,255,255,0.32)", letterSpacing: "0.24em" }}
+            style={{ fontSize: 8, color: "rgba(243,233,220,0.32)", letterSpacing: "0.24em" }}
           >
             MODULOS
           </span>
           <span style={{
-            fontFamily: "'Share Tech Mono', monospace",
+            fontFamily: "'Manrope', monospace",
             fontSize: 9,
-            color: "rgba(255,255,255,0.4)",
+            color: "rgba(243,233,220,0.4)",
             letterSpacing: "0.04em",
           }}>
             {ALL_MODULES.length}
@@ -85,8 +85,8 @@ export function Sidebar({ profile, activeModule, onModuleClick, vitals }: Sideba
           alignItems: "center",
           gap: 5,
           padding: "3px 6px",
-          background: "rgba(16,185,129,0.08)",
-          border: "1px solid rgba(16,185,129,0.25)",
+          background: "rgba(150,178,128,0.08)",
+          border: "1px solid rgba(150,178,128,0.25)",
           borderRadius: 3,
           alignSelf: "flex-start",
         }}>
@@ -94,14 +94,14 @@ export function Sidebar({ profile, activeModule, onModuleClick, vitals }: Sideba
             width: 5,
             height: 5,
             borderRadius: "50%",
-            background: "#10B981",
-            boxShadow: "0 0 5px #10B981",
+            background: "#96B280",
+            boxShadow: "0 0 5px #96B280",
             animation: "ripple 2s ease-out infinite",
           }} />
           <span style={{
-            fontFamily: "'Share Tech Mono', monospace",
+            fontFamily: "'Manrope', monospace",
             fontSize: 8,
-            color: "#10B981",
+            color: "#96B280",
             letterSpacing: "0.18em",
             fontWeight: 700,
           }}>
@@ -119,14 +119,14 @@ export function Sidebar({ profile, activeModule, onModuleClick, vitals }: Sideba
           padding: "12px 12px 14px",
           borderTop: `1px solid ${color}15`,
           flexShrink: 0,
-          background: "linear-gradient(180deg, transparent, rgba(0, 212, 255, 0.018))",
+          background: "linear-gradient(180deg, transparent, rgba(212,175,106, 0.018))",
         }}
       >
         <div
           className="hud-label"
           style={{
             fontSize: 8,
-            color: "rgba(255,255,255,0.3)",
+            color: "rgba(243,233,220,0.3)",
             marginBottom: 12,
             letterSpacing: "0.24em",
             display: "flex",
@@ -135,7 +135,7 @@ export function Sidebar({ profile, activeModule, onModuleClick, vitals }: Sideba
           }}
         >
           <span>VITALS</span>
-          <span style={{ fontSize: 7, color: "rgba(255,255,255,0.15)" }}>NOW</span>
+          <span style={{ fontSize: 7, color: "rgba(243,233,220,0.15)" }}>NOW</span>
         </div>
         <div style={{ display: "flex", justifyContent: "space-around", gap: 4 }}>
           {vitalsList.map((v) => {
@@ -156,7 +156,7 @@ export function Sidebar({ profile, activeModule, onModuleClick, vitals }: Sideba
               >
                 <div style={{ position: "relative", width: 44, height: 44 }}>
                   <svg width={44} height={44} style={{ filter: `drop-shadow(0 0 3px ${v.color}66)` }}>
-                    <circle cx={22} cy={22} r={r} fill="none" stroke="rgba(255,255,255,0.04)" strokeWidth={3} />
+                    <circle cx={22} cy={22} r={r} fill="none" stroke="rgba(243,233,220,0.04)" strokeWidth={3} />
                     <circle
                       cx={22}
                       cy={22}
@@ -182,7 +182,7 @@ export function Sidebar({ profile, activeModule, onModuleClick, vitals }: Sideba
                       {v.icon}
                     </span>
                     <span style={{
-                      fontFamily: "'Share Tech Mono', monospace",
+                      fontFamily: "'Manrope', monospace",
                       fontSize: 8.5,
                       color: v.color,
                       fontWeight: 700,
@@ -196,7 +196,7 @@ export function Sidebar({ profile, activeModule, onModuleClick, vitals }: Sideba
                   className="hud-label"
                   style={{
                     fontSize: 7,
-                    color: "rgba(255,255,255,0.32)",
+                    color: "rgba(243,233,220,0.32)",
                     letterSpacing: "0.18em",
                   }}
                 >

@@ -166,7 +166,7 @@ export function ModuleChat({
           width: 52,
           height: 52,
           borderRadius: 14,
-          background: `linear-gradient(135deg, ${color}25, rgba(124,58,237,0.12))`,
+          background: `linear-gradient(135deg, ${color}25, rgba(168,99,110,0.12))`,
           border: `1px solid ${color}55`,
           color,
           cursor: "pointer",
@@ -193,7 +193,7 @@ export function ModuleChat({
         width: 380,
         height: 520,
         borderRadius: 16,
-        background: "linear-gradient(180deg, #080c14 0%, #050810 100%)",
+        background: "linear-gradient(180deg, #080c14 0%, #1F1612 100%)",
         border: `1px solid ${color}30`,
         display: "flex",
         flexDirection: "column",
@@ -222,7 +222,7 @@ export function ModuleChat({
           >
             ASSISTENTE {label}
           </div>
-          <div style={{ fontSize: 9, color: "rgba(255,255,255,0.25)", marginTop: 1 }}>
+          <div style={{ fontSize: 9, color: "rgba(243,233,220,0.25)", marginTop: 1 }}>
             Pergunte qualquer coisa sobre {label.toLowerCase()}
           </div>
         </div>
@@ -232,9 +232,9 @@ export function ModuleChat({
             width: 28,
             height: 28,
             borderRadius: 6,
-            background: "rgba(255,255,255,0.03)",
-            border: "1px solid rgba(255,255,255,0.08)",
-            color: "rgba(255,255,255,0.4)",
+            background: "rgba(243,233,220,0.03)",
+            border: "1px solid rgba(243,233,220,0.08)",
+            color: "rgba(243,233,220,0.4)",
             cursor: "pointer",
             display: "flex",
             alignItems: "center",
@@ -282,7 +282,7 @@ export function ModuleChat({
             <span
               style={{
                 fontSize: 9,
-                fontFamily: "'Share Tech Mono', monospace",
+                fontFamily: "'Manrope', monospace",
                 color: `${color}66`,
                 letterSpacing: "0.08em",
               }}
@@ -304,7 +304,7 @@ export function ModuleChat({
               style={{
                 padding: "4px 10px",
                 fontSize: 9,
-                fontFamily: "'Share Tech Mono', monospace",
+                fontFamily: "'Manrope', monospace",
                 background: `${color}08`,
                 border: `1px solid ${color}25`,
                 color: `${color}99`,
@@ -332,7 +332,7 @@ export function ModuleChat({
             display: "flex",
             gap: 8,
             alignItems: "flex-end",
-            background: "rgba(255,255,255,0.02)",
+            background: "rgba(243,233,220,0.02)",
             border: `1px solid ${color}20`,
             borderRadius: 10,
             padding: "8px 10px",
@@ -349,10 +349,10 @@ export function ModuleChat({
               flex: 1,
               background: "transparent",
               border: "none",
-              color: "rgba(255,255,255,0.8)",
+              color: "rgba(243,233,220,0.8)",
               fontSize: 12,
               resize: "none",
-              fontFamily: "'Rajdhani', sans-serif",
+              fontFamily: "'Manrope', sans-serif",
               lineHeight: 1.5,
               maxHeight: 70,
               overflowY: "auto",
@@ -368,10 +368,10 @@ export function ModuleChat({
               borderRadius: 7,
               flexShrink: 0,
               background: loading
-                ? "rgba(255,255,255,0.03)"
-                : `linear-gradient(135deg, ${color}20, rgba(124,58,237,0.09))`,
-              border: `1px solid ${loading ? "rgba(255,255,255,0.07)" : `${color}45`}`,
-              color: loading ? "rgba(255,255,255,0.15)" : color,
+                ? "rgba(243,233,220,0.03)"
+                : `linear-gradient(135deg, ${color}20, rgba(168,99,110,0.09))`,
+              border: `1px solid ${loading ? "rgba(243,233,220,0.07)" : `${color}45`}`,
+              color: loading ? "rgba(243,233,220,0.15)" : color,
               cursor: loading ? "not-allowed" : "pointer",
               display: "flex",
               alignItems: "center",

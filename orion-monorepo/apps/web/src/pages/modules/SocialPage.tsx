@@ -5,9 +5,9 @@ import { useCreateSocialContact, useSocialContacts, useSocialNudges } from "../.
 import { TagPill } from "../../components/visual/TagPill.js";
 import { RingGauge } from "../../components/visual/RingGauge.js";
 
-const PRIMARY = "#EC4899";
-const ACCENT = "#00D4FF";
-const WARN = "#F59E0B";
+const PRIMARY = "#C77D8A";
+const ACCENT = "#D4AF6A";
+const WARN = "#E0A458";
 
 /* ═══════════════════════════════════════════════════════════════════
    SOCIAL — CRM pessoal, agora com camada de prioridade visual.
@@ -89,12 +89,12 @@ export function SocialPage(): JSX.Element {
         <section className="hud-hero">
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 18, flexWrap: "wrap" }}>
             <div>
-              <span className="hud-label" style={{ color: "rgba(255,255,255,0.4)", fontSize: 8 }}>
+              <span className="hud-label" style={{ color: "rgba(243,233,220,0.4)", fontSize: 8 }}>
                 RELATIONSHIP GRAPH
               </span>
               <div style={{ display: "flex", alignItems: "center", gap: 10, marginTop: 6 }}>
                 <strong style={{
-                  fontFamily: "'Share Tech Mono', monospace",
+                  fontFamily: "'Manrope', monospace",
                   fontSize: 26,
                   color: PRIMARY,
                   letterSpacing: "0.1em",
@@ -106,8 +106,8 @@ export function SocialPage(): JSX.Element {
                   <TagPill icon="!" label={`${stats.stale} esfriando`} color={WARN} variant="solid" />
                 )}
               </div>
-              <p style={{ fontSize: 12, color: "rgba(255,255,255,0.5)", marginTop: 8, maxWidth: 440, lineHeight: 1.5 }}>
-                Seu CRM pessoal — registre quem importa, defina próximas ações e o ORION avisa quando alguém está "esfriando" (30+ dias sem contato). Ele também sugere mensagens pra retomar a conversa.
+              <p style={{ fontSize: 12, color: "rgba(243,233,220,0.5)", marginTop: 8, maxWidth: 440, lineHeight: 1.5 }}>
+                Seu CRM pessoal — registre quem importa, defina próximas ações e o NEXUS avisa quando alguém está "esfriando" (30+ dias sem contato). Ele também sugere mensagens pra retomar a conversa.
               </p>
             </div>
             <RingGauge value={stats.healthScore} centerLabel={`${stats.healthScore}%`} topLabel="SAUDE" bottomLabel="networking" color={PRIMARY} size={110} />
@@ -119,7 +119,7 @@ export function SocialPage(): JSX.Element {
             <MicroStat label="ALTA IMPORTANCIA" value={stats.highImportance} color={PRIMARY} />
             <MicroStat label="COM PROXIMO PASSO" value={stats.withNextStep} color={ACCENT} />
             <MicroStat label="ESFRIANDO 30d+" value={stats.stale} color={WARN} />
-            <MicroStat label="NUDGES IA" value={nudges.data?.length ?? 0} color="#7C3AED" />
+            <MicroStat label="NUDGES IA" value={nudges.data?.length ?? 0} color="#A8636E" />
           </div>
         </section>
 
@@ -135,7 +135,7 @@ export function SocialPage(): JSX.Element {
           </div>
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 14, marginTop: 10, flexWrap: "wrap" }}>
             <div style={{ flex: 1, minWidth: 200 }}>
-              <div className="hud-label" style={{ fontSize: 8, color: "rgba(255,255,255,0.4)", marginBottom: 5 }}>
+              <div className="hud-label" style={{ fontSize: 8, color: "rgba(243,233,220,0.4)", marginBottom: 5 }}>
                 IMPORTANCIA · {importance}/10
               </div>
               <input
@@ -178,10 +178,10 @@ export function SocialPage(): JSX.Element {
                 <TagPill label="TODOS" color={ACCENT} variant={filter === "all" ? "solid" : "outline"} active={filter === "all"} onClick={() => setFilter("all")} />
                 <TagPill label="ALTA" color={PRIMARY} variant={filter === "high" ? "solid" : "outline"} active={filter === "high"} onClick={() => setFilter("high")} />
                 <TagPill label="ESFRIANDO" color={WARN} variant={filter === "stale" ? "solid" : "outline"} active={filter === "stale"} onClick={() => setFilter("stale")} />
-                <span style={{ width: 1, background: "rgba(255,255,255,0.08)", margin: "0 4px" }} />
-                <TagPill label="POR IMPORTANCIA" color="rgba(255,255,255,0.5)" variant={sort === "importance" ? "solid" : "outline"} active={sort === "importance"} onClick={() => setSort("importance")} />
-                <TagPill label="POR RECENTES" color="rgba(255,255,255,0.5)" variant={sort === "recent" ? "solid" : "outline"} active={sort === "recent"} onClick={() => setSort("recent")} />
-                <TagPill label="POR STALE" color="rgba(255,255,255,0.5)" variant={sort === "stale" ? "solid" : "outline"} active={sort === "stale"} onClick={() => setSort("stale")} />
+                <span style={{ width: 1, background: "rgba(243,233,220,0.08)", margin: "0 4px" }} />
+                <TagPill label="POR IMPORTANCIA" color="rgba(243,233,220,0.5)" variant={sort === "importance" ? "solid" : "outline"} active={sort === "importance"} onClick={() => setSort("importance")} />
+                <TagPill label="POR RECENTES" color="rgba(243,233,220,0.5)" variant={sort === "recent" ? "solid" : "outline"} active={sort === "recent"} onClick={() => setSort("recent")} />
+                <TagPill label="POR STALE" color="rgba(243,233,220,0.5)" variant={sort === "stale" ? "solid" : "outline"} active={sort === "stale"} onClick={() => setSort("stale")} />
               </div>
             </div>
 
@@ -190,19 +190,19 @@ export function SocialPage(): JSX.Element {
                 padding: 30,
                 textAlign: "center",
                 fontSize: 12,
-                color: "rgba(255,255,255,0.35)",
-                border: "1px dashed rgba(255,255,255,0.08)",
+                color: "rgba(243,233,220,0.35)",
+                border: "1px dashed rgba(243,233,220,0.08)",
                 borderRadius: 8,
               }}>
                 {list.length === 0 ? (
                   <div>
                     <div style={{ fontSize: 28, marginBottom: 10 }}>👥</div>
-                    <div style={{ fontSize: 14, color: "rgba(255,255,255,0.5)", marginBottom: 8 }}>
+                    <div style={{ fontSize: 14, color: "rgba(243,233,220,0.5)", marginBottom: 8 }}>
                       Seu CRM pessoal está vazio
                     </div>
-                    <div style={{ fontSize: 11, color: "rgba(255,255,255,0.3)", lineHeight: 1.6, maxWidth: 400, margin: "0 auto" }}>
+                    <div style={{ fontSize: 11, color: "rgba(243,233,220,0.3)", lineHeight: 1.6, maxWidth: 400, margin: "0 auto" }}>
                       Adicione pessoas importantes — amigos, mentores, colegas, contatos profissionais.
-                      O ORION avisa quando faz tempo que você não fala com alguém e sugere o que dizer.
+                      O NEXUS avisa quando faz tempo que você não fala com alguém e sugere o que dizer.
                       Pense nisso como um "CRM do networking pessoal".
                     </div>
                   </div>
@@ -217,12 +217,12 @@ export function SocialPage(): JSX.Element {
             )}
           </section>
 
-          <section className="dash-section" style={{ borderColor: `#7C3AED33`, alignSelf: "flex-start" }}>
-            <div className="hud-label" style={{ color: "#7C3AED", fontSize: 10, marginBottom: 12, letterSpacing: "0.22em" }}>
+          <section className="dash-section" style={{ borderColor: `#A8636E33`, alignSelf: "flex-start" }}>
+            <div className="hud-label" style={{ color: "#A8636E", fontSize: 10, marginBottom: 12, letterSpacing: "0.22em" }}>
               ◇ NUDGES INTELIGENTES
             </div>
             {(nudges.data ?? []).length === 0 ? (
-              <p style={{ fontSize: 12, color: "rgba(255,255,255,0.4)", lineHeight: 1.5 }}>
+              <p style={{ fontSize: 12, color: "rgba(243,233,220,0.4)", lineHeight: 1.5 }}>
                 Sem sugestoes agora. A IA gera nudges quando detecta contatos esfriando ou oportunidades.
               </p>
             ) : (
@@ -231,23 +231,23 @@ export function SocialPage(): JSX.Element {
                   <article key={nudge.contactId} style={{
                     padding: "10px 12px",
                     borderRadius: 8,
-                    border: "1px solid #7C3AED33",
-                    background: "linear-gradient(135deg, #7C3AED12, transparent)",
+                    border: "1px solid #A8636E33",
+                    background: "linear-gradient(135deg, #A8636E12, transparent)",
                   }}>
                     <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", marginBottom: 6 }}>
-                      <strong style={{ fontSize: 13, color: "rgba(255,255,255,0.85)" }}>{nudge.name}</strong>
-                      <TagPill label="NUDGE" color="#7C3AED" size="xs" />
+                      <strong style={{ fontSize: 13, color: "rgba(243,233,220,0.85)" }}>{nudge.name}</strong>
+                      <TagPill label="NUDGE" color="#A8636E" size="xs" />
                     </div>
-                    <p style={{ fontSize: 11.5, color: "rgba(255,255,255,0.6)", lineHeight: 1.5, margin: "0 0 6px 0" }}>
+                    <p style={{ fontSize: 11.5, color: "rgba(243,233,220,0.6)", lineHeight: 1.5, margin: "0 0 6px 0" }}>
                       {nudge.reason}
                     </p>
                     {nudge.messageDraft && (
                       <div style={{
                         fontSize: 11,
-                        color: "#7C3AED",
+                        color: "#A8636E",
                         padding: "6px 8px",
-                        background: "#7C3AED10",
-                        borderLeft: "2px solid #7C3AED",
+                        background: "#A8636E10",
+                        borderLeft: "2px solid #A8636E",
                         borderRadius: 3,
                         fontStyle: "italic",
                         lineHeight: 1.45,
@@ -284,7 +284,7 @@ function MicroStat({ label, value, color }: { label: string; value: number; colo
 
 function ContactCard({ contact }: { contact: { id: string; name: string; context: string; nextStep: string; importance: number; lastInteraction: string | null; updatedAt: string } }): JSX.Element {
   const isStale = !contact.lastInteraction || (Date.now() - new Date(contact.lastInteraction).getTime()) > 30 * 24 * 60 * 60 * 1000;
-  const impColor = contact.importance >= 8 ? PRIMARY : contact.importance >= 5 ? ACCENT : "rgba(255,255,255,0.4)";
+  const impColor = contact.importance >= 8 ? PRIMARY : contact.importance >= 5 ? ACCENT : "rgba(243,233,220,0.4)";
 
   return (
     <article style={{
@@ -300,11 +300,11 @@ function ContactCard({ contact }: { contact: { id: string; name: string; context
     }}>
       <div style={{ flex: 1, minWidth: 0 }}>
         <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 4 }}>
-          <strong style={{ fontSize: 14, color: "rgba(255,255,255,0.92)", fontWeight: 600 }}>{contact.name}</strong>
+          <strong style={{ fontSize: 14, color: "rgba(243,233,220,0.92)", fontWeight: 600 }}>{contact.name}</strong>
           {isStale && <TagPill icon="!" label="stale" color={WARN} size="xs" />}
         </div>
         {contact.context && (
-          <p style={{ fontSize: 11.5, color: "rgba(255,255,255,0.55)", margin: "0 0 6px 0", lineHeight: 1.45 }}>
+          <p style={{ fontSize: 11.5, color: "rgba(243,233,220,0.55)", margin: "0 0 6px 0", lineHeight: 1.45 }}>
             {contact.context}
           </p>
         )}
@@ -323,9 +323,9 @@ function ContactCard({ contact }: { contact: { id: string; name: string; context
         )}
       </div>
       <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 2 }}>
-        <span className="hud-label" style={{ fontSize: 7, color: "rgba(255,255,255,0.3)" }}>IMP</span>
+        <span className="hud-label" style={{ fontSize: 7, color: "rgba(243,233,220,0.3)" }}>IMP</span>
         <strong style={{
-          fontFamily: "'Share Tech Mono', monospace",
+          fontFamily: "'Manrope', monospace",
           fontSize: 18,
           color: impColor,
           textShadow: `0 0 6px ${impColor}66`,
