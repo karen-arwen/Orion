@@ -19,6 +19,7 @@ import { OnboardingTour, shouldShowTour } from "../visual/OnboardingTour.js";
 import { useUserStore } from "../../stores/user.store.js";
 import { useGameStore } from "../../stores/game.store.js";
 import { api } from "../../lib/api.js";
+import { MODULE_ROUTES } from "../../lib/constants.js";
 import { useChatStore } from "../../stores/chat.store.js";
 import { useAlertsStore } from "../../stores/alerts.store.js";
 import { useProjectsStore } from "../../stores/projects.store.js";
@@ -47,41 +48,6 @@ const TABS: Array<{ id: Tab; label: string }> = [
  * mesmo quando o id interno do modulo no constants.ts e diferente (calendar,
  * habit, sec, entert, lang). Backend e fonte da verdade.
  */
-const MODULE_ROUTES: Partial<Record<string, string>> = {
-  comms: "/m/comms",
-  calendar: "/m/agenda",
-  life: "/m/life",
-  know: "/m/know",
-  career: "/m/career",
-  finance: "/m/finance",
-  docs: "/m/docs",
-  health: "/m/health",
-  focus: "/m/focus",
-  habit: "/m/habits",
-  creative: "/m/creative",
-  entert: "/m/media",
-  gaming: "/m/gaming",
-  news: "/m/news",
-  sleep: "/m/sleep",
-  shop: "/m/shop",
-  travel: "/m/travel",
-  lang: "/m/language",
-  whatif: "/m/whatif",
-  chef: "/m/chef",
-  mindset: "/m/mindset",
-  social: "/m/social",
-  sec: "/m/security",
-  dev: "/m/dev",
-  autonomy: "/autonomy",
-  behavioral: "/profile/behavioral",
-  quest: "/m/quest",
-  taste: "/m/gostos",
-  lists: "/m/listas",
-  routines: "/m/routines",
-  journal: "/m/journal",
-  projects: "/m/projects",
-  dashboard: "/dashboard",
-};
 
 /** Lista canonica usada pelo Command Palette. Mesma ordem do MODULE_ROUTES. */
 const ROUTED_MODULES: Array<{ id: string; label: string; detail: string; route: string }> = [

@@ -1,6 +1,7 @@
 import { lazy, Suspense, useEffect, useState, type LazyExoticComponent } from "react"; // useState kept for OnboardingGate
 import { Routes, Route, Navigate, useLocation, useNavigate } from "react-router-dom";
 import { SignedIn, SignedOut, useUser } from "@clerk/clerk-react";
+import { GlobalNav } from "./components/layout/GlobalNav.js";
 import { api } from "./lib/api.js";
 import { ErrorBoundary } from "./components/visual/ErrorBoundary.js";
 import { SystemLayer } from "./components/nexus/SystemLayer.js";
@@ -196,6 +197,8 @@ export function App(): JSX.Element {
         <Route path="/*" element={<Authed><OrionLayout /></Authed>} />
       </Routes>
     </Suspense>
+    {/* NEXUS: menu fixo em todas as telas (a inicial tem o seu) */}
+    <SignedIn><GlobalNav /></SignedIn>
     {/* NEXUS: janela do Sistema + toasts de XP, em qualquer tela */}
     <SystemLayer />
     </ErrorBoundary>
