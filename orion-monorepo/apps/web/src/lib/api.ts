@@ -782,13 +782,6 @@ export const api = {
     setNudges: (on: boolean) => request<{ on: boolean }>("/m/quest/nudges", { method: "POST", body: JSON.stringify({ on }) }),
     weekly: () => request<import("@orion/types").WeeklyRecap>("/m/quest/weekly"),
   },
-
-  // ── Voz da Lumi ─────────────────────────────────────────────────
-  voice: {
-    status: () => request<{ tts: boolean; stt: boolean }>("/m/voice/status"),
-    tts: (text: string) => request<{ audio: string; mime: string }>("/m/voice/tts", { method: "POST", body: JSON.stringify({ text }) }),
-    stt: (audio: string, mime: string) => request<{ text: string }>("/m/voice/stt", { method: "POST", body: JSON.stringify({ audio, mime }) }),
-  },
   push: {
     vapidKey: () => request<{ publicKey: string | null }>("/user/push/vapid-key"),
     subscribe: (sub: { endpoint: string; keys: { p256dh: string; auth: string } }) => request<unknown>("/user/push/subscribe", { method: "POST", body: JSON.stringify(sub) }),
