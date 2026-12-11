@@ -212,6 +212,8 @@ export interface AchievementSnapshot {
   stats: Record<StatKey, number>;
   /** Todas as missões de hoje concluídas (com pelo menos 3 no dia)? */
   perfectDay: boolean;
+  /** Chefes semanais derrotados */
+  bosses?: number;
 }
 
 export type AchievementDef = Omit<GameAchievement, "unlockedAt"> & {
@@ -241,6 +243,9 @@ export const ACHIEVEMENTS: readonly AchievementDef[] = [
   { slug: "dia_perfeito", title: "Dia Impecável", description: "Concluiu todas as missões do dia.", icon: "◉", rarity: "rare", xp: 60, check: (s) => s.perfectDay },
   { slug: "stat_25", title: "Atributo Desperto", description: "Um atributo chegou a 25.", icon: "▲", rarity: "rare", xp: 120, check: (s) => Object.values(s.stats).some((v) => v >= 25) },
   { slug: "stat_50", title: "Atributo Lendário", description: "Um atributo chegou a 50.", icon: "♦", rarity: "legendary", xp: 600, check: (s) => Object.values(s.stats).some((v) => v >= 50) },
+  { slug: "boss_1", title: "Primeira Dungeon", description: "Derrotou o primeiro chefe semanal.", icon: "⚔", rarity: "rare", xp: 100, check: (s) => (s.bosses ?? 0) >= 1 },
+  { slug: "boss_4", title: "Caçador(a) de Chefes", description: "4 chefes semanais derrotados.", icon: "☠", rarity: "epic", xp: 300, check: (s) => (s.bosses ?? 0) >= 4 },
+  { slug: "boss_12", title: "Conquistador(a) de Dungeons", description: "12 chefes semanais derrotados.", icon: "♛", rarity: "legendary", xp: 1000, check: (s) => (s.bosses ?? 0) >= 12 },
   rankAch("D", "common", 100),
   rankAch("C", "rare", 250),
   rankAch("B", "rare", 500),
@@ -249,3 +254,155 @@ export const ACHIEVEMENTS: readonly AchievementDef[] = [
   rankAch("SS", "legendary", 4000),
   rankAch("SSS", "legendary", 8000),
 ];
+
+// ── Classe do caçador (avatar que evolui) ────────────────────────
+
+/** Classe pelos dois atributos mais fortes. Muda conforme você evolui. */
+const CLASS_TABLE: Record<string, { name: string; sigil: string; motto: string }> = {
+  "forca+vitalidade": { name: "Guardiã(o)", sigil: "⛨", motto: "Corpo forte, presença inabalável." },
+  "forca+vontade": { name: "Berserker", sigil: "⚔", motto: "Nada te para quando decide." },
+  "forca+foco": { name: "Duelista", sigil: "✕", motto: "Precisão e potência no mesmo golpe." },
+  "forca+intelecto": { name: "Paladino(a)", sigil: "✠", motto: "Força guiada por estudo." },
+  "forca+carisma": { name: "Capitã(o)", sigil: "⚑", motto: "Lidera pelo exemplo." },
+  "foco+intelecto": { name: "Arcanista", sigil: "✶", motto: "Mente afiada, trabalho profundo." },
+  "foco+vontade": { name: "Assassina(o) Silenciosa(o)", sigil: "☾", motto: "Disciplina invisível, resultado certeiro." },
+  "foco+vitalidade": { name: "Monge", sigil: "◎", motto: "Calma que vira foco." },
+  "foco+carisma": { name: "Estrategista", sigil: "♜", motto: "Planeja e move pessoas." },
+  "intelecto+vontade": { name: "Erudita(o)", sigil: "✎", motto: "Aprender todo dia é seu ritual." },
+  "intelecto+vitalidade": { name: "Alquimista", sigil: "⚗", motto: "Conhecimento que cuida." },
+  "intelecto+carisma": { name: "Bardo", sigil: "♪", motto: "Ideias que encantam." },
+  "vontade+vitalidade": { name: "Asceta", sigil: "✧", motto: "Constância acima de tudo." },
+  "vontade+carisma": { name: "Comandante", sigil: "♔", motto: "Firmeza que inspira." },
+  "vitalidade+carisma": { name: "Curandeira(o)", sigil: "✚", motto: "Energia que contagia." },
+};
+
+export interface HunterClassInfo {
+  key: string;
+  name: string;
+  sigil: string;
+  motto: string;
+  primary: StatKey;
+  secondary: StatKey;
+  /** 1..5: evolui com a soma dos dois atributos principais */
+  tier: number;
+}
+
+export function hunterClass(stats: Record<StatKey, number>): HunterClassInfo {
+  const sorted = [...STAT_KEYS].sort((a, b) => stats[b] - stats[a] || STAT_KEYS.indexOf(a) - STAT_KEYS.indexOf(b));
+  const [primary, secondary] = sorted as [StatKey, StatKey];
+  const key = [primary, secondary].sort((a, b) => STAT_KEYS.indexOf(a) - STAT_KEYS.indexOf(b)).join("+");
+  const sum = stats[primary] + stats[secondary];
+  const tier = sum >= 120 ? 5 : sum >= 80 ? 4 : sum >= 50 ? 3 : sum >= 30 ? 2 : 1;
+  const allBase = STAT_KEYS.every((k) => stats[k] === STAT_BASE);
+  const info = allBase
+    ? { name: "Desperta(o)", sigil: "✦", motto: "Sua classe surge com as primeiras missões." }
+    : CLASS_TABLE[key]!;
+  return { key: allBase ? "novice" : key, ...info, primary, secondary, tier };
+}
+
+// ── Skill tree ───────────────────────────────────────────────────
+
+export const SKILL_TIERS = [15, 25, 40, 60] as const;
+
+const SKILL_NAMES: Record<StatKey, [string, string, string, string]> = {
+  forca: ["Passo Firme", "Resistência", "Corpo de Aço", "Titã"],
+  foco: ["Atenção Plena", "Fluxo", "Mente Afiada", "Visão de Águia"],
+  vontade: ["Primeiro Passo", "Constância", "Inabalável", "Vontade de Ferro"],
+  intelecto: ["Curiosidade", "Estudo Profundo", "Sabedoria", "Mente Arcana"],
+  vitalidade: ["Respiro", "Energia Estável", "Regeneração", "Fonte da Vida"],
+  carisma: ["Presença", "Conexão", "Influência", "Magnetismo"],
+};
+
+const SKILL_DESC: Record<StatKey, string> = {
+  forca: "Missões de corpo e movimento",
+  foco: "Trabalho profundo e projetos",
+  vontade: "Disciplina e rituais",
+  intelecto: "Estudo e leitura",
+  vitalidade: "Sono, saúde e descanso",
+  carisma: "Pessoas e relações",
+};
+
+export interface SkillNodeInfo { stat: StatKey; tier: number; name: string; requires: number; unlocked: boolean }
+
+export function skillTree(stats: Record<StatKey, number>): Array<{ stat: StatKey; label: string; description: string; value: number; nodes: SkillNodeInfo[] }> {
+  return STAT_KEYS.map((stat) => ({
+    stat,
+    label: STAT_LABELS[stat],
+    description: SKILL_DESC[stat],
+    value: stats[stat],
+    nodes: SKILL_TIERS.map((requires, i) => ({
+      stat, tier: i + 1, name: SKILL_NAMES[stat][i]!, requires, unlocked: stats[stat] >= requires,
+    })),
+  }));
+}
+
+// ── Dungeon semanal ──────────────────────────────────────────────
+
+/** Segunda-feira da semana do dia informado (YYYY-MM-DD). */
+export function weekStart(today: string): string {
+  const [y, m, d] = today.split("-").map(Number) as [number, number, number];
+  const dow = new Date(Date.UTC(y, m - 1, d)).getUTCDay(); // 0 = domingo
+  return shiftDay(today, -((dow + 6) % 7));
+}
+
+const BOSSES: ReadonlyArray<{ name: string; epithet: string; icon: string; weakness: StatKey; lore: string }> = [
+  { name: "Procrastinor", epithet: "o Devorador de Horas", icon: "⌛", weakness: "foco", lore: "Alimenta-se de tudo que fica para amanhã." },
+  { name: "Letargia", epithet: "a Rainha do Sofá", icon: "☁", weakness: "forca", lore: "Seu toque deixa os músculos pesados." },
+  { name: "Ruído", epithet: "o Senhor das Notificações", icon: "✺", weakness: "foco", lore: "Mil vozes pedindo sua atenção ao mesmo tempo." },
+  { name: "Insônia", epithet: "a Sombra da Madrugada", icon: "☾", weakness: "vitalidade", lore: "Rouba o descanso de quem não cuida do corpo." },
+  { name: "Caos", epithet: "o Desordeiro", icon: "✷", weakness: "vontade", lore: "Floresce onde não há rotina." },
+  { name: "Névoa", epithet: "a Ladra de Ideias", icon: "≋", weakness: "intelecto", lore: "Apaga o que você não revisou." },
+  { name: "Isolamento", epithet: "o Muro Silencioso", icon: "▣", weakness: "carisma", lore: "Cresce a cada mensagem não respondida." },
+];
+
+function hashKey(s: string): number {
+  let h = 2166136261;
+  for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619);
+  return h >>> 0;
+}
+
+export const DUNGEON_WEAKNESS_MULT = 2;
+
+export function dungeonBoss(week: string, level: number) {
+  const b = BOSSES[hashKey(week) % BOSSES.length]!;
+  const hp = Math.round(320 + level * 45);
+  const reward = Math.round(120 + level * 12);
+  return { ...b, hp, reward };
+}
+
+/**
+ * Dano = XP de missões da semana; o atributo fraco do chefe causa dano dobrado.
+ * Estornos (valores negativos) desfazem o dano da missão desmarcada.
+ */
+export function dungeonDamage(events: Array<{ amount: number; stat: string | null }>, weakness: StatKey): number {
+  const total = events.reduce((s, e) => s + e.amount * (e.stat === weakness ? DUNGEON_WEAKNESS_MULT : 1), 0);
+  return Math.max(0, total);
+}
+
+// ── Social ───────────────────────────────────────────────────────
+
+const CODE_ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+
+/** Código de amigo legível (sem 0/O/1/I), estável por usuário. */
+export function friendCodeFor(userId: string, salt = 0): string {
+  let h = hashKey(`${userId}:${salt}`);
+  let h2 = hashKey(`${salt}:${userId}:nexus`);
+  let out = "";
+  for (let i = 0; i < 8; i++) {
+    const src = i < 4 ? h : h2;
+    out += CODE_ALPHABET[src % CODE_ALPHABET.length];
+    if (i < 4) h = Math.floor(h / CODE_ALPHABET.length); else h2 = Math.floor(h2 / CODE_ALPHABET.length);
+  }
+  return `${out.slice(0, 4)}-${out.slice(4)}`;
+}
+
+export function normalizeFriendCode(input: string): string {
+  const c = input.toUpperCase().replace(/[^A-Z0-9]/g, "");
+  return c.length === 8 ? `${c.slice(0, 4)}-${c.slice(4)}` : input.trim().toUpperCase();
+}
+
+/** Raid em grupo: meta semanal somando o XP de missões do grupo. */
+export function raidTarget(memberLevels: number[]): number {
+  return memberLevels.reduce((s, l) => s + 250 + l * 30, 0);
+}
+export const RAID_REWARD = 150;

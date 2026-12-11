@@ -156,3 +156,27 @@ describe("missão do Sistema, multiplicador e level up", () => {
     expect(out!.events).toContainEqual({ kind: "level_up", from: 1, to: 2 });
   });
 });
+
+describe("dungeon semanal", () => {
+  it("dano da semana derrota o chefe uma única vez e dá recompensa", async () => {
+    const ids = seedHabits("Treino", "Ler");
+    const before = await getBoard(U);
+    const boss = before.dungeon;
+    expect(boss.defeated).toBe(false);
+    expect(boss.hp).toBe(320 + 45); // nível 1
+    // quase lá: dano prévio nesta semana
+    fake.current!.tables.xPEvent!.push({
+      id: "x_prev", userId: U, amount: boss.hp - 10, source: "quest:task", detail: "x", stat: null, questId: null, createdAt: new Date(),
+    });
+    const out = await onHabitToggled(U, ids[0]!, true);
+    const ev = out.events.find((e) => e.kind === "boss_defeated");
+    expect(ev).toMatchObject({ reward: boss.reward });
+
+    const again = await onHabitToggled(U, ids[1]!, true);
+    expect(again.events.some((e) => e.kind === "boss_defeated")).toBe(false);
+    const after = await getBoard(U);
+    expect(after.dungeon.defeated).toBe(true);
+    expect(after.dungeon.hpLeft).toBe(0);
+    expect(after.profile.achievements.find((a) => a.slug === "boss_1")?.unlockedAt).toBeTruthy();
+  });
+});

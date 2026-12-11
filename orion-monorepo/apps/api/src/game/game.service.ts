@@ -2,6 +2,7 @@ import type { Quest } from "@prisma/client";
 import type {
   GameAchievement,
   GameBoard,
+  GameDungeon,
   GameEvent,
   GameOutcome,
   GameProfile,
@@ -21,6 +22,12 @@ import {
   applyMultiplier,
   computeStreak,
   dayKey,
+  dungeonBoss,
+  dungeonDamage,
+  hunterClass,
+  shiftDay,
+  skillTree,
+  weekStart,
   inferStat,
   levelFromXp,
   nextRank,
@@ -125,7 +132,68 @@ export async function computeProfile(userId: string, tz?: string): Promise<GameP
       xp: recentXp.filter((e) => dayKey(e.createdAt, zone) === today).reduce((s, e) => s + e.amount, 0),
     },
     achievements,
+    hunterClass: hunterClass(stats),
+    skills: skillTree(stats),
   };
+}
+
+// ── Dungeon semanal ──────────────────────────────────────────────
+
+const DUNGEON_SOURCE = "dungeon";
+
+/**
+ * Estado da dungeon da semana (chefe, vida, dano causado).
+ * A vida do chefe é fixada pelo nível no início da semana — subir de nível
+ * no meio da semana não faz o chefe crescer.
+ */
+export async function computeDungeon(userId: string, totalXp: number, tz: string): Promise<GameDungeon> {
+  const today = dayKey(new Date(), tz);
+  const week = weekStart(today);
+  // margem de 8 dias e filtro pelo dia no fuso do usuário
+  const since = new Date(Date.now() - 8 * 24 * 3600 * 1000);
+  const [recent, defeats] = await Promise.all([
+    prisma.xPEvent.findMany({
+      where: { userId, createdAt: { gte: since } },
+      select: { amount: true, stat: true, source: true, createdAt: true },
+    }),
+    prisma.xPEvent.findMany({ where: { userId, source: DUNGEON_SOURCE }, select: { detail: true } }),
+  ]);
+  const end = shiftDay(week, 6);
+  const thisWeek = recent.filter((e) => {
+    const d = dayKey(e.createdAt, tz);
+    return d >= week && d <= end;
+  });
+  const startLevel = levelFromXp(totalXp - thisWeek.reduce((s, e) => s + e.amount, 0)).level;
+  const boss = dungeonBoss(week, startLevel);
+  const damage = dungeonDamage(thisWeek.filter((e) => e.source.startsWith("quest:")), boss.weakness);
+  const defeated = defeats.some((d) => d.detail === week);
+  return {
+    week,
+    name: boss.name,
+    epithet: boss.epithet,
+    icon: boss.icon,
+    lore: boss.lore,
+    weakness: boss.weakness,
+    hp: boss.hp,
+    damage: Math.min(damage, boss.hp),
+    hpLeft: defeated ? 0 : Math.max(0, 1 - damage / boss.hp),
+    reward: boss.reward,
+    defeated,
+    defeatedCount: defeats.length,
+  };
+}
+
+/** Se o dano da semana venceu o chefe, dá a recompensa uma única vez. */
+async function checkBoss(userId: string, totalXp: number, tz: string): Promise<GameEvent[]> {
+  const d = await computeDungeon(userId, totalXp, tz);
+  if (d.defeated || d.damage < d.hp) return [];
+  const exists = await prisma.xPEvent.findFirst({ where: { userId, source: DUNGEON_SOURCE, detail: d.week } });
+  if (exists) return [];
+  await prisma.xPEvent.create({ data: { userId, amount: d.reward, source: DUNGEON_SOURCE, detail: d.week } });
+  return [
+    { kind: "boss_defeated", boss: `${d.name}, ${d.epithet}`, reward: d.reward },
+    { kind: "xp", amount: d.reward, stat: null, reason: `Chefe derrotado: ${d.name}` },
+  ];
 }
 
 // ── Geração das missões do dia ───────────────────────────────────
@@ -285,11 +353,13 @@ function diffEvents(before: Snap, after: GameProfile): GameEvent[] {
 }
 
 async function unlockAchievements(userId: string, profile: GameProfile, tz: string): Promise<GameEvent[]> {
-  const [questsCompleted, todayQuests] = await Promise.all([
+  const [questsCompleted, todayQuests, bosses] = await Promise.all([
     prisma.quest.count({ where: { userId, completed: true } }),
     prisma.quest.findMany({ where: { userId, day: dayKey(new Date(), tz) }, select: { completed: true } }),
+    prisma.xPEvent.count({ where: { userId, source: DUNGEON_SOURCE } }),
   ]);
   const snapshot = {
+    bosses,
     level: profile.level,
     rank: profile.rank,
     questsCompleted,
@@ -366,6 +436,12 @@ async function completeQuestCore(userId: string, quest: Quest, tz: string): Prom
   }
 
   let after = await computeProfile(userId, tz);
+  const bossEvents = await checkBoss(userId, after.totalXp, tz);
+  if (bossEvents.length) {
+    events.push(...bossEvents);
+    xpGained += bossEvents.reduce((s, e) => s + (e.kind === "xp" ? e.amount : 0), 0);
+    after = await computeProfile(userId, tz);
+  }
   const achEvents = await unlockAchievements(userId, after, tz);
   if (achEvents.length) {
     events.push(...achEvents);
@@ -402,7 +478,8 @@ export async function getBoard(userId: string): Promise<GameBoard & { events: Ga
   const tz = await getUserTz(userId);
   const { quests, events } = await ensureDailyQuests(userId, tz);
   const profile = await computeProfile(userId, tz);
-  return { profile, quests: quests.map(toGameQuest), events };
+  const dungeon = await computeDungeon(userId, profile.totalXp, tz);
+  return { profile, quests: quests.map(toGameQuest), dungeon, events };
 }
 
 export async function getProfile(userId: string): Promise<GameProfile> {

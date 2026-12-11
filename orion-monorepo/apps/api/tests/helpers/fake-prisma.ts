@@ -19,6 +19,7 @@ function matchValue(value: unknown, cond: unknown): boolean {
     if ("gte" in c && (value == null || cmp(value) < cmp(c.gte))) return false;
     if ("lte" in c && (value == null || cmp(value) > cmp(c.lte))) return false;
     if ("gt" in c && (value == null || cmp(value) <= cmp(c.gt))) return false;
+    if ("startsWith" in c && !(typeof value === "string" && value.startsWith(c.startsWith as string))) return false;
     return true;
   }
   if (cond instanceof Date) return value instanceof Date && value.getTime() === cond.getTime();

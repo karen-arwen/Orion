@@ -44,6 +44,71 @@ export interface GameProfile {
   multiplier: number;
   today: { completed: number; total: number; xp: number };
   achievements: GameAchievement[];
+  /** Avatar: classe que evolui com os dois atributos mais fortes. */
+  hunterClass: HunterClass;
+  skills: SkillBranch[];
+}
+
+export interface HunterClass {
+  key: string;
+  name: string;
+  sigil: string;
+  motto: string;
+  primary: StatKey;
+  secondary: StatKey;
+  /** 1..5 */
+  tier: number;
+}
+
+export interface SkillNode {
+  stat: StatKey;
+  tier: number;
+  name: string;
+  requires: number;
+  unlocked: boolean;
+}
+
+export interface SkillBranch {
+  stat: StatKey;
+  label: string;
+  description: string;
+  value: number;
+  nodes: SkillNode[];
+}
+
+export interface GameDungeon {
+  week: string;
+  name: string;
+  epithet: string;
+  icon: string;
+  lore: string;
+  weakness: StatKey;
+  hp: number;
+  damage: number;
+  /** 0..1 de vida restante */
+  hpLeft: number;
+  reward: number;
+  defeated: boolean;
+  defeatedCount: number;
+}
+
+export interface GameFriend {
+  userId: string;
+  name: string;
+  avatar: string | null;
+  level: number;
+  rank: HunterRank;
+  className: string;
+  classSigil: string;
+  streak: number;
+  weekXp: number;
+  isMe: boolean;
+}
+
+export interface GameSocial {
+  myCode: string;
+  friends: GameFriend[];
+  raid: { target: number; progress: number; cleared: boolean; reward: number; members: number };
 }
 
 export interface GameQuest {
@@ -65,7 +130,9 @@ export type GameEvent =
   | { kind: "level_up"; from: number; to: number }
   | { kind: "rank_up"; from: HunterRank; to: HunterRank }
   | { kind: "achievement"; achievement: GameAchievement }
-  | { kind: "streak"; days: number };
+  | { kind: "streak"; days: number }
+  | { kind: "boss_defeated"; boss: string; reward: number }
+  | { kind: "raid_cleared"; reward: number };
 
 /** Resultado de qualquer ação que mexe no jogo. */
 export interface GameOutcome {
@@ -77,4 +144,5 @@ export interface GameOutcome {
 export interface GameBoard {
   profile: GameProfile;
   quests: GameQuest[];
+  dungeon: GameDungeon;
 }

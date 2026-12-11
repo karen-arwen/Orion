@@ -155,3 +155,50 @@ describe("conquistas", () => {
     expect(u).not.toContain("rank_b");
   });
 });
+
+describe("NEXUS · camada de jogo 2", () => {
+  const base = { forca: 10, foco: 10, vontade: 10, intelecto: 10, vitalidade: 10, carisma: 10 } as const;
+
+  it("classe: novata(o) sem atributos e combinação dos dois maiores", async () => {
+    const { hunterClass } = await import("../src/game/rules.js");
+    expect(hunterClass({ ...base }).key).toBe("novice");
+    const c = hunterClass({ ...base, foco: 30, intelecto: 22 });
+    expect(c.name).toBe("Arcanista");
+    expect(c.primary).toBe("foco");
+    expect(c.tier).toBe(3);
+  });
+
+  it("skill tree desbloqueia por valor do atributo", async () => {
+    const { skillTree } = await import("../src/game/rules.js");
+    const forca = skillTree({ ...base, forca: 26 }).find((b) => b.stat === "forca")!;
+    expect(forca.nodes.map((n) => n.unlocked)).toEqual([true, true, false, false]);
+  });
+
+  it("semana começa na segunda", async () => {
+    const { weekStart } = await import("../src/game/rules.js");
+    expect(weekStart("2026-12-10")).toBe("2026-12-07"); // quinta → segunda
+    expect(weekStart("2026-12-07")).toBe("2026-12-07");
+    expect(weekStart("2026-12-13")).toBe("2026-12-07"); // domingo
+  });
+
+  it("chefe é estável na semana e dano dobra no ponto fraco", async () => {
+    const { dungeonBoss, dungeonDamage } = await import("../src/game/rules.js");
+    const a = dungeonBoss("2026-12-07", 10);
+    expect(dungeonBoss("2026-12-07", 10).name).toBe(a.name);
+    expect(a.hp).toBe(320 + 450);
+    const dmg = dungeonDamage([
+      { amount: 50, stat: a.weakness },
+      { amount: 40, stat: a.weakness === "forca" ? "foco" : "forca" },
+      { amount: -50, stat: a.weakness },
+    ], a.weakness);
+    expect(dmg).toBe(40);
+  });
+
+  it("código de amigo é legível e normaliza entrada", async () => {
+    const { friendCodeFor, normalizeFriendCode } = await import("../src/game/rules.js");
+    const c = friendCodeFor("user_123");
+    expect(c).toMatch(/^[A-Z2-9]{4}-[A-Z2-9]{4}$/);
+    expect(friendCodeFor("user_123")).toBe(c);
+    expect(normalizeFriendCode(c.toLowerCase().replace("-", " "))).toBe(c);
+  });
+});
