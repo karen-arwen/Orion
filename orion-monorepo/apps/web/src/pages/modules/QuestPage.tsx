@@ -10,7 +10,8 @@ import { RARITY_LABEL, STAT_META, STAT_ORDER, lumiLine } from "../../lib/game.js
 import { PALETTES, useThemeStore } from "../../stores/theme.store.js";
 import { CompanionCard } from "../../components/nexus/CompanionCard.js";
 import { LumiAsks } from "../../components/nexus/LumiAsks.js";
-import { DungeonCard, HunterAvatar, ShareCardButton, SkillTree, SocialPanel } from "../../components/nexus/GameExtras.js";
+import { DungeonCard, HunterAvatar, SkillTree, SocialPanel } from "../../components/nexus/GameExtras.js";
+import { ShareSheet } from "../../components/nexus/ShareCards.js";
 
 /* ═══════════════════════════════════════════════════════════════════
    NEXUS · Missões
@@ -39,7 +40,7 @@ export function QuestPage(): JSX.Element {
         )}
         {data && (
           <>
-            <Hero profile={data.profile} />
+            <Hero profile={data.profile} quests={data.quests} />
             <JumpNav />
             <Quests quests={data.quests} profile={data.profile} />
             <LumiAsks />
@@ -74,7 +75,7 @@ function TopBar(): JSX.Element {
   );
 }
 
-function Hero({ profile }: { profile: GameProfile }): JSX.Element {
+function Hero({ profile, quests }: { profile: GameProfile; quests: GameQuest[] }): JSX.Element {
   const pct = Math.round(profile.progress * 100);
   return (
     <motion.section
@@ -120,7 +121,7 @@ function Hero({ profile }: { profile: GameProfile }): JSX.Element {
           <a href="#avatar" className="nx-chip nx-chip-gold" style={{ textDecoration: "none" }}>
             {profile.hunterClass.sigil} {profile.hunterClass.name}
           </a>
-          <ShareCardButton profile={profile} />
+          <ShareSheet profile={profile} quests={quests} />
         </div>
       )}
 
