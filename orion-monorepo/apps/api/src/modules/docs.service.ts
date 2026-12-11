@@ -1,3 +1,4 @@
+import type { Prisma } from "@prisma/client";
 import Anthropic from "@anthropic-ai/sdk";
 import type { DocAnalysis } from "@orion/types";
 import { env } from "../config/env.js";
@@ -134,10 +135,20 @@ export async function listRecentDriveFiles(
 
 /** Extrai texto de um buffer PDF usando pdf-parse. */
 export async function extractPdfText(buffer: Buffer): Promise<string> {
-  // Dynamic import to avoid ESM/CJS issues at startup
-  const pdfParse = (await import("pdf-parse")).default as (buf: Buffer) => Promise<{ text: string }>;
-  const data = await pdfParse(buffer);
-  return data.text.trim();
+  // import dinâmico: o pdfjs só carrega quando alguém envia um PDF (pdf-parse v2)
+  const { PDFParse } = await import("pdf-parse");
+  const parser = new PDFParse({ data: new Uint8Array(buffer) });
+  try {
+    const result = await parser.getText();
+    return result.text.trim();
+  } finally {
+    await parser.destroy();
+  }
+}
+
+/** Registro de análise guardado em UserPattern.data */
+export function docEntry(fileName: string, analysis: DocAnalysis): Prisma.InputJsonValue {
+  return { fileName, analysis, createdAt: new Date().toISOString() } as unknown as Prisma.InputJsonValue;
 }
 
 /** Analisa buffer de PDF e persiste análise no banco (UserPattern). */
@@ -154,8 +165,8 @@ export async function analyzePdfBuffer(
   const key = `doc_analysis_${Date.now()}`;
   await prisma.userPattern.upsert({
     where: { userId_patternType: { userId, patternType: key } },
-    update: { patternValue: JSON.stringify({ fileName, analysis, createdAt: new Date().toISOString() }) },
-    create: { userId, patternType: key, patternValue: JSON.stringify({ fileName, analysis, createdAt: new Date().toISOString() }) },
+    update: { data: docEntry(fileName, analysis) },
+    create: { userId, patternType: key, data: docEntry(fileName, analysis) },
   });
 
   return analysis;
@@ -178,7 +189,9 @@ export async function listDocHistory(userId: string, limit = 20): Promise<DocHis
 
   return rows.flatMap(row => {
     try {
-      const parsed = JSON.parse(row.patternValue) as { fileName: string; analysis: DocAnalysis; createdAt: string };
+      const raw = typeof row.data === "string" ? JSON.parse(row.data) : row.data;
+      const parsed = raw as { fileName: string; analysis: DocAnalysis; createdAt: string };
+      if (!parsed?.analysis) return [];
       return [{ id: row.id, fileName: parsed.fileName, analysis: parsed.analysis, createdAt: parsed.createdAt }];
     } catch { return []; }
   });

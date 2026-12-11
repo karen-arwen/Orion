@@ -28,7 +28,7 @@ export function RingGauge({
   centerLabel,
   topLabel,
   bottomLabel,
-  color = "#00D4FF",
+  color = "#D4AF6A",
   size = 110,
   thickness = 7,
 }: RingGaugeProps): JSX.Element {
@@ -55,7 +55,7 @@ export function RingGauge({
             cy={center}
             r={radius}
             fill="none"
-            stroke="rgba(255,255,255,0.045)"
+            stroke="rgba(243,233,220,0.045)"
             strokeWidth={thickness}
           />
           {/* Anel preenchido */}
@@ -86,14 +86,14 @@ export function RingGauge({
           {topLabel && (
             <span
               className="hud-label"
-              style={{ fontSize: 7, color: "rgba(255,255,255,0.35)", letterSpacing: "0.18em" }}
+              style={{ fontSize: 7, color: "rgba(243,233,220,0.35)", letterSpacing: "0.18em" }}
             >
               {topLabel}
             </span>
           )}
           <strong
             style={{
-              fontFamily: "'Share Tech Mono', monospace",
+              fontFamily: "'Manrope', monospace",
               fontSize: size * 0.26,
               color,
               lineHeight: 1,
@@ -107,7 +107,7 @@ export function RingGauge({
       {bottomLabel && (
         <span
           className="hud-label"
-          style={{ fontSize: 8, color: "rgba(255,255,255,0.4)", letterSpacing: "0.2em" }}
+          style={{ fontSize: 8, color: "rgba(243,233,220,0.4)", letterSpacing: "0.2em" }}
         >
           {bottomLabel}
         </span>

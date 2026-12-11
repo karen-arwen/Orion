@@ -2,7 +2,8 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { UserButton } from "@clerk/clerk-react";
 import type { OrionMode, UserProfile } from "@orion/types";
-import { NeuralRing } from "../visual/NeuralRing.js";
+import { Lumi } from "../nexus/Lumi.js";
+import { useGameStore } from "../../stores/game.store.js";
 import { StatusDot } from "../visual/StatusDot.js";
 import { MODES } from "../../lib/constants.js";
 
@@ -42,6 +43,7 @@ export function TopBar({
   const [time, setTime] = useState<Date>(() => new Date());
   const [modeTooltip, setModeTooltip] = useState<OrionMode | null>(null);
   const color = profile.theme.primary;
+  const rank = useGameStore((s) => s.profile?.rank ?? "E");
 
   useEffect(() => {
     const t = window.setInterval(() => setTime(new Date()), 1000);
@@ -49,9 +51,9 @@ export function TopBar({
   }, []);
 
   const modeColors: Record<OrionMode, string> = {
-    SILENCIOSO: "#64748B",
+    SILENCIOSO: "#8C7B6E",
     NORMAL: color,
-    STARK: "#F59E0B",
+    STARK: "#E0A458",
   };
 
   const statusEntries = ["gmail", "gcal", "gdrive"] as const;
@@ -68,7 +70,7 @@ export function TopBar({
         padding: "0 22px",
         gap: 16,
         borderBottom: `1px solid ${color}18`,
-        background: "rgba(3,5,9,0.93)",
+        background: "rgba(27,19,16,0.93)",
         backdropFilter: "blur(24px)",
         position: "relative",
         zIndex: 20,
@@ -86,26 +88,17 @@ export function TopBar({
       }} />
 
       {/* ━━━ LOGO + NOME ━━━ */}
-      <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
-        <NeuralRing color={color} size={40} />
+      <Link to="/m/quest" title="Missões" style={{ display: "flex", alignItems: "center", gap: 10, textDecoration: "none" }}>
+        <Lumi rank={rank} size={40} face={false} />
         <div>
-          <div
-            className="hud-label"
-            style={{
-              fontSize: 17,
-              color,
-              textShadow: `0 0 18px ${color}88`,
-              letterSpacing: "0.3em",
-              fontWeight: 700,
-            }}
-          >
-            O.R.I.O.N
+          <div style={{ fontFamily: "var(--nx-serif)", fontSize: 24, fontWeight: 600, lineHeight: 1, letterSpacing: "0.08em" }} className="nx-gold-text">
+            NEXUS
           </div>
-          <div className="hud-label" style={{ fontSize: 7, color: "rgba(255,255,255,0.18)", marginTop: 1, letterSpacing: "0.18em" }}>
-            OMNI-RESPONSIVE INTELLIGENT OPERATING NEXUS
+          <div className="nx-hide-sm" style={{ fontFamily: "var(--nx-sans)", fontSize: 8.5, whiteSpace: "nowrap", color: "rgb(var(--nx-muted))", marginTop: 3, letterSpacing: "0.22em", textTransform: "uppercase" }}>
+            Rank {rank} · Seu sistema de evolução
           </div>
         </div>
-      </div>
+      </Link>
 
       {/* Divider */}
       <div style={{ width: 1, height: 28, background: `${color}15`, marginLeft: 6 }} />
@@ -113,6 +106,7 @@ export function TopBar({
       {/* ━━━ INTEGRATION STATUS ━━━ */}
       <Link
         to="/integrations"
+        className="nx-hide-sm"
         style={{
           display: "flex",
           gap: 4,
@@ -137,15 +131,15 @@ export function TopBar({
                 alignItems: "center",
                 gap: 5,
                 padding: "3px 8px",
-                background: active ? `${"#10B981"}10` : "transparent",
-                border: `1px solid ${active ? "#10B98133" : "rgba(255,255,255,0.04)"}`,
+                background: active ? `${"#96B280"}10` : "transparent",
+                border: `1px solid ${active ? "#96B28033" : "rgba(243,233,220,0.04)"}`,
                 borderRadius: 4,
               }}
             >
               <span style={{
                 fontSize: 11,
-                color: active ? "#10B981" : "rgba(255,255,255,0.18)",
-                textShadow: active ? "0 0 6px #10B98199" : "none",
+                color: active ? "#96B280" : "rgba(243,233,220,0.18)",
+                textShadow: active ? "0 0 6px #96B28099" : "none",
               }}>
                 {meta.icon}
               </span>
@@ -153,13 +147,13 @@ export function TopBar({
                 className="hud-label"
                 style={{
                   fontSize: 8,
-                  color: active ? "rgba(255,255,255,0.5)" : "rgba(255,255,255,0.18)",
+                  color: active ? "rgba(243,233,220,0.5)" : "rgba(243,233,220,0.18)",
                   letterSpacing: "0.18em",
                 }}
               >
                 {meta.label}
               </span>
-              <StatusDot active={active} color="#10B981" pulse={active} />
+              <StatusDot active={active} color="#96B280" pulse={active} />
             </div>
           );
         })}
@@ -171,6 +165,7 @@ export function TopBar({
         {/* Command Palette button */}
         <button
           onClick={onCommandOpen}
+          className="nx-hide-sm"
           title="Command Palette"
           aria-label="Abrir Command Palette"
           style={{
@@ -178,11 +173,11 @@ export function TopBar({
             alignItems: "center",
             gap: 6,
             padding: "5px 10px 5px 8px",
-            background: "rgba(255,255,255,0.02)",
+            background: "rgba(243,233,220,0.02)",
             border: `1px solid ${color}25`,
             color: `${color}DD`,
             fontSize: 11,
-            fontFamily: "'Share Tech Mono', monospace",
+            fontFamily: "'Manrope', monospace",
             borderRadius: 5,
             cursor: "pointer",
             transition: "all 150ms ease",
@@ -193,12 +188,12 @@ export function TopBar({
             e.currentTarget.style.boxShadow = `0 0 8px ${color}33`;
           }}
           onMouseLeave={(e) => {
-            e.currentTarget.style.background = "rgba(255,255,255,0.02)";
+            e.currentTarget.style.background = "rgba(243,233,220,0.02)";
             e.currentTarget.style.boxShadow = "none";
           }}
         >
           <span style={{ fontSize: 11 }}>⌕</span>
-          <span style={{ fontSize: 9, color: "rgba(255,255,255,0.4)", letterSpacing: "0.12em" }}>
+          <span style={{ fontSize: 9, color: "rgba(243,233,220,0.4)", letterSpacing: "0.12em" }}>
             {cmdKey} K
           </span>
         </button>
@@ -212,9 +207,9 @@ export function TopBar({
             position: "relative",
             width: 32,
             height: 32,
-            background: alertCount ? "#F59E0B12" : "rgba(255,255,255,0.02)",
-            border: `1px solid ${alertCount ? "#F59E0B55" : `${color}20`}`,
-            color: alertCount ? "#F59E0B" : color,
+            background: alertCount ? "#E0A45812" : "rgba(243,233,220,0.02)",
+            border: `1px solid ${alertCount ? "#E0A45855" : `${color}20`}`,
+            color: alertCount ? "#E0A458" : color,
             fontSize: 14,
             borderRadius: 5,
             cursor: "pointer",
@@ -222,13 +217,13 @@ export function TopBar({
             display: "flex",
             alignItems: "center",
             justifyContent: "center",
-            boxShadow: alertCount ? "0 0 10px #F59E0B33" : "none",
+            boxShadow: alertCount ? "0 0 10px #E0A45833" : "none",
           }}
           onMouseEnter={(e) => {
-            e.currentTarget.style.background = alertCount ? "#F59E0B22" : `${color}10`;
+            e.currentTarget.style.background = alertCount ? "#E0A45822" : `${color}10`;
           }}
           onMouseLeave={(e) => {
-            e.currentTarget.style.background = alertCount ? "#F59E0B12" : "rgba(255,255,255,0.02)";
+            e.currentTarget.style.background = alertCount ? "#E0A45812" : "rgba(243,233,220,0.02)";
           }}
         >
           ◔
@@ -240,16 +235,16 @@ export function TopBar({
               minWidth: 16,
               height: 16,
               padding: "0 4px",
-              background: "#F59E0B",
-              color: "#030509",
+              background: "#E0A458",
+              color: "#1B1310",
               fontSize: 9,
-              fontFamily: "'Share Tech Mono', monospace",
+              fontFamily: "'Manrope', monospace",
               fontWeight: 700,
               borderRadius: 8,
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
-              boxShadow: "0 0 8px #F59E0BAA",
+              boxShadow: "0 0 8px #E0A458AA",
             }}>
               {alertCount > 99 ? "99+" : alertCount}
             </span>
@@ -257,15 +252,15 @@ export function TopBar({
         </button>
 
         {/* Mode toggle (com tooltip) */}
-        <div style={{ position: "relative" }}>
+        <div className="nx-hide-sm" style={{ position: "relative" }}>
           <div
             style={{
               display: "flex",
               gap: 3,
               padding: 3,
-              background: "rgba(255,255,255,0.018)",
+              background: "rgba(243,233,220,0.018)",
               borderRadius: 7,
-              border: "1px solid rgba(255,255,255,0.05)",
+              border: "1px solid rgba(243,233,220,0.05)",
             }}
           >
             {MODES.map((m) => {
@@ -283,7 +278,7 @@ export function TopBar({
                     fontSize: 8,
                     background: isActive ? `${c}22` : "transparent",
                     border: isActive ? `1px solid ${c}66` : "1px solid transparent",
-                    color: isActive ? c : "rgba(255,255,255,0.2)",
+                    color: isActive ? c : "rgba(243,233,220,0.2)",
                     borderRadius: 5,
                     cursor: "pointer",
                     letterSpacing: "0.12em",
@@ -304,15 +299,15 @@ export function TopBar({
               top: "calc(100% + 8px)",
               right: 0,
               padding: "6px 10px",
-              background: "#030509EE",
+              background: "#1B1310EE",
               border: `1px solid ${modeColors[modeTooltip]}55`,
               borderRadius: 5,
               fontSize: 10.5,
-              color: "rgba(255,255,255,0.78)",
+              color: "rgba(243,233,220,0.78)",
               whiteSpace: "nowrap",
               boxShadow: `0 4px 16px rgba(0,0,0,0.6), 0 0 8px ${modeColors[modeTooltip]}33`,
               zIndex: 50,
-              fontFamily: "'Rajdhani', sans-serif",
+              fontFamily: "'Manrope', sans-serif",
               letterSpacing: "0.02em",
               pointerEvents: "none",
               animation: "fadeIn 0.15s ease both",
@@ -330,7 +325,7 @@ export function TopBar({
           <div
             style={{
               fontSize: 16,
-              fontFamily: "'Share Tech Mono', monospace",
+              fontFamily: "'Manrope', monospace",
               color,
               letterSpacing: "0.1em",
               textShadow: `0 0 12px ${color}66`,
@@ -340,7 +335,7 @@ export function TopBar({
           >
             {time.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit", second: "2-digit" })}
           </div>
-          <div className="hud-label" style={{ fontSize: 7, color: "rgba(255,255,255,0.22)", letterSpacing: "0.22em", marginTop: 2 }}>
+          <div className="hud-label" style={{ fontSize: 7, color: "rgba(243,233,220,0.22)", letterSpacing: "0.22em", marginTop: 2 }}>
             {time
               .toLocaleDateString("pt-BR", { weekday: "short", day: "2-digit", month: "short" })
               .toUpperCase()}

@@ -1,58 +1,29 @@
-# ── ORION API — Production Dockerfile ─────────────────────────────
-# Multi-stage build para imagem mínima (~180MB)
-# ──────────────────────────────────────────────────────────────────
+# ── NEXUS / ORION API — imagem de produção (Railway) ─────────────────
+# Roda o TypeScript direto com tsx (igual ao dev). Prisma 7: a URL do
+# banco vem de apps/api/prisma.config.ts, por isso o CLI roda de lá.
+# Build a partir da RAIZ do monorepo:  docker build -f apps/api/Dockerfile .
+# ──────────────────────────────────────────────────────────────────────
 
-# Stage 1: Dependencies
-FROM node:20-alpine AS deps
+FROM node:22-alpine
 WORKDIR /app
-COPY package.json package-lock.json* ./
+
+# openssl: exigido pelo Prisma no Alpine
+RUN apk add --no-cache openssl
+
+COPY package.json package-lock.json ./
 COPY apps/api/package.json apps/api/
 COPY packages/types/package.json packages/types/
 RUN npm ci --workspace=@orion/api --workspace=@orion/types --include-workspace-root
 
-# Stage 2: Build
-FROM node:20-alpine AS builder
-WORKDIR /app
-COPY --from=deps /app/node_modules ./node_modules
-COPY --from=deps /app/apps/api/node_modules ./apps/api/node_modules
-COPY --from=deps /app/packages/types/node_modules ./packages/types/node_modules
-COPY . .
-
-# Generate Prisma client
-RUN npx prisma generate --schema=apps/api/prisma/schema.prisma
-
-# Build shared types first, then API
-RUN npm run build --workspace=packages/types
-RUN npm run build --workspace=apps/api
-
-# Stage 3: Production
-FROM node:20-alpine AS runner
-WORKDIR /app
+COPY packages/types packages/types
+COPY apps/api apps/api
+RUN cd apps/api && npx prisma generate
 
 ENV NODE_ENV=production
-ENV PORT=3001
-
-# Security: run as non-root
-RUN addgroup --system --gid 1001 orion && \
-    adduser --system --uid 1001 orion
-
-# Copy only what's needed
-COPY --from=builder /app/node_modules ./node_modules
-COPY --from=builder /app/apps/api/node_modules ./apps/api/node_modules
-COPY --from=builder /app/packages/types/dist ./packages/types/dist
-COPY --from=builder /app/packages/types/package.json ./packages/types/package.json
-COPY --from=builder /app/apps/api/dist ./apps/api/dist
-COPY --from=builder /app/apps/api/package.json ./apps/api/package.json
-COPY --from=builder /app/apps/api/prisma ./apps/api/prisma
-COPY --from=builder /app/package.json ./package.json
-
-# Prisma needs the generated client
-COPY --from=builder /app/node_modules/.prisma ./node_modules/.prisma
-COPY --from=builder /app/node_modules/@prisma ./node_modules/@prisma
-
-USER orion
+RUN chown -R node:node /app
+USER node
 
 EXPOSE 3001
 
-# Prisma migrate + start
-CMD ["sh", "-c", "npx prisma migrate deploy --schema=apps/api/prisma/schema.prisma && node apps/api/dist/server.js"]
+# aplica migrations pendentes e sobe a API (Railway injeta PORT)
+CMD ["sh", "-c", "cd apps/api && npx prisma migrate deploy && cd /app && npx tsx apps/api/src/server.ts"]

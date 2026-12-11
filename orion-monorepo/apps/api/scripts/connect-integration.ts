@@ -17,6 +17,7 @@ import { readFileSync, existsSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 import { PrismaClient } from "@prisma/client";
+import { PrismaPg } from "@prisma/adapter-pg";
 
 /** provider → URL pública do MCP server correspondente. */
 const MCP_URLS: Record<string, string> = {
@@ -32,7 +33,7 @@ interface TokenEntry {
   scopes: string[];
 }
 
-const prisma = new PrismaClient();
+const prisma = new PrismaClient({ adapter: new PrismaPg({ connectionString: process.env.DATABASE_URL! }) });
 
 async function main(): Promise<void> {
   const here = dirname(fileURLToPath(import.meta.url));

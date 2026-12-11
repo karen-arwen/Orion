@@ -3,6 +3,7 @@ import type { ChatMessage, UserProfile } from "@orion/types";
 import { env } from "../config/env.js";
 import { prisma } from "../db/prisma.js";
 import { buildSystemPrompt } from "./system-prompt.js";
+import { getTasteSummary } from "../taste/taste.service.js";
 import { memoryService } from "../memory/memory.service.js";
 import { extractAndSaveMemories } from "../memory/memory-extractor.js";
 import { searchRelevantMemories, renderMemoriesForPrompt } from "../memory/long-term.service.js";
@@ -200,6 +201,8 @@ export async function streamChat(input: StreamInput): Promise<void> {
     ? (() => { try { return JSON.parse(behavioralPref.value); } catch { return undefined; } })()
     : undefined;
 
+  const tasteSummary = await getTasteSummary(userId).catch(() => "");
+
   const systemPrompt = buildSystemPrompt({
     profile,
     mode: profile.mode,
@@ -208,6 +211,7 @@ export async function streamChat(input: StreamInput): Promise<void> {
     memoryContext,
     behavioralProfile,
     moduleContext,
+    tasteSummary,
   });
 
   const userMsg: ChatMessage = { role: "user", content: message };

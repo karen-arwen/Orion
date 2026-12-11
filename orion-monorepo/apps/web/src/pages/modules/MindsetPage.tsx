@@ -6,8 +6,8 @@ import { RingGauge } from "../../components/visual/RingGauge.js";
 import { TagPill } from "../../components/visual/TagPill.js";
 import { HoloChart } from "../../components/visual/HoloChart.js";
 
-const PRIMARY = "#7C3AED";
-const ACCENT = "#00D4FF";
+const PRIMARY = "#A8636E";
+const ACCENT = "#D4AF6A";
 
 /* ═══════════════════════════════════════════════════════════════════
    MINDSET — daily state scan + intervencao da IA.
@@ -41,9 +41,9 @@ export function MindsetPage(): JSX.Element {
   };
 
   const inferredState =
-    stress >= 7 ? { label: "ALERTA", color: "#EF4444", icon: "▲" }
-    : energy <= 3 ? { label: "BAIXA ENERGIA", color: "#F59E0B", icon: "▽" }
-    : mood >= 7 ? { label: "FLUXO", color: "#10B981", icon: "✦" }
+    stress >= 7 ? { label: "ALERTA", color: "#C8685C", icon: "▲" }
+    : energy <= 3 ? { label: "BAIXA ENERGIA", color: "#E0A458", icon: "▽" }
+    : mood >= 7 ? { label: "FLUXO", color: "#96B280", icon: "✦" }
     : { label: "ESTAVEL", color: ACCENT, icon: "◇" };
 
   return (
@@ -54,7 +54,7 @@ export function MindsetPage(): JSX.Element {
         <section className="hud-hero">
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: 18, flexWrap: "wrap", gap: 12 }}>
             <div>
-              <span className="hud-label" style={{ color: "rgba(255,255,255,0.4)", fontSize: 8 }}>
+              <span className="hud-label" style={{ color: "rgba(243,233,220,0.4)", fontSize: 8 }}>
                 ESTADO INFERIDO AGORA
               </span>
               <div style={{ display: "flex", alignItems: "center", gap: 10, marginTop: 6 }}>
@@ -62,7 +62,7 @@ export function MindsetPage(): JSX.Element {
                   {inferredState.icon}
                 </span>
                 <strong style={{
-                  fontFamily: "'Share Tech Mono', monospace",
+                  fontFamily: "'Manrope', monospace",
                   fontSize: 22,
                   color: inferredState.color,
                   letterSpacing: "0.12em",
@@ -71,7 +71,7 @@ export function MindsetPage(): JSX.Element {
                   {inferredState.label}
                 </strong>
               </div>
-              <p style={{ fontSize: 12, color: "rgba(255,255,255,0.45)", marginTop: 8, maxWidth: 460, lineHeight: 1.5 }}>
+              <p style={{ fontSize: 12, color: "rgba(243,233,220,0.45)", marginTop: 8, maxWidth: 460, lineHeight: 1.5 }}>
                 Calibrado dos seus sliders abaixo. A IA usa esses sinais junto com agenda e energia recente pra sugerir a melhor intervencao.
               </p>
             </div>
@@ -90,9 +90,9 @@ export function MindsetPage(): JSX.Element {
             gap: 14,
             justifyItems: "center",
           }}>
-            <RingGauge value={mood * 10} centerLabel={String(mood)} topLabel="HUMOR" bottomLabel="0 a 10" color="#10B981" size={120} />
-            <RingGauge value={energy * 10} centerLabel={String(energy)} topLabel="ENERGIA" bottomLabel="0 a 10" color="#F59E0B" size={120} />
-            <RingGauge value={stress * 10} centerLabel={String(stress)} topLabel="STRESS" bottomLabel="0 a 10" color={stress >= 7 ? "#EF4444" : "#EC4899"} size={120} />
+            <RingGauge value={mood * 10} centerLabel={String(mood)} topLabel="HUMOR" bottomLabel="0 a 10" color="#96B280" size={120} />
+            <RingGauge value={energy * 10} centerLabel={String(energy)} topLabel="ENERGIA" bottomLabel="0 a 10" color="#E0A458" size={120} />
+            <RingGauge value={stress * 10} centerLabel={String(stress)} topLabel="STRESS" bottomLabel="0 a 10" color={stress >= 7 ? "#C8685C" : "#C77D8A"} size={120} />
           </div>
         </section>
 
@@ -103,13 +103,13 @@ export function MindsetPage(): JSX.Element {
           </div>
 
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: 14, marginBottom: 16 }}>
-            <SliderRow label="HUMOR" value={mood} setValue={setMood} color="#10B981" />
-            <SliderRow label="ENERGIA" value={energy} setValue={setEnergy} color="#F59E0B" />
-            <SliderRow label="STRESS" value={stress} setValue={setStress} color="#EC4899" />
+            <SliderRow label="HUMOR" value={mood} setValue={setMood} color="#96B280" />
+            <SliderRow label="ENERGIA" value={energy} setValue={setEnergy} color="#E0A458" />
+            <SliderRow label="STRESS" value={stress} setValue={setStress} color="#C77D8A" />
           </div>
 
           <div style={{ marginBottom: 12 }}>
-            <div className="hud-label" style={{ color: "rgba(255,255,255,0.45)", fontSize: 8, marginBottom: 8 }}>
+            <div className="hud-label" style={{ color: "rgba(243,233,220,0.45)", fontSize: 8, marginBottom: 8 }}>
               ATALHOS RAPIDOS
             </div>
             <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
@@ -159,7 +159,7 @@ export function MindsetPage(): JSX.Element {
           <section className="dash-section" style={{ animation: "fadeUp 0.5s ease both" }}>
             <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 14, flexWrap: "wrap", gap: 8 }}>
               <div>
-                <span className="hud-label" style={{ color: "rgba(255,255,255,0.4)", fontSize: 8 }}>
+                <span className="hud-label" style={{ color: "rgba(243,233,220,0.4)", fontSize: 8 }}>
                   PADRAO IDENTIFICADO
                 </span>
                 <div style={{
@@ -169,7 +169,7 @@ export function MindsetPage(): JSX.Element {
                   marginTop: 4,
                 }}>
                   <strong style={{
-                    fontFamily: "'Share Tech Mono', monospace",
+                    fontFamily: "'Manrope', monospace",
                     fontSize: 18,
                     color: PRIMARY,
                     letterSpacing: "0.1em",
@@ -200,7 +200,7 @@ export function MindsetPage(): JSX.Element {
                 step="03"
                 title="PROXIMA ACAO"
                 body={checkin.data.nextAction}
-                color="#10B981"
+                color="#96B280"
                 icon="▷"
               />
             </div>
@@ -229,7 +229,7 @@ function SliderRow({ label, value, setValue, color }: { label: string; value: nu
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", marginBottom: 8 }}>
         <span className="hud-label" style={{ color, fontSize: 9, letterSpacing: "0.22em" }}>{label}</span>
         <strong style={{
-          fontFamily: "'Share Tech Mono', monospace",
+          fontFamily: "'Manrope', monospace",
           fontSize: 18,
           color,
           textShadow: `0 0 6px ${color}AA`,
@@ -247,8 +247,8 @@ function SliderRow({ label, value, setValue, color }: { label: string; value: nu
         style={{ accentColor: color }}
       />
       <div style={{ display: "flex", justifyContent: "space-between", marginTop: 3 }}>
-        <span style={{ fontSize: 8, color: "rgba(255,255,255,0.2)" }}>BAIXO</span>
-        <span style={{ fontSize: 8, color: "rgba(255,255,255,0.2)" }}>ALTO</span>
+        <span style={{ fontSize: 8, color: "rgba(243,233,220,0.2)" }}>BAIXO</span>
+        <span style={{ fontSize: 8, color: "rgba(243,233,220,0.2)" }}>ALTO</span>
       </div>
     </div>
   );
@@ -271,7 +271,7 @@ function InterventionCard({ step, title, body, color, icon }: { step: string; ti
         right: 12,
         fontSize: 36,
         color: `${color}18`,
-        fontFamily: "'Share Tech Mono', monospace",
+        fontFamily: "'Manrope', monospace",
         fontWeight: 700,
         pointerEvents: "none",
       }}>
@@ -285,7 +285,7 @@ function InterventionCard({ step, title, body, color, icon }: { step: string; ti
       </div>
       <p style={{
         fontSize: 12.5,
-        color: "rgba(255,255,255,0.72)",
+        color: "rgba(243,233,220,0.72)",
         lineHeight: 1.6,
         margin: 0,
       }}>

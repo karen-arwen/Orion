@@ -10,14 +10,14 @@ import {
   useUpdateGame,
 } from "../../hooks/modules/useGaming.js";
 
-const PRIMARY = "#7C3AED";
+const PRIMARY = "#A8636E";
 
 const STATUS_META: Record<GameStatus, { label: string; color: string; icon: string }> = {
-  wishlist: { label: "QUER JOGAR", color: "#F59E0B", icon: "◌" },
-  playing: { label: "JOGANDO", color: "#00D4FF", icon: "▷" },
-  finished: { label: "ZEROU", color: "#10B981", icon: "✓" },
-  dropped: { label: "DROPPED", color: "#64748B", icon: "×" },
-  paused: { label: "PAUSADO", color: "#7C3AED", icon: "⏸" },
+  wishlist: { label: "QUER JOGAR", color: "#E0A458", icon: "◌" },
+  playing: { label: "JOGANDO", color: "#D4AF6A", icon: "▷" },
+  finished: { label: "ZEROU", color: "#96B280", icon: "✓" },
+  dropped: { label: "DROPPED", color: "#8C7B6E", icon: "×" },
+  paused: { label: "PAUSADO", color: "#A8636E", icon: "⏸" },
 };
 
 const ALL_STATUSES: GameStatus[] = ["wishlist", "playing", "finished", "dropped", "paused"];
@@ -78,7 +78,7 @@ export function GamingPage(): JSX.Element {
           <StatCard
             label="HORAS"
             value={Math.round(stats.totalHours)}
-            color="#10B981"
+            color="#96B280"
             icon="⌚"
           />
         </div>
@@ -99,9 +99,9 @@ export function GamingPage(): JSX.Element {
             style={{
               padding: "8px 14px",
               fontSize: 10,
-              background: searchOpen ? `${PRIMARY}25` : "rgba(255,255,255,0.04)",
-              border: `1px solid ${searchOpen ? PRIMARY : "rgba(255,255,255,0.1)"}`,
-              color: searchOpen ? PRIMARY : "rgba(255,255,255,0.7)",
+              background: searchOpen ? `${PRIMARY}25` : "rgba(243,233,220,0.04)",
+              border: `1px solid ${searchOpen ? PRIMARY : "rgba(243,233,220,0.1)"}`,
+              color: searchOpen ? PRIMARY : "rgba(243,233,220,0.7)",
               borderRadius: 6,
               cursor: "pointer",
             }}
@@ -116,7 +116,7 @@ export function GamingPage(): JSX.Element {
               active={activeFilter === "all"}
               onClick={() => setActiveFilter("all")}
               count={stats.total}
-              color="rgba(255,255,255,0.5)"
+              color="rgba(243,233,220,0.5)"
             />
             {ALL_STATUSES.map((s) => {
               const meta = STATUS_META[s];
@@ -142,7 +142,7 @@ export function GamingPage(): JSX.Element {
             style={{
               padding: 14,
               marginBottom: 16,
-              background: "rgba(255,255,255,0.02)",
+              background: "rgba(243,233,220,0.02)",
               border: `1px solid ${PRIMARY}30`,
               borderRadius: 10,
             }}
@@ -156,12 +156,12 @@ export function GamingPage(): JSX.Element {
                 style={{
                   flex: 1,
                   padding: "8px 10px",
-                  background: "rgba(255,255,255,0.02)",
-                  border: "1px solid rgba(255,255,255,0.08)",
+                  background: "rgba(243,233,220,0.02)",
+                  border: "1px solid rgba(243,233,220,0.08)",
                   borderRadius: 6,
-                  color: "#fff",
+                  color: "#F3E9DC",
                   fontSize: 13,
-                  fontFamily: "'Rajdhani', sans-serif",
+                  fontFamily: "'Manrope', sans-serif",
                   outline: "none",
                 }}
                 autoFocus
@@ -190,8 +190,8 @@ export function GamingPage(): JSX.Element {
                     key={g.rawgId}
                     style={{
                       padding: 8,
-                      background: "rgba(255,255,255,0.02)",
-                      border: "1px solid rgba(124,58,237,0.2)",
+                      background: "rgba(243,233,220,0.02)",
+                      border: "1px solid rgba(168,99,110,0.2)",
                       borderRadius: 6,
                       display: "flex",
                       gap: 10,
@@ -209,7 +209,7 @@ export function GamingPage(): JSX.Element {
                       <div
                         style={{
                           fontSize: 12,
-                          color: "rgba(255,255,255,0.9)",
+                          color: "rgba(243,233,220,0.9)",
                           fontWeight: 600,
                           overflow: "hidden",
                           textOverflow: "ellipsis",
@@ -218,7 +218,7 @@ export function GamingPage(): JSX.Element {
                       >
                         {g.title}
                         {g.releasedAt && (
-                          <span style={{ color: "rgba(255,255,255,0.4)", fontWeight: 400 }}>
+                          <span style={{ color: "rgba(243,233,220,0.4)", fontWeight: 400 }}>
                             {" "}
                             ({g.releasedAt.slice(0, 4)})
                           </span>
@@ -227,8 +227,8 @@ export function GamingPage(): JSX.Element {
                       <div
                         style={{
                           fontSize: 9,
-                          color: "rgba(255,255,255,0.4)",
-                          fontFamily: "'Share Tech Mono', monospace",
+                          color: "rgba(243,233,220,0.4)",
+                          fontFamily: "'Manrope', monospace",
                         }}
                       >
                         ★{g.rating.toFixed(1)} · {g.platform} · {g.genre}
@@ -269,7 +269,7 @@ export function GamingPage(): JSX.Element {
         {isLoading && (
           <div
             className="hud-label"
-            style={{ color: "rgba(255,255,255,0.4)", padding: 40, textAlign: "center" }}
+            style={{ color: "rgba(243,233,220,0.4)", padding: 40, textAlign: "center" }}
           >
             ◌ carregando shelf…
           </div>
@@ -279,12 +279,12 @@ export function GamingPage(): JSX.Element {
           <div
             style={{
               padding: 30,
-              background: "rgba(255,255,255,0.015)",
-              border: "1px dashed rgba(124,58,237,0.3)",
+              background: "rgba(243,233,220,0.015)",
+              border: "1px dashed rgba(168,99,110,0.3)",
               borderRadius: 10,
               textAlign: "center",
               fontSize: 12,
-              color: "rgba(255,255,255,0.4)",
+              color: "rgba(243,233,220,0.4)",
             }}
           >
             {activeFilter === "all"
@@ -341,7 +341,7 @@ function StatCard({
     <div
       style={{
         padding: 14,
-        background: "rgba(255,255,255,0.02)",
+        background: "rgba(243,233,220,0.02)",
         border: `1px solid ${color}25`,
         borderLeft: `3px solid ${color}`,
         borderRadius: 8,
@@ -351,7 +351,7 @@ function StatCard({
         <span style={{ fontSize: 14, color }}>{icon}</span>
         <span
           className="hud-label"
-          style={{ fontSize: 8, color: "rgba(255,255,255,0.3)", letterSpacing: "0.15em" }}
+          style={{ fontSize: 8, color: "rgba(243,233,220,0.3)", letterSpacing: "0.15em" }}
         >
           {label}
         </span>
@@ -359,7 +359,7 @@ function StatCard({
       <div
         style={{
           fontSize: 26,
-          fontFamily: "'Share Tech Mono', monospace",
+          fontFamily: "'Manrope', monospace",
           color,
           fontWeight: 700,
           textShadow: `0 0 10px ${color}60`,
@@ -391,9 +391,9 @@ function FilterChip({
       style={{
         padding: "5px 11px",
         fontSize: 9,
-        background: active ? `${color}25` : "rgba(255,255,255,0.02)",
-        border: `1px solid ${active ? color : "rgba(255,255,255,0.08)"}`,
-        color: active ? color : "rgba(255,255,255,0.5)",
+        background: active ? `${color}25` : "rgba(243,233,220,0.02)",
+        border: `1px solid ${active ? color : "rgba(243,233,220,0.08)"}`,
+        color: active ? color : "rgba(243,233,220,0.5)",
         borderRadius: 4,
         cursor: "pointer",
         display: "flex",
@@ -406,9 +406,9 @@ function FilterChip({
         style={{
           padding: "1px 5px",
           fontSize: 9,
-          background: active ? `${color}40` : "rgba(255,255,255,0.05)",
+          background: active ? `${color}40` : "rgba(243,233,220,0.05)",
           borderRadius: 3,
-          color: active ? color : "rgba(255,255,255,0.4)",
+          color: active ? color : "rgba(243,233,220,0.4)",
         }}
       >
         {count}
@@ -432,7 +432,7 @@ function GameCard({ game, onChangeStatus, onUpdateRating, onUpdateHours, onDelet
   return (
     <div
       style={{
-        background: "rgba(255,255,255,0.02)",
+        background: "rgba(243,233,220,0.02)",
         border: `1px solid ${statusMeta.color}30`,
         borderRadius: 10,
         overflow: "hidden",
@@ -447,8 +447,8 @@ function GameCard({ game, onChangeStatus, onUpdateRating, onUpdateHours, onDelet
           width: "100%",
           height: 120,
           background: game.coverUrl
-            ? `linear-gradient(180deg, transparent 0%, rgba(3,5,9,0.85) 100%), url(${game.coverUrl}) center/cover`
-            : `linear-gradient(135deg, ${statusMeta.color}25, rgba(255,255,255,0.02))`,
+            ? `linear-gradient(180deg, transparent 0%, rgba(27,19,16,0.85) 100%), url(${game.coverUrl}) center/cover`
+            : `linear-gradient(135deg, ${statusMeta.color}25, rgba(243,233,220,0.02))`,
           position: "relative",
         }}
       >
@@ -463,7 +463,7 @@ function GameCard({ game, onChangeStatus, onUpdateRating, onUpdateHours, onDelet
             fontSize: 8,
             background: `${statusMeta.color}40`,
             border: `1px solid ${statusMeta.color}`,
-            color: "#fff",
+            color: "#F3E9DC",
             borderRadius: 3,
             backdropFilter: "blur(8px)",
             textShadow: `0 0 6px ${statusMeta.color}`,
@@ -495,7 +495,7 @@ function GameCard({ game, onChangeStatus, onUpdateRating, onUpdateHours, onDelet
           style={{
             fontSize: 14,
             fontWeight: 600,
-            color: "rgba(255,255,255,0.95)",
+            color: "rgba(243,233,220,0.95)",
             marginBottom: 4,
             lineHeight: 1.3,
             overflow: "hidden",
@@ -510,8 +510,8 @@ function GameCard({ game, onChangeStatus, onUpdateRating, onUpdateHours, onDelet
         <div
           style={{
             fontSize: 9,
-            color: "rgba(255,255,255,0.35)",
-            fontFamily: "'Share Tech Mono', monospace",
+            color: "rgba(243,233,220,0.35)",
+            fontFamily: "'Manrope', monospace",
             marginBottom: 10,
           }}
         >
@@ -528,7 +528,7 @@ function GameCard({ game, onChangeStatus, onUpdateRating, onUpdateHours, onDelet
               style={{
                 background: "transparent",
                 border: "none",
-                color: (game.rating ?? 0) >= n ? "#F59E0B" : "rgba(255,255,255,0.15)",
+                color: (game.rating ?? 0) >= n ? "#E0A458" : "rgba(243,233,220,0.15)",
                 fontSize: 14,
                 cursor: "pointer",
                 padding: 0,
@@ -544,8 +544,8 @@ function GameCard({ game, onChangeStatus, onUpdateRating, onUpdateHours, onDelet
           <div
             style={{
               fontSize: 10,
-              color: "rgba(255,255,255,0.5)",
-              fontFamily: "'Share Tech Mono', monospace",
+              color: "rgba(243,233,220,0.5)",
+              fontFamily: "'Manrope', monospace",
               marginBottom: 8,
             }}
           >
@@ -561,18 +561,18 @@ function GameCard({ game, onChangeStatus, onUpdateRating, onUpdateHours, onDelet
             style={{
               flex: 1,
               padding: "5px 7px",
-              background: "rgba(255,255,255,0.04)",
+              background: "rgba(243,233,220,0.04)",
               border: `1px solid ${statusMeta.color}40`,
               borderRadius: 4,
               color: statusMeta.color,
               fontSize: 9,
-              fontFamily: "'Share Tech Mono', monospace",
+              fontFamily: "'Manrope', monospace",
               outline: "none",
               cursor: "pointer",
             }}
           >
             {ALL_STATUSES.map((s) => (
-              <option key={s} value={s} style={{ background: "#0A0F1A", color: "#fff" }}>
+              <option key={s} value={s} style={{ background: "#241A15", color: "#F3E9DC" }}>
                 {STATUS_META[s].label}
               </option>
             ))}
@@ -583,8 +583,8 @@ function GameCard({ game, onChangeStatus, onUpdateRating, onUpdateHours, onDelet
               padding: "5px 8px",
               fontSize: 10,
               background: "transparent",
-              border: "1px solid rgba(255,255,255,0.1)",
-              color: "rgba(255,255,255,0.5)",
+              border: "1px solid rgba(243,233,220,0.1)",
+              color: "rgba(243,233,220,0.5)",
               borderRadius: 4,
               cursor: "pointer",
             }}
@@ -598,8 +598,8 @@ function GameCard({ game, onChangeStatus, onUpdateRating, onUpdateHours, onDelet
               padding: "5px 7px",
               fontSize: 10,
               background: "transparent",
-              border: "1px solid rgba(239,68,68,0.25)",
-              color: "rgba(239,68,68,0.6)",
+              border: "1px solid rgba(200,104,92,0.25)",
+              color: "rgba(200,104,92,0.6)",
               borderRadius: 4,
               cursor: "pointer",
             }}
@@ -614,13 +614,13 @@ function GameCard({ game, onChangeStatus, onUpdateRating, onUpdateHours, onDelet
               marginTop: 8,
               padding: 8,
               background: "rgba(0,0,0,0.25)",
-              border: "1px solid rgba(255,255,255,0.05)",
+              border: "1px solid rgba(243,233,220,0.05)",
               borderRadius: 4,
             }}
           >
             <label
               className="hud-label"
-              style={{ fontSize: 8, color: "rgba(255,255,255,0.3)", display: "block", marginBottom: 3 }}
+              style={{ fontSize: 8, color: "rgba(243,233,220,0.3)", display: "block", marginBottom: 3 }}
             >
               HORAS JOGADAS
             </label>
@@ -633,12 +633,12 @@ function GameCard({ game, onChangeStatus, onUpdateRating, onUpdateHours, onDelet
               style={{
                 width: "100%",
                 padding: "4px 6px",
-                background: "rgba(255,255,255,0.04)",
-                border: "1px solid rgba(255,255,255,0.1)",
+                background: "rgba(243,233,220,0.04)",
+                border: "1px solid rgba(243,233,220,0.1)",
                 borderRadius: 3,
-                color: "#fff",
+                color: "#F3E9DC",
                 fontSize: 11,
-                fontFamily: "'Share Tech Mono', monospace",
+                fontFamily: "'Manrope', monospace",
                 outline: "none",
               }}
             />

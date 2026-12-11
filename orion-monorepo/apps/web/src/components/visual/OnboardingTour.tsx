@@ -2,7 +2,7 @@ import { useState, useEffect, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 
 /* ═══════════════════════════════════════════════════════════════════
-   ONBOARDING TOUR — tooltips guiados que ensinam o ORION ao vivo.
+   ONBOARDING TOUR — tooltips guiados que ensinam o NEXUS ao vivo.
 
    Aparece 1x apos o primeiro login (pos-onboarding).
    Cada step aponta pra um elemento do DOM via CSS selector.
@@ -22,19 +22,19 @@ const TOUR_STEPS: TourStep[] = [
   {
     selector: ".orion-topbar",
     title: "Barra de comando",
-    description: "Seu HUD principal. Mostra hora, modo do ORION, integrações conectadas e atalhos. Clique no relogio pra abrir o Command Palette (Ctrl+K).",
+    description: "Seu HUD principal. Mostra hora, modo do NEXUS, integrações conectadas e atalhos. Clique no relogio pra abrir o Command Palette (Ctrl+K).",
     position: "bottom",
   },
   {
     selector: ".orion-sidebar",
     title: "Modulos",
-    description: "24 modulos organizados por categoria. Cada um e uma area da sua vida que o ORION gerencia. Clique pra abrir a pagina dedicada.",
+    description: "24 modulos organizados por categoria. Cada um e uma area da sua vida que o NEXUS gerencia. Clique pra abrir a pagina dedicada.",
     position: "right",
   },
   {
     selector: ".orion-center-panel",
     title: "Nexus Chat",
-    description: "Seu canal direto com o ORION. Pode pedir qualquer coisa: 'analisa meus habitos', 'planeja uma viagem', 'responde esse email'. Ele usa ferramentas reais.",
+    description: "Seu canal direto com o NEXUS. Pode pedir qualquer coisa: 'analisa meus habitos', 'planeja uma viagem', 'responde esse email'. Ele usa ferramentas reais.",
     position: "top",
     action: "Testar agora",
     actionCmd: "Me apresente suas capacidades em 3 frases.",
@@ -42,13 +42,13 @@ const TOUR_STEPS: TourStep[] = [
   {
     selector: ".orion-tabs",
     title: "Abas do painel",
-    description: "NEXUS CHAT pra conversar, PAINEL pra ver seu dashboard com momentum score e calendario, AUTOMACOES pra ver o que o ORION faz sozinho.",
+    description: "NEXUS CHAT pra conversar, PAINEL pra ver seu dashboard com momentum score e calendario, AUTOMACOES pra ver o que o NEXUS faz sozinho.",
     position: "bottom",
   },
   {
     selector: ".orion-right-rail",
     title: "Status e alertas",
-    description: "Alertas proativos, decisoes pendentes e status das integrações. O ORION te avisa aqui quando detecta algo importante.",
+    description: "Alertas proativos, decisoes pendentes e status das integrações. O NEXUS te avisa aqui quando detecta algo importante.",
     position: "left",
   },
 ];
@@ -173,7 +173,7 @@ export function OnboardingTour({ color, onComplete, onSendToChat }: Props): JSX.
           {/* Step counter */}
           <div style={{
             fontSize: 9,
-            fontFamily: "'Share Tech Mono', monospace",
+            fontFamily: "'Manrope', monospace",
             color: `${color}88`,
             letterSpacing: "0.1em",
             marginBottom: 8,
@@ -185,8 +185,8 @@ export function OnboardingTour({ color, onComplete, onSendToChat }: Props): JSX.
           <div style={{
             fontSize: 15,
             fontWeight: 600,
-            fontFamily: "'Rajdhani', sans-serif",
-            color: "rgba(255,255,255,0.9)",
+            fontFamily: "'Manrope', sans-serif",
+            color: "rgba(243,233,220,0.9)",
             marginBottom: 6,
           }}>
             {currentStep.title}
@@ -195,9 +195,9 @@ export function OnboardingTour({ color, onComplete, onSendToChat }: Props): JSX.
           {/* Description */}
           <div style={{
             fontSize: 12,
-            color: "rgba(255,255,255,0.55)",
+            color: "rgba(243,233,220,0.55)",
             lineHeight: 1.6,
-            fontFamily: "'Share Tech Mono', monospace",
+            fontFamily: "'Manrope', monospace",
             marginBottom: 14,
           }}>
             {currentStep.description}
@@ -214,7 +214,7 @@ export function OnboardingTour({ color, onComplete, onSendToChat }: Props): JSX.
                 style={{
                   padding: "6px 14px",
                   fontSize: 10,
-                  fontFamily: "'Share Tech Mono', monospace",
+                  fontFamily: "'Manrope', monospace",
                   background: `${color}18`,
                   border: `1px solid ${color}40`,
                   color,
@@ -231,10 +231,10 @@ export function OnboardingTour({ color, onComplete, onSendToChat }: Props): JSX.
               style={{
                 padding: "6px 14px",
                 fontSize: 10,
-                fontFamily: "'Share Tech Mono', monospace",
-                background: "rgba(255,255,255,0.04)",
-                border: "1px solid rgba(255,255,255,0.12)",
-                color: "rgba(255,255,255,0.6)",
+                fontFamily: "'Manrope', monospace",
+                background: "rgba(243,233,220,0.04)",
+                border: "1px solid rgba(243,233,220,0.12)",
+                color: "rgba(243,233,220,0.6)",
                 borderRadius: 6,
                 cursor: "pointer",
                 letterSpacing: "0.06em",
@@ -248,10 +248,10 @@ export function OnboardingTour({ color, onComplete, onSendToChat }: Props): JSX.
                 marginLeft: "auto",
                 background: "none",
                 border: "none",
-                color: "rgba(255,255,255,0.2)",
+                color: "rgba(243,233,220,0.2)",
                 fontSize: 10,
                 cursor: "pointer",
-                fontFamily: "'Share Tech Mono', monospace",
+                fontFamily: "'Manrope', monospace",
               }}
             >
               PULAR

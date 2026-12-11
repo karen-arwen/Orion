@@ -4,15 +4,15 @@ import { useTimeline, useTimelineStats, useCreateTimelineEvent, useDeleteTimelin
 import { ModuleSkeleton } from "../components/visual/HudSkeleton.js";
 
 const TYPE_CONFIG: Record<string, { icon: string; color: string; label: string }> = {
-  milestone: { icon: "◆", color: "#F59E0B", label: "Marco" },
-  decision: { icon: "⬡", color: "#8B5CF6", label: "Decisão" },
-  achievement: { icon: "★", color: "#10B981", label: "Conquista" },
-  event: { icon: "◫", color: "#00D4FF", label: "Evento" },
-  memory: { icon: "◉", color: "#EC4899", label: "Memória" },
-  health: { icon: "♥", color: "#EF4444", label: "Saúde" },
-  career: { icon: "▲", color: "#6366F1", label: "Carreira" },
-  finance: { icon: "◇", color: "#14B8A6", label: "Finanças" },
-  social: { icon: "◎", color: "#F97316", label: "Social" },
+  milestone: { icon: "◆", color: "#E0A458", label: "Marco" },
+  decision: { icon: "⬡", color: "#B07A84", label: "Decisão" },
+  achievement: { icon: "★", color: "#96B280", label: "Conquista" },
+  event: { icon: "◫", color: "#D4AF6A", label: "Evento" },
+  memory: { icon: "◉", color: "#C77D8A", label: "Memória" },
+  health: { icon: "♥", color: "#C8685C", label: "Saúde" },
+  career: { icon: "▲", color: "#9C7B5B", label: "Carreira" },
+  finance: { icon: "◇", color: "#8FA68A", label: "Finanças" },
+  social: { icon: "◎", color: "#D08A55", label: "Social" },
   travel: { icon: "✈", color: "#0EA5E9", label: "Viagem" },
   learning: { icon: "◈", color: "#A855F7", label: "Aprendizado" },
 };
@@ -59,10 +59,10 @@ export function TimelinePage(): JSX.Element {
       {/* Header */}
       <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 20 }}>
         <div>
-          <h1 style={{ fontSize: 20, fontFamily: "'Rajdhani', sans-serif", fontWeight: 600, color: "#00D4FF", margin: 0, letterSpacing: "0.05em" }}>
+          <h1 style={{ fontSize: 20, fontFamily: "'Manrope', sans-serif", fontWeight: 600, color: "#D4AF6A", margin: 0, letterSpacing: "0.05em" }}>
             ◈ LIFE TIMELINE
           </h1>
-          <p style={{ fontSize: 12, color: "rgba(255,255,255,0.4)", margin: "4px 0 0", fontFamily: "'Share Tech Mono', monospace" }}>
+          <p style={{ fontSize: 12, color: "rgba(243,233,220,0.4)", margin: "4px 0 0", fontFamily: "'Manrope', monospace" }}>
             {data?.total ?? 0} momentos registrados
           </p>
         </div>
@@ -70,12 +70,12 @@ export function TimelinePage(): JSX.Element {
           onClick={() => setShowAdd(!showAdd)}
           style={{
             padding: "8px 16px",
-            background: showAdd ? "rgba(255,68,68,0.15)" : "rgba(0, 212, 255, 0.15)",
-            border: `1px solid ${showAdd ? "rgba(255,68,68,0.3)" : "rgba(0, 212, 255, 0.3)"}`,
+            background: showAdd ? "rgba(200,104,92,0.15)" : "rgba(212,175,106, 0.15)",
+            border: `1px solid ${showAdd ? "rgba(200,104,92,0.3)" : "rgba(212,175,106, 0.3)"}`,
             borderRadius: 8,
-            color: showAdd ? "#FF6B6B" : "#00D4FF",
+            color: showAdd ? "#D88A7E" : "#D4AF6A",
             fontSize: 12,
-            fontFamily: "'Share Tech Mono', monospace",
+            fontFamily: "'Manrope', monospace",
             cursor: "pointer",
             letterSpacing: "0.05em",
           }}
@@ -94,10 +94,10 @@ export function TimelinePage(): JSX.Element {
             style={{
               overflow: "hidden",
               marginBottom: 20,
-              border: "1px solid rgba(0, 212, 255, 0.15)",
+              border: "1px solid rgba(212,175,106, 0.15)",
               borderRadius: 12,
               padding: 20,
-              background: "rgba(0, 212, 255, 0.03)",
+              background: "rgba(212,175,106, 0.03)",
             }}
           >
             <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12, marginBottom: 12 }}>
@@ -133,12 +133,12 @@ export function TimelinePage(): JSX.Element {
             />
             <button onClick={handleCreate} disabled={!newEvent.title.trim()} style={{
               padding: "8px 20px",
-              background: "rgba(0, 212, 255, 0.2)",
-              border: "1px solid rgba(0, 212, 255, 0.4)",
+              background: "rgba(212,175,106, 0.2)",
+              border: "1px solid rgba(212,175,106, 0.4)",
               borderRadius: 8,
-              color: "#00D4FF",
+              color: "#D4AF6A",
               fontSize: 12,
-              fontFamily: "'Share Tech Mono', monospace",
+              fontFamily: "'Manrope', monospace",
               cursor: newEvent.title.trim() ? "pointer" : "not-allowed",
               opacity: newEvent.title.trim() ? 1 : 0.4,
             }}>
@@ -165,8 +165,8 @@ export function TimelinePage(): JSX.Element {
               onClick={() => setTypeFilter(typeFilter === key ? undefined : key)}
               style={{
                 ...pillStyle(typeFilter === key),
-                color: typeFilter === key ? cfg.color : "rgba(255,255,255,0.35)",
-                borderColor: typeFilter === key ? cfg.color + "60" : "rgba(255,255,255,0.06)",
+                color: typeFilter === key ? cfg.color : "rgba(243,233,220,0.35)",
+                borderColor: typeFilter === key ? cfg.color + "60" : "rgba(243,233,220,0.06)",
                 background: typeFilter === key ? cfg.color + "15" : "transparent",
               }}
             >
@@ -178,7 +178,7 @@ export function TimelinePage(): JSX.Element {
 
       {/* Timeline */}
       {items.length === 0 ? (
-        <div style={{ textAlign: "center", padding: "60px 0", color: "rgba(255,255,255,0.2)", fontFamily: "'Share Tech Mono', monospace" }}>
+        <div style={{ textAlign: "center", padding: "60px 0", color: "rgba(243,233,220,0.2)", fontFamily: "'Manrope', monospace" }}>
           <div style={{ fontSize: 40, marginBottom: 16, opacity: 0.2 }}>◈</div>
           Sua timeline está vazia — registre seu primeiro momento
         </div>
@@ -191,7 +191,7 @@ export function TimelinePage(): JSX.Element {
             top: 0,
             bottom: 0,
             width: 1,
-            background: "linear-gradient(180deg, rgba(0,212,255,0.3) 0%, rgba(0,212,255,0.05) 100%)",
+            background: "linear-gradient(180deg, rgba(212,175,106,0.3) 0%, rgba(212,175,106,0.05) 100%)",
           }} />
 
           {Array.from(grouped.entries()).map(([monthKey, monthItems]) => {
@@ -213,21 +213,21 @@ export function TimelinePage(): JSX.Element {
                     width: 22,
                     height: 22,
                     borderRadius: "50%",
-                    background: "rgba(0, 212, 255, 0.15)",
-                    border: "1px solid rgba(0, 212, 255, 0.3)",
+                    background: "rgba(212,175,106, 0.15)",
+                    border: "1px solid rgba(212,175,106, 0.3)",
                     display: "flex",
                     alignItems: "center",
                     justifyContent: "center",
                     fontSize: 8,
-                    color: "#00D4FF",
+                    color: "#D4AF6A",
                   }}>
                     ◈
                   </div>
                   <span style={{
                     fontSize: 13,
-                    fontFamily: "'Rajdhani', sans-serif",
+                    fontFamily: "'Manrope', sans-serif",
                     fontWeight: 600,
-                    color: "#00D4FF",
+                    color: "#D4AF6A",
                     textTransform: "capitalize",
                     letterSpacing: "0.05em",
                   }}>
@@ -277,13 +277,13 @@ export function TimelinePage(): JSX.Element {
                       <div style={{
                         flex: 1,
                         padding: "10px 14px",
-                        background: "rgba(0, 212, 255, 0.02)",
-                        border: "1px solid rgba(255,255,255,0.05)",
+                        background: "rgba(212,175,106, 0.02)",
+                        border: "1px solid rgba(243,233,220,0.05)",
                         borderRadius: 10,
                         borderLeft: `2px solid ${cfg.color}40`,
                       }}>
                         <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 2 }}>
-                          <span style={{ fontSize: 13, fontWeight: 500, color: "#fff", fontFamily: "'Rajdhani', sans-serif" }}>
+                          <span style={{ fontSize: 13, fontWeight: 500, color: "#F3E9DC", fontFamily: "'Manrope', sans-serif" }}>
                             {item.title as string}
                           </span>
                           <span style={{
@@ -292,18 +292,18 @@ export function TimelinePage(): JSX.Element {
                             background: cfg.color + "15",
                             color: cfg.color,
                             borderRadius: 4,
-                            fontFamily: "'Share Tech Mono', monospace",
+                            fontFamily: "'Manrope', monospace",
                           }}>
                             {cfg.label}
                           </span>
                         </div>
                         {Boolean(item.detail) && (
-                          <div style={{ fontSize: 12, color: "rgba(255,255,255,0.4)", marginBottom: 4, lineHeight: 1.5 }}>
+                          <div style={{ fontSize: 12, color: "rgba(243,233,220,0.4)", marginBottom: 4, lineHeight: 1.5 }}>
                             {item.detail as string}
                           </div>
                         )}
                         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
-                          <span style={{ fontSize: 10, color: "rgba(255,255,255,0.2)", fontFamily: "'Share Tech Mono', monospace" }}>
+                          <span style={{ fontSize: 10, color: "rgba(243,233,220,0.2)", fontFamily: "'Manrope', monospace" }}>
                             {d.toLocaleDateString("pt-BR", { day: "2-digit", month: "short", year: "numeric" })}
                             {Boolean(item.module) && ` · ${item.module}`}
                           </span>
@@ -312,7 +312,7 @@ export function TimelinePage(): JSX.Element {
                             style={{
                               background: "none",
                               border: "none",
-                              color: "rgba(255,255,255,0.15)",
+                              color: "rgba(243,233,220,0.15)",
                               fontSize: 10,
                               cursor: "pointer",
                               padding: "2px 6px",
@@ -338,23 +338,23 @@ const inputStyle: React.CSSProperties = {
   width: "100%",
   padding: "10px 14px",
   background: "rgba(0, 0, 0, 0.3)",
-  border: "1px solid rgba(0, 212, 255, 0.1)",
+  border: "1px solid rgba(212,175,106, 0.1)",
   borderRadius: 8,
-  color: "#fff",
+  color: "#F3E9DC",
   fontSize: 13,
-  fontFamily: "'Share Tech Mono', monospace",
+  fontFamily: "'Manrope', monospace",
   outline: "none",
 };
 
 function pillStyle(active: boolean): React.CSSProperties {
   return {
     padding: "4px 12px",
-    background: active ? "rgba(0, 212, 255, 0.12)" : "transparent",
-    border: `1px solid ${active ? "rgba(0, 212, 255, 0.3)" : "rgba(255,255,255,0.06)"}`,
+    background: active ? "rgba(212,175,106, 0.12)" : "transparent",
+    border: `1px solid ${active ? "rgba(212,175,106, 0.3)" : "rgba(243,233,220,0.06)"}`,
     borderRadius: 20,
-    color: active ? "#00D4FF" : "rgba(255,255,255,0.35)",
+    color: active ? "#D4AF6A" : "rgba(243,233,220,0.35)",
     fontSize: 11,
-    fontFamily: "'Share Tech Mono', monospace",
+    fontFamily: "'Manrope', monospace",
     cursor: "pointer",
     letterSpacing: "0.03em",
     display: "flex",

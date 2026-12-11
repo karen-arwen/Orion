@@ -7,9 +7,9 @@ import {
   useAgendaFocusSuggestion,
 } from "../../hooks/modules/useAgenda.js";
 
-const PRIMARY = "#10B981";
-const ACCENT = "#00D4FF";
-const WARN = "#F59E0B";
+const PRIMARY = "#96B280";
+const ACCENT = "#D4AF6A";
+const WARN = "#E0A458";
 
 function timeOnly(iso: string): string {
   if (!iso) return "";
@@ -44,7 +44,7 @@ export function AgendaPage(): JSX.Element {
         {/* ── Hero metrics ── */}
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(160px, 1fr))", gap: 10, marginBottom: 20 }}>
           <MetricCard label="HOJE" value={`${todayEvents.length} eventos`} color={PRIMARY} />
-          <MetricCard label="CONFLITOS" value={conflicts > 0 ? `${conflicts} detectados` : "Nenhum"} color={conflicts > 0 ? "#EF4444" : PRIMARY} />
+          <MetricCard label="CONFLITOS" value={conflicts > 0 ? `${conflicts} detectados` : "Nenhum"} color={conflicts > 0 ? "#C8685C" : PRIMARY} />
           <MetricCard label="PROXIMO" value={nextEvent ? `${nextEvent.summary.slice(0, 20)} em ${minutesUntilNext}min` : "Livre"} color={ACCENT} />
           <MetricCard label="FOCO" value={showFocus && focus ? "Sugestao ativa" : "Pedir sugestao"} color={WARN} onClick={() => setShowFocus(true)} />
         </div>
@@ -63,9 +63,9 @@ export function AgendaPage(): JSX.Element {
             </div>
             <div style={{
               whiteSpace: "pre-wrap",
-              fontFamily: "'Rajdhani', sans-serif",
+              fontFamily: "'Manrope', sans-serif",
               fontSize: 13,
-              color: "rgba(255,255,255,0.85)",
+              color: "rgba(243,233,220,0.85)",
               lineHeight: 1.7,
             }}>
               {focusLoading ? "Calculando melhor horario..." : focus?.suggestion ?? "—"}
@@ -76,7 +76,7 @@ export function AgendaPage(): JSX.Element {
                   onClick={() => {
                     // Copy suggestion to clipboard and notify
                     navigator.clipboard.writeText(focus.suggestion).catch(() => {});
-                    alert("Sugestao copiada! Cole no chat principal para o ORION aplicar.");
+                    alert("Sugestao copiada! Cole no chat principal para o NEXUS aplicar.");
                   }}
                   className="orion-command"
                   style={{ color: WARN, borderColor: `${WARN}55`, background: `${WARN}14`, fontSize: 10 }}
@@ -86,7 +86,7 @@ export function AgendaPage(): JSX.Element {
                 <button
                   onClick={() => setShowFocus(false)}
                   className="orion-command"
-                  style={{ color: "rgba(255,255,255,0.4)", borderColor: "rgba(255,255,255,0.1)", background: "transparent", fontSize: 10 }}
+                  style={{ color: "rgba(243,233,220,0.4)", borderColor: "rgba(243,233,220,0.1)", background: "transparent", fontSize: 10 }}
                 >
                   FECHAR
                 </button>
@@ -101,7 +101,7 @@ export function AgendaPage(): JSX.Element {
             TIMELINE DE HOJE · {new Date().toLocaleDateString("pt-BR", { weekday: "long", day: "numeric", month: "long" })}
           </div>
           {todayEvents.length === 0 ? (
-            <div style={{ padding: "30px 0", textAlign: "center", color: "rgba(255,255,255,0.2)", fontSize: 12 }}>
+            <div style={{ padding: "30px 0", textAlign: "center", color: "rgba(243,233,220,0.2)", fontSize: 12 }}>
               Nenhum evento hoje. Dia livre para foco profundo.
             </div>
           ) : (
@@ -113,21 +113,21 @@ export function AgendaPage(): JSX.Element {
                 return (
                   <div key={e.id} style={{
                     display: "flex", gap: 12, padding: "10px 14px",
-                    background: isCurrent ? `${PRIMARY}12` : "rgba(255,255,255,0.02)",
-                    border: `1px solid ${isCurrent ? `${PRIMARY}40` : "rgba(255,255,255,0.05)"}`,
-                    borderLeft: `3px solid ${isCurrent ? PRIMARY : isPast ? "rgba(255,255,255,0.1)" : ACCENT}`,
+                    background: isCurrent ? `${PRIMARY}12` : "rgba(243,233,220,0.02)",
+                    border: `1px solid ${isCurrent ? `${PRIMARY}40` : "rgba(243,233,220,0.05)"}`,
+                    borderLeft: `3px solid ${isCurrent ? PRIMARY : isPast ? "rgba(243,233,220,0.1)" : ACCENT}`,
                     borderRadius: 8,
                     opacity: isPast && !isCurrent ? 0.5 : 1,
                   }}>
-                    <div style={{ minWidth: 55, fontFamily: "'Share Tech Mono', monospace", fontSize: 11, color: isCurrent ? PRIMARY : ACCENT }}>
+                    <div style={{ minWidth: 55, fontFamily: "'Manrope', monospace", fontSize: 11, color: isCurrent ? PRIMARY : ACCENT }}>
                       {timeOnly(e.start)}
                     </div>
                     <div style={{ flex: 1 }}>
-                      <div style={{ fontSize: 13, color: "rgba(255,255,255,0.9)", fontWeight: 600 }}>
+                      <div style={{ fontSize: 13, color: "rgba(243,233,220,0.9)", fontWeight: 600 }}>
                         {e.summary}
                       </div>
                       {e.location && (
-                        <div style={{ fontSize: 10, color: "rgba(255,255,255,0.3)", marginTop: 2 }}>
+                        <div style={{ fontSize: 10, color: "rgba(243,233,220,0.3)", marginTop: 2 }}>
                           {e.location}
                         </div>
                       )}
@@ -144,15 +144,15 @@ export function AgendaPage(): JSX.Element {
 
         {/* ── Weekly grid ── */}
         {isLoading && (
-          <div className="hud-label" style={{ color: "rgba(255,255,255,0.4)", padding: 40, textAlign: "center" }}>
+          <div className="hud-label" style={{ color: "rgba(243,233,220,0.4)", padding: 40, textAlign: "center" }}>
             Carregando agenda da semana...
           </div>
         )}
         {error && (
           <div style={{
-            padding: 16, background: "rgba(239,68,68,0.08)",
-            border: "1px solid rgba(239,68,68,0.3)", borderRadius: 8,
-            color: "#EF4444", fontSize: 12,
+            padding: 16, background: "rgba(200,104,92,0.08)",
+            border: "1px solid rgba(200,104,92,0.3)", borderRadius: 8,
+            color: "#C8685C", fontSize: 12,
           }}>
             Conecte o Google Calendar em Integracoes para ver sua agenda.
           </div>
@@ -174,22 +174,22 @@ export function AgendaPage(): JSX.Element {
                 return (
                   <div key={day.date} style={{
                     padding: 10,
-                    background: dayIsToday ? `${PRIMARY}08` : "rgba(255,255,255,0.015)",
-                    border: `1px solid ${dayIsToday ? `${PRIMARY}40` : "rgba(255,255,255,0.04)"}`,
+                    background: dayIsToday ? `${PRIMARY}08` : "rgba(243,233,220,0.015)",
+                    border: `1px solid ${dayIsToday ? `${PRIMARY}40` : "rgba(243,233,220,0.04)"}`,
                     borderRadius: 8, minHeight: 140,
                   }}>
-                    <div className="hud-label" style={{ fontSize: 8, color: dayIsToday ? PRIMARY : "rgba(255,255,255,0.3)" }}>
+                    <div className="hud-label" style={{ fontSize: 8, color: dayIsToday ? PRIMARY : "rgba(243,233,220,0.3)" }}>
                       {day.weekday.slice(0, 3).toUpperCase()}
                     </div>
                     <div style={{
-                      fontSize: 16, fontFamily: "'Share Tech Mono', monospace",
-                      color: dayIsToday ? PRIMARY : "rgba(255,255,255,0.5)",
+                      fontSize: 16, fontFamily: "'Manrope', monospace",
+                      color: dayIsToday ? PRIMARY : "rgba(243,233,220,0.5)",
                       marginBottom: 8, textShadow: dayIsToday ? `0 0 8px ${PRIMARY}55` : "none",
                     }}>
                       {day.date.slice(8, 10)}
                     </div>
                     {day.events.length === 0 && (
-                      <div style={{ fontSize: 9, color: "rgba(255,255,255,0.12)" }}>—</div>
+                      <div style={{ fontSize: 9, color: "rgba(243,233,220,0.12)" }}>—</div>
                     )}
                     {day.events.slice(0, 4).map((e) => (
                       <div key={e.id} style={{
@@ -197,16 +197,16 @@ export function AgendaPage(): JSX.Element {
                         background: `${PRIMARY}08`, borderRadius: 3,
                         borderLeft: `2px solid ${PRIMARY}55`,
                       }}>
-                        <div style={{ fontSize: 8, color: PRIMARY, fontFamily: "'Share Tech Mono', monospace" }}>
+                        <div style={{ fontSize: 8, color: PRIMARY, fontFamily: "'Manrope', monospace" }}>
                           {timeOnly(e.start)}
                         </div>
-                        <div style={{ fontSize: 9, color: "rgba(255,255,255,0.7)", lineHeight: 1.2 }}>
+                        <div style={{ fontSize: 9, color: "rgba(243,233,220,0.7)", lineHeight: 1.2 }}>
                           {e.summary.length > 18 ? e.summary.slice(0, 18) + "..." : e.summary}
                         </div>
                       </div>
                     ))}
                     {day.events.length > 4 && (
-                      <div style={{ fontSize: 8, color: "rgba(255,255,255,0.2)", marginTop: 2 }}>
+                      <div style={{ fontSize: 8, color: "rgba(243,233,220,0.2)", marginTop: 2 }}>
                         +{day.events.length - 4} mais
                       </div>
                     )}
@@ -239,7 +239,7 @@ function MetricCard({ label, value, color, onClick }: { label: string; value: st
       cursor: onClick ? "pointer" : "default",
     }}>
       <div className="hud-label" style={{ fontSize: 8, color: `${color}99`, marginBottom: 4 }}>{label}</div>
-      <div style={{ fontSize: 12, color: "rgba(255,255,255,0.8)", fontFamily: "'Rajdhani', sans-serif" }}>{value}</div>
+      <div style={{ fontSize: 12, color: "rgba(243,233,220,0.8)", fontFamily: "'Manrope', sans-serif" }}>{value}</div>
     </div>
   );
 }

@@ -6,10 +6,10 @@ import { useLanguagePractice } from "../../hooks/modules/useLanguage.js";
 import { TagPill } from "../../components/visual/TagPill.js";
 import { RingGauge } from "../../components/visual/RingGauge.js";
 
-const PRIMARY = "#10B981";
-const ACCENT = "#00D4FF";
-const WARN = "#F59E0B";
-const PURPLE = "#7C3AED";
+const PRIMARY = "#96B280";
+const ACCENT = "#D4AF6A";
+const WARN = "#E0A458";
+const PURPLE = "#A8636E";
 
 /* ═══════════════════════════════════════════════════════════════════
    LANGUAGE — pratica de idioma com IA + feedback estruturado.
@@ -30,7 +30,7 @@ const MODE_OPTIONS: Array<{ value: LanguageMode; label: string; icon: string; co
   { value: "entrevista", label: "ENTREVISTA", icon: "▲", color: WARN },
   { value: "viagem", label: "VIAGEM", icon: "◁", color: ACCENT },
   { value: "gramatica", label: "GRAMATICA", icon: "◉", color: PURPLE },
-  { value: "pronuncia", label: "PRONUNCIA", icon: "◎", color: "#EC4899" },
+  { value: "pronuncia", label: "PRONUNCIA", icon: "◎", color: "#C77D8A" },
 ];
 
 const LANGUAGE_PRESETS = ["English", "Espanol", "Italiano", "Frances", "Alemao", "Japones", "Coreano", "Mandarim", "Portugues"];
@@ -83,7 +83,7 @@ export function LanguagePage(): JSX.Element {
         <section className="hud-hero">
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: 18, flexWrap: "wrap" }}>
             <div style={{ flex: 1, minWidth: 240 }}>
-              <span className="hud-label" style={{ color: "rgba(255,255,255,0.4)", fontSize: 8 }}>
+              <span className="hud-label" style={{ color: "rgba(243,233,220,0.4)", fontSize: 8 }}>
                 IDIOMA EM PRATICA
               </span>
               <input
@@ -93,7 +93,7 @@ export function LanguagePage(): JSX.Element {
                   background: "transparent",
                   border: "none",
                   outline: "none",
-                  fontFamily: "'Share Tech Mono', monospace",
+                  fontFamily: "'Manrope', monospace",
                   fontSize: 30,
                   color: PRIMARY,
                   letterSpacing: "0.1em",
@@ -140,7 +140,7 @@ export function LanguagePage(): JSX.Element {
 
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: 14, marginBottom: 14 }}>
             <div>
-              <div className="hud-label" style={{ color: "rgba(255,255,255,0.4)", fontSize: 8, marginBottom: 8 }}>NIVEL</div>
+              <div className="hud-label" style={{ color: "rgba(243,233,220,0.4)", fontSize: 8, marginBottom: 8 }}>NIVEL</div>
               <div style={{ display: "flex", gap: 5, flexWrap: "wrap" }}>
                 {LEVEL_OPTIONS.map((l) => (
                   <TagPill
@@ -156,7 +156,7 @@ export function LanguagePage(): JSX.Element {
             </div>
 
             <div>
-              <div className="hud-label" style={{ color: "rgba(255,255,255,0.4)", fontSize: 8, marginBottom: 8 }}>MODO</div>
+              <div className="hud-label" style={{ color: "rgba(243,233,220,0.4)", fontSize: 8, marginBottom: 8 }}>MODO</div>
               <div style={{ display: "flex", gap: 5, flexWrap: "wrap" }}>
                 {MODE_OPTIONS.map((m) => (
                   <TagPill
@@ -175,7 +175,7 @@ export function LanguagePage(): JSX.Element {
 
           <div className="hud-divider" />
 
-          <div className="hud-label" style={{ color: "rgba(255,255,255,0.4)", fontSize: 8, marginBottom: 8 }}>
+          <div className="hud-label" style={{ color: "rgba(243,233,220,0.4)", fontSize: 8, marginBottom: 8 }}>
             SUA MENSAGEM ({language})
           </div>
           <textarea
@@ -184,7 +184,7 @@ export function LanguagePage(): JSX.Element {
             value={message}
             onChange={(e) => setMessage(e.target.value)}
             placeholder={`Escreva algo em ${language} pra praticar. Ex: "I want to discuss my career goals with my manager next week."`}
-            style={{ resize: "vertical", fontFamily: "'Rajdhani', sans-serif", lineHeight: 1.6 }}
+            style={{ resize: "vertical", fontFamily: "'Manrope', sans-serif", lineHeight: 1.6 }}
           />
           <button
             onClick={run}
@@ -220,10 +220,10 @@ export function LanguagePage(): JSX.Element {
                 borderRadius: 8,
                 borderLeft: `3px solid ${PRIMARY}`,
                 fontSize: 13.5,
-                color: "rgba(255,255,255,0.85)",
+                color: "rgba(243,233,220,0.85)",
                 lineHeight: 1.6,
                 whiteSpace: "pre-wrap",
-                fontFamily: "'Rajdhani', sans-serif",
+                fontFamily: "'Manrope', sans-serif",
               }}>
                 {practice.data.reply}
               </div>
@@ -236,7 +236,7 @@ export function LanguagePage(): JSX.Element {
                 <span className="hud-label" style={{ color: WARN, fontSize: 10, letterSpacing: "0.22em" }}>CORRECAO E REESCRITA</span>
               </div>
               <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: 10 }}>
-                <DiffBlock label="VOCE ESCREVEU" text={message} color="rgba(255,255,255,0.5)" />
+                <DiffBlock label="VOCE ESCREVEU" text={message} color="rgba(243,233,220,0.5)" />
                 <DiffBlock label="VERSAO POLIDA" text={practice.data.corrected} color={WARN} />
               </div>
             </section>
@@ -255,7 +255,7 @@ export function LanguagePage(): JSX.Element {
                     {practice.data.notes.map((note, i) => (
                       <li key={`${note}-${i}`} style={{
                         fontSize: 12.5,
-                        color: "rgba(255,255,255,0.72)",
+                        color: "rgba(243,233,220,0.72)",
                         lineHeight: 1.55,
                         paddingLeft: 22,
                         position: "relative",
@@ -264,7 +264,7 @@ export function LanguagePage(): JSX.Element {
                           position: "absolute",
                           left: 0,
                           top: 1,
-                          fontFamily: "'Share Tech Mono', monospace",
+                          fontFamily: "'Manrope', monospace",
                           color: PURPLE,
                           fontSize: 10,
                           fontWeight: 700,
@@ -300,7 +300,7 @@ export function LanguagePage(): JSX.Element {
                         <span style={{
                           fontSize: 10,
                           color: ACCENT,
-                          fontFamily: "'Share Tech Mono', monospace",
+                          fontFamily: "'Manrope', monospace",
                           padding: "2px 6px",
                           background: `${ACCENT}18`,
                           borderRadius: 3,
@@ -310,7 +310,7 @@ export function LanguagePage(): JSX.Element {
                         }}>
                           D{i + 1}
                         </span>
-                        <span style={{ fontSize: 12.5, color: "rgba(255,255,255,0.78)", lineHeight: 1.55, flex: 1 }}>
+                        <span style={{ fontSize: 12.5, color: "rgba(243,233,220,0.78)", lineHeight: 1.55, flex: 1 }}>
                           {drill}
                         </span>
                       </div>
@@ -323,28 +323,28 @@ export function LanguagePage(): JSX.Element {
         )}
       
         {/* Content Suggestions */}
-        <section style={{ marginTop: 20, padding: 16, background: "linear-gradient(135deg, rgba(16,185,129,0.05), transparent)", border: `1px solid ${PRIMARY}18`, borderRadius: 10 }}>
+        <section style={{ marginTop: 20, padding: 16, background: "linear-gradient(135deg, rgba(150,178,128,0.05), transparent)", border: `1px solid ${PRIMARY}18`, borderRadius: 10 }}>
           <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 12 }}>
             <div className="hud-label" style={{ fontSize: 10, color: PRIMARY, letterSpacing: "0.12em" }}>{"\u{1F4DA}"} APRENDA COM O QUE GOSTA</div>
-            <button onClick={() => setShowSuggestions((p) => !p)} style={{ padding: "3px 8px", fontSize: 9, background: "transparent", border: `1px solid ${PRIMARY}30`, color: `${PRIMARY}99`, borderRadius: 4, cursor: "pointer", fontFamily: "'Share Tech Mono', monospace" }}>{showSuggestions ? "FECHAR" : "VER DICAS"}</button>
+            <button onClick={() => setShowSuggestions((p) => !p)} style={{ padding: "3px 8px", fontSize: 9, background: "transparent", border: `1px solid ${PRIMARY}30`, color: `${PRIMARY}99`, borderRadius: 4, cursor: "pointer", fontFamily: "'Manrope', monospace" }}>{showSuggestions ? "FECHAR" : "VER DICAS"}</button>
           </div>
           {showSuggestions && (CONTENT_SUGGESTIONS[language] ?? CONTENT_SUGGESTIONS.English ?? []).map((s) => (
-            <div key={s.title} style={{ padding: "8px 12px", marginBottom: 6, background: "rgba(255,255,255,0.02)", border: `1px solid ${PRIMARY}12`, borderRadius: 6, fontSize: 12, color: "rgba(255,255,255,0.6)" }}>
+            <div key={s.title} style={{ padding: "8px 12px", marginBottom: 6, background: "rgba(243,233,220,0.02)", border: `1px solid ${PRIMARY}12`, borderRadius: 6, fontSize: 12, color: "rgba(243,233,220,0.6)" }}>
               <span style={{ color: PRIMARY, marginRight: 8 }}>{s.type}</span>{s.title}
             </div>
           ))}
-          {!showSuggestions && <div style={{ fontSize: 11, color: "rgba(255,255,255,0.3)" }}>Filmes, músicas, jogos, YouTube — aprenda no seu ritmo.</div>}
+          {!showSuggestions && <div style={{ fontSize: 11, color: "rgba(243,233,220,0.3)" }}>Filmes, músicas, jogos, YouTube — aprenda no seu ritmo.</div>}
         </section>
 
         {/* Chat History / Notebook */}
         {chatHistory.length > 0 && (
-          <section style={{ marginTop: 20, padding: 16, background: "rgba(255,255,255,0.015)", border: "1px solid rgba(255,255,255,0.05)", borderRadius: 10 }}>
+          <section style={{ marginTop: 20, padding: 16, background: "rgba(243,233,220,0.015)", border: "1px solid rgba(243,233,220,0.05)", borderRadius: 10 }}>
             <div className="hud-label" style={{ fontSize: 10, color: ACCENT, letterSpacing: "0.12em", marginBottom: 12 }}>{"\u{1F4D3}"} NOTEBOOK DO DIA · {chatHistory.length} interações</div>
             <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
               {chatHistory.slice(0, 10).map((entry, i) => (
-                <div key={i} style={{ padding: "8px 10px", background: "rgba(255,255,255,0.02)", border: `1px solid ${ACCENT}12`, borderRadius: 6, fontSize: 11 }}>
-                  <div style={{ color: "rgba(255,255,255,0.7)", marginBottom: 4 }}>{entry.q}</div>
-                  <div style={{ fontSize: 9, color: "rgba(255,255,255,0.3)", fontFamily: "'Share Tech Mono', monospace" }}>{new Date(entry.timestamp).toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" })}</div>
+                <div key={i} style={{ padding: "8px 10px", background: "rgba(243,233,220,0.02)", border: `1px solid ${ACCENT}12`, borderRadius: 6, fontSize: 11 }}>
+                  <div style={{ color: "rgba(243,233,220,0.7)", marginBottom: 4 }}>{entry.q}</div>
+                  <div style={{ fontSize: 9, color: "rgba(243,233,220,0.3)", fontFamily: "'Manrope', monospace" }}>{new Date(entry.timestamp).toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" })}</div>
                 </div>
               ))}
             </div>
@@ -369,16 +369,16 @@ function DiffBlock({ label, text, color }: { label: string; text: string; color:
       padding: "10px 12px",
       borderRadius: 8,
       border: `1px solid ${color}22`,
-      background: "rgba(255,255,255,0.015)",
+      background: "rgba(243,233,220,0.015)",
     }}>
       <span className="hud-label" style={{ color, fontSize: 8, letterSpacing: "0.22em", marginBottom: 6, display: "block" }}>
         {label}
       </span>
       <div style={{
         fontSize: 13,
-        color: "rgba(255,255,255,0.78)",
+        color: "rgba(243,233,220,0.78)",
         lineHeight: 1.55,
-        fontFamily: "'Rajdhani', sans-serif",
+        fontFamily: "'Manrope', sans-serif",
         whiteSpace: "pre-wrap",
       }}>
         {text}

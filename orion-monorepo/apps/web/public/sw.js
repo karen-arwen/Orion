@@ -1,5 +1,5 @@
-const ORION_CACHE = "orion-shell-v1";
-const SHELL_ASSETS = ["/", "/orion.svg", "/manifest.webmanifest"];
+const ORION_CACHE = "nexus-shell-v2";
+const SHELL_ASSETS = ["/", "/nexus.svg", "/nexus-192.png", "/manifest.webmanifest"];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(

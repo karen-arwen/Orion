@@ -26,6 +26,8 @@ export interface SystemPromptContext {
   behavioralProfile?: BehavioralProfile;
   /** Contexto do módulo ativo — dados relevantes quando o chat está em um módulo específico */
   moduleContext?: string;
+  /** Perfil de gostos (opt-in) — resumo curto, sem histórico bruto. */
+  tasteSummary?: string;
 }
 
 const MODE_BEHAVIOR: Record<OrionMode, string> = {
@@ -154,6 +156,7 @@ ${MODE_BEHAVIOR[mode]}
 ═══ AWARENESS — O QUE ESTÁ ROLANDO AGORA ═══
 ${brainContext}
 ${ctx.moduleContext ? `\n═══ CONTEXTO DO MÓDULO ATIVO ═══\nO usuário está dentro de um módulo específico. Use esses dados como contexto primário:\n${ctx.moduleContext}\n` : ""}
+${ctx.tasteSummary ? `\n═══ GOSTOS (o usuário autorizou) ═══\n${ctx.tasteSummary}\nUse com naturalidade para recomendar e puxar assunto; não liste isso de volta sem motivo.\n` : ""}
 ═══ MEMÓRIA — O QUE VOCÊ JÁ APRENDEU ═══
 ${memoryContext || "(ainda não há memórias persistentes — você está aprendendo o estilo do usuário)"}
 

@@ -7,6 +7,7 @@ import {
   analyzeText,
   listRecentDriveFiles,
   analyzePdfBuffer,
+  docEntry,
   listDocHistory,
   deleteDocAnalysis,
 } from "../../modules/docs.service.js";
@@ -79,8 +80,8 @@ docsRouter.post(
         const { prisma } = await import("../../db/prisma.js");
         await prisma.userPattern.upsert({
           where: { userId_patternType: { userId: req.user.id, patternType: key } },
-          update: { patternValue: JSON.stringify({ fileName: req.file.originalname, analysis, createdAt: new Date().toISOString() }) },
-          create: { userId: req.user.id, patternType: key, patternValue: JSON.stringify({ fileName: req.file.originalname, analysis, createdAt: new Date().toISOString() }) },
+          update: { data: docEntry(req.file.originalname, analysis) },
+          create: { userId: req.user.id, patternType: key, data: docEntry(req.file.originalname, analysis) },
         });
       } else {
         analysis = await analyzePdfBuffer(req.user.id, req.file.originalname, req.file.buffer);

@@ -23,7 +23,7 @@ interface HoloChartProps {
 export function HoloChart({
   points,
   labels,
-  color = "#00D4FF",
+  color = "#D4AF6A",
   width = 280,
   height = 80,
   showLastValue = false,
@@ -67,7 +67,7 @@ export function HoloChart({
             x2={width - padding}
             y1={padding + p * usableH}
             y2={padding + p * usableH}
-            stroke="rgba(255,255,255,0.04)"
+            stroke="rgba(243,233,220,0.04)"
             strokeDasharray="2 4"
           />
         ))}
@@ -108,7 +108,7 @@ export function HoloChart({
             <span
               key={`${l}-${i}`}
               className="hud-label"
-              style={{ fontSize: 7, color: "rgba(255,255,255,0.3)", letterSpacing: "0.12em" }}
+              style={{ fontSize: 7, color: "rgba(243,233,220,0.3)", letterSpacing: "0.12em" }}
             >
               {l}
             </span>
@@ -121,7 +121,7 @@ export function HoloChart({
             position: "absolute",
             top: padding,
             right: padding,
-            fontFamily: "'Share Tech Mono', monospace",
+            fontFamily: "'Manrope', monospace",
             fontSize: 13,
             color,
             textShadow: `0 0 6px ${color}80`,

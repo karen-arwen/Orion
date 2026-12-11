@@ -358,7 +358,7 @@ export async function importCsv(
       const occurredAt = rawDate ? new Date(rawDate) : new Date();
       if (isNaN(occurredAt.getTime())) { errors++; continue; }
 
-      const rawType = (idx.type >= 0 ? cols[idx.type] : "").toLowerCase();
+      const rawType = (idx.type >= 0 ? cols[idx.type] ?? "" : "").toLowerCase();
       const type: "expense" | "income" =
         rawType.includes("income") || rawType.includes("receita") || rawType.includes("entrada") || amount > 0 && rawType === ""
           ? "income"

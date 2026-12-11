@@ -5,11 +5,11 @@ import {
   useStartRoutine, useCompleteStep, useRoutineHistory, useUpdateRoutine,
 } from "../../hooks/modules/useRoutine.js";
 
-const CYAN   = "#00D4FF";
-const GOLD   = "#F59E0B";
-const GREEN  = "#10B981";
-const PURPLE = "#7C3AED";
-const RED    = "#EF4444";
+const CYAN   = "#D4AF6A";
+const GOLD   = "#E0A458";
+const GREEN  = "#96B280";
+const PURPLE = "#A8636E";
+const RED    = "#C8685C";
 
 type StepType = "task" | "checkin" | "timer" | "note" | "habit";
 type Frequency = "daily" | "weekdays" | "weekends" | "custom";
@@ -46,11 +46,11 @@ function MiniCalendar({ history }: { history: Array<{ date: string; finished: bo
       {days.map(d => (
         <div key={d.date} title={d.date} style={{
           width: 22, height: 22, borderRadius: 4,
-          background: d.finished ? `${GREEN}40` : "rgba(255,255,255,0.04)",
-          border: `1px solid ${d.finished ? GREEN + "60" : "rgba(255,255,255,0.06)"}`,
+          background: d.finished ? `${GREEN}40` : "rgba(243,233,220,0.04)",
+          border: `1px solid ${d.finished ? GREEN + "60" : "rgba(243,233,220,0.06)"}`,
           display: "flex", alignItems: "center", justifyContent: "center",
-          fontSize: 7, color: d.finished ? GREEN : "rgba(255,255,255,0.2)",
-          fontFamily: "'Share Tech Mono', monospace",
+          fontSize: 7, color: d.finished ? GREEN : "rgba(243,233,220,0.2)",
+          fontFamily: "'Manrope', monospace",
         }}>
           {d.label[0]}
         </div>
@@ -94,35 +94,35 @@ function RoutineRunner({ routine, onClose }: RunnerProps): JSX.Element {
       exit={{ opacity: 0, scale: 0.96 }}
       style={{
         position: "fixed", inset: 0, zIndex: 999,
-        background: "rgba(3,5,9,0.92)", backdropFilter: "blur(12px)",
+        background: "rgba(27,19,16,0.92)", backdropFilter: "blur(12px)",
         display: "flex", alignItems: "center", justifyContent: "center",
         padding: 20,
       }}
     >
       <div style={{
         width: "min(520px, 95vw)",
-        background: "rgba(3,5,9,0.98)",
+        background: "rgba(27,19,16,0.98)",
         border: `1px solid ${CYAN}30`,
         borderRadius: 16,
         boxShadow: `0 0 60px ${CYAN}18`,
         overflow: "hidden",
       }}>
         {/* Header */}
-        <div style={{ padding: "20px 24px", borderBottom: `1px solid rgba(255,255,255,0.06)`, display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+        <div style={{ padding: "20px 24px", borderBottom: `1px solid rgba(243,233,220,0.06)`, display: "flex", justifyContent: "space-between", alignItems: "center" }}>
           <div>
             <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
               <span style={{ fontSize: 20 }}>{routine.icon}</span>
-              <span style={{ fontSize: 14, fontFamily: "'Share Tech Mono', monospace", color: CYAN, letterSpacing: "0.1em" }}>{routine.name}</span>
+              <span style={{ fontSize: 14, fontFamily: "'Manrope', monospace", color: CYAN, letterSpacing: "0.1em" }}>{routine.name}</span>
             </div>
-            <div style={{ fontSize: 9, color: "rgba(255,255,255,0.3)", fontFamily: "'Share Tech Mono', monospace", marginTop: 4 }}>
+            <div style={{ fontSize: 9, color: "rgba(243,233,220,0.3)", fontFamily: "'Manrope', monospace", marginTop: 4 }}>
               {completedSet.size}/{routine.steps.length} ETAPAS · {fmt(elapsed)} · +{routine.totalXp} XP
             </div>
           </div>
-          <button onClick={onClose} style={{ background: "none", border: "none", color: "rgba(255,255,255,0.3)", cursor: "pointer", fontSize: 18 }}>×</button>
+          <button onClick={onClose} style={{ background: "none", border: "none", color: "rgba(243,233,220,0.3)", cursor: "pointer", fontSize: 18 }}>×</button>
         </div>
 
         {/* XP Progress bar */}
-        <div style={{ height: 3, background: "rgba(255,255,255,0.04)" }}>
+        <div style={{ height: 3, background: "rgba(243,233,220,0.04)" }}>
           <motion.div animate={{ width: `${pct}%` }} transition={{ duration: 0.4 }}
             style={{ height: "100%", background: `linear-gradient(90deg, ${CYAN}, ${PURPLE})` }} />
         </div>
@@ -133,18 +133,18 @@ function RoutineRunner({ routine, onClose }: RunnerProps): JSX.Element {
             <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}
               style={{ padding: 32, textAlign: "center" }}>
               <div style={{ fontSize: 40, marginBottom: 12 }}>✓</div>
-              <div style={{ fontSize: 14, fontFamily: "'Share Tech Mono', monospace", color: GREEN, letterSpacing: "0.1em", marginBottom: 6 }}>
+              <div style={{ fontSize: 14, fontFamily: "'Manrope', monospace", color: GREEN, letterSpacing: "0.1em", marginBottom: 6 }}>
                 ROTINA CONCLUIDA
               </div>
               {"streak" in (log ?? {}) && (log as { streak?: number }).streak! > 1 && (
-                <div style={{ fontSize: 10, color: GOLD, fontFamily: "'Share Tech Mono', monospace" }}>
+                <div style={{ fontSize: 10, color: GOLD, fontFamily: "'Manrope', monospace" }}>
                   {(log as { streak?: number }).streak} dias consecutivos
                 </div>
               )}
-              <div style={{ fontSize: 11, color: "rgba(255,255,255,0.3)", fontFamily: "'Share Tech Mono', monospace", marginTop: 8 }}>
+              <div style={{ fontSize: 11, color: "rgba(243,233,220,0.3)", fontFamily: "'Manrope', monospace", marginTop: 8 }}>
                 +{routine.totalXp} XP ganhos
               </div>
-              <button onClick={onClose} style={{ marginTop: 20, padding: "10px 24px", background: `${GREEN}15`, border: `1px solid ${GREEN}40`, color: GREEN, borderRadius: 8, cursor: "pointer", fontFamily: "'Share Tech Mono', monospace", fontSize: 10, letterSpacing: "0.08em" }}>
+              <button onClick={onClose} style={{ marginTop: 20, padding: "10px 24px", background: `${GREEN}15`, border: `1px solid ${GREEN}40`, color: GREEN, borderRadius: 8, cursor: "pointer", fontFamily: "'Manrope', monospace", fontSize: 10, letterSpacing: "0.08em" }}>
                 FECHAR
               </button>
             </motion.div>
@@ -156,8 +156,8 @@ function RoutineRunner({ routine, onClose }: RunnerProps): JSX.Element {
                 <motion.div key={step.id} layout
                   style={{
                     padding: "12px 16px",
-                    background: done ? `${GREEN}08` : isCurrent ? `${CYAN}08` : "rgba(255,255,255,0.02)",
-                    border: `1px solid ${done ? GREEN + "30" : isCurrent ? CYAN + "30" : "rgba(255,255,255,0.05)"}`,
+                    background: done ? `${GREEN}08` : isCurrent ? `${CYAN}08` : "rgba(243,233,220,0.02)",
+                    border: `1px solid ${done ? GREEN + "30" : isCurrent ? CYAN + "30" : "rgba(243,233,220,0.05)"}`,
                     borderRadius: 10,
                     display: "flex", alignItems: "center", gap: 14,
                     cursor: done ? "default" : "pointer",
@@ -167,20 +167,20 @@ function RoutineRunner({ routine, onClose }: RunnerProps): JSX.Element {
                 >
                   <div style={{
                     width: 32, height: 32, borderRadius: "50%", flexShrink: 0,
-                    background: done ? `${GREEN}25` : isCurrent ? `${CYAN}15` : "rgba(255,255,255,0.04)",
-                    border: `1.5px solid ${done ? GREEN + "60" : isCurrent ? CYAN + "50" : "rgba(255,255,255,0.08)"}`,
+                    background: done ? `${GREEN}25` : isCurrent ? `${CYAN}15` : "rgba(243,233,220,0.04)",
+                    border: `1.5px solid ${done ? GREEN + "60" : isCurrent ? CYAN + "50" : "rgba(243,233,220,0.08)"}`,
                     display: "flex", alignItems: "center", justifyContent: "center",
                     fontSize: done ? 14 : 13,
-                    color: done ? GREEN : isCurrent ? CYAN : "rgba(255,255,255,0.3)",
+                    color: done ? GREEN : isCurrent ? CYAN : "rgba(243,233,220,0.3)",
                     transition: "all 0.2s ease",
                   }}>
                     {done ? "✓" : STEP_ICONS[step.type]}
                   </div>
                   <div style={{ flex: 1 }}>
-                    <div style={{ fontSize: 12, color: done ? `${GREEN}80` : "rgba(255,255,255,0.85)", fontFamily: "'Rajdhani', sans-serif", textDecoration: done ? "line-through" : "none" }}>
+                    <div style={{ fontSize: 12, color: done ? `${GREEN}80` : "rgba(243,233,220,0.85)", fontFamily: "'Manrope', sans-serif", textDecoration: done ? "line-through" : "none" }}>
                       {step.label}
                     </div>
-                    <div style={{ fontSize: 9, color: "rgba(255,255,255,0.25)", fontFamily: "'Share Tech Mono', monospace", marginTop: 2 }}>
+                    <div style={{ fontSize: 9, color: "rgba(243,233,220,0.25)", fontFamily: "'Manrope', monospace", marginTop: 2 }}>
                       {step.type.toUpperCase()}{step.durationMin ? ` · ${step.durationMin}min` : ""}
                     </div>
                   </div>
@@ -225,12 +225,12 @@ function RoutineBuilder({ onSave, onClose }: BuilderProps): JSX.Element {
   const ICONS = ["◈", "▸", "◉", "◎", "⬡", "✦", "◌", "▲", "◧", "✎"];
 
   return (
-    <div style={{ position: "fixed", inset: 0, zIndex: 1000, background: "rgba(3,5,9,0.92)", backdropFilter: "blur(12px)", display: "flex", alignItems: "center", justifyContent: "center", padding: 20 }}>
+    <div style={{ position: "fixed", inset: 0, zIndex: 1000, background: "rgba(27,19,16,0.92)", backdropFilter: "blur(12px)", display: "flex", alignItems: "center", justifyContent: "center", padding: 20 }}>
       <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}
-        style={{ width: "min(560px, 95vw)", background: "rgba(3,5,9,0.98)", border: `1px solid ${PURPLE}40`, borderRadius: 16, overflow: "hidden", boxShadow: `0 0 60px ${PURPLE}18` }}>
-        <div style={{ padding: "18px 24px", borderBottom: "1px solid rgba(255,255,255,0.06)", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-          <span style={{ fontSize: 12, fontFamily: "'Share Tech Mono', monospace", color: PURPLE, letterSpacing: "0.1em" }}>NOVA ROTINA</span>
-          <button onClick={onClose} style={{ background: "none", border: "none", color: "rgba(255,255,255,0.3)", cursor: "pointer", fontSize: 18 }}>×</button>
+        style={{ width: "min(560px, 95vw)", background: "rgba(27,19,16,0.98)", border: `1px solid ${PURPLE}40`, borderRadius: 16, overflow: "hidden", boxShadow: `0 0 60px ${PURPLE}18` }}>
+        <div style={{ padding: "18px 24px", borderBottom: "1px solid rgba(243,233,220,0.06)", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+          <span style={{ fontSize: 12, fontFamily: "'Manrope', monospace", color: PURPLE, letterSpacing: "0.1em" }}>NOVA ROTINA</span>
+          <button onClick={onClose} style={{ background: "none", border: "none", color: "rgba(243,233,220,0.3)", cursor: "pointer", fontSize: 18 }}>×</button>
         </div>
         <div style={{ padding: "20px 24px", display: "flex", flexDirection: "column", gap: 16, maxHeight: "75vh", overflowY: "auto" }}>
           {/* Name + icon */}
@@ -238,29 +238,29 @@ function RoutineBuilder({ onSave, onClose }: BuilderProps): JSX.Element {
             <div style={{ display: "flex", flexWrap: "wrap", gap: 6, width: 140 }}>
               {ICONS.map(ic => (
                 <button key={ic} onClick={() => setIcon(ic)} style={{
-                  width: 30, height: 30, background: icon === ic ? `${PURPLE}30` : "rgba(255,255,255,0.04)",
-                  border: `1px solid ${icon === ic ? PURPLE + "60" : "rgba(255,255,255,0.06)"}`,
-                  borderRadius: 6, fontSize: 14, cursor: "pointer", color: "rgba(255,255,255,0.7)",
+                  width: 30, height: 30, background: icon === ic ? `${PURPLE}30` : "rgba(243,233,220,0.04)",
+                  border: `1px solid ${icon === ic ? PURPLE + "60" : "rgba(243,233,220,0.06)"}`,
+                  borderRadius: 6, fontSize: 14, cursor: "pointer", color: "rgba(243,233,220,0.7)",
                 }}>{ic}</button>
               ))}
             </div>
             <div style={{ flex: 1 }}>
-              <label style={{ fontSize: 9, color: "rgba(255,255,255,0.3)", fontFamily: "'Share Tech Mono', monospace", display: "block", marginBottom: 6 }}>NOME DA ROTINA</label>
+              <label style={{ fontSize: 9, color: "rgba(243,233,220,0.3)", fontFamily: "'Manrope', monospace", display: "block", marginBottom: 6 }}>NOME DA ROTINA</label>
               <input value={name} onChange={e => setName(e.target.value)} placeholder="Ex: Rotina Matinal"
-                style={{ width: "100%", padding: "10px 12px", background: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 8, color: "rgba(255,255,255,0.85)", fontFamily: "'Rajdhani', sans-serif", fontSize: 13, outline: "none", boxSizing: "border-box" }} />
+                style={{ width: "100%", padding: "10px 12px", background: "rgba(243,233,220,0.03)", border: "1px solid rgba(243,233,220,0.08)", borderRadius: 8, color: "rgba(243,233,220,0.85)", fontFamily: "'Manrope', sans-serif", fontSize: 13, outline: "none", boxSizing: "border-box" }} />
             </div>
           </div>
 
           {/* Frequency */}
           <div>
-            <label style={{ fontSize: 9, color: "rgba(255,255,255,0.3)", fontFamily: "'Share Tech Mono', monospace", display: "block", marginBottom: 6 }}>FREQUENCIA</label>
+            <label style={{ fontSize: 9, color: "rgba(243,233,220,0.3)", fontFamily: "'Manrope', monospace", display: "block", marginBottom: 6 }}>FREQUENCIA</label>
             <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
               {(Object.entries(FREQ_LABELS) as [Frequency, string][]).map(([k, v]) => (
                 <button key={k} onClick={() => setFreq(k)} style={{
-                  padding: "6px 14px", background: freq === k ? `${CYAN}18` : "rgba(255,255,255,0.03)",
-                  border: `1px solid ${freq === k ? CYAN + "50" : "rgba(255,255,255,0.06)"}`,
-                  borderRadius: 6, color: freq === k ? CYAN : "rgba(255,255,255,0.4)",
-                  fontFamily: "'Share Tech Mono', monospace", fontSize: 9, cursor: "pointer",
+                  padding: "6px 14px", background: freq === k ? `${CYAN}18` : "rgba(243,233,220,0.03)",
+                  border: `1px solid ${freq === k ? CYAN + "50" : "rgba(243,233,220,0.06)"}`,
+                  borderRadius: 6, color: freq === k ? CYAN : "rgba(243,233,220,0.4)",
+                  fontFamily: "'Manrope', monospace", fontSize: 9, cursor: "pointer",
                 }}>{v}</button>
               ))}
             </div>
@@ -268,14 +268,14 @@ function RoutineBuilder({ onSave, onClose }: BuilderProps): JSX.Element {
 
           {/* Steps */}
           <div>
-            <label style={{ fontSize: 9, color: "rgba(255,255,255,0.3)", fontFamily: "'Share Tech Mono', monospace", display: "block", marginBottom: 8 }}>ETAPAS ({steps.length})</label>
+            <label style={{ fontSize: 9, color: "rgba(243,233,220,0.3)", fontFamily: "'Manrope', monospace", display: "block", marginBottom: 8 }}>ETAPAS ({steps.length})</label>
             <div style={{ display: "flex", flexDirection: "column", gap: 6, marginBottom: 10 }}>
               {steps.map((s, i) => (
-                <div key={s.id} style={{ display: "flex", alignItems: "center", gap: 10, padding: "8px 12px", background: "rgba(255,255,255,0.02)", border: "1px solid rgba(255,255,255,0.05)", borderRadius: 8 }}>
-                  <span style={{ color: "rgba(255,255,255,0.3)", fontSize: 10, width: 14, textAlign: "center" }}>{i + 1}</span>
+                <div key={s.id} style={{ display: "flex", alignItems: "center", gap: 10, padding: "8px 12px", background: "rgba(243,233,220,0.02)", border: "1px solid rgba(243,233,220,0.05)", borderRadius: 8 }}>
+                  <span style={{ color: "rgba(243,233,220,0.3)", fontSize: 10, width: 14, textAlign: "center" }}>{i + 1}</span>
                   <span style={{ color: CYAN, fontSize: 12 }}>{STEP_ICONS[s.type]}</span>
-                  <span style={{ flex: 1, fontSize: 12, color: "rgba(255,255,255,0.75)", fontFamily: "'Rajdhani', sans-serif" }}>{s.label}</span>
-                  {s.durationMin && <span style={{ fontSize: 9, color: "rgba(255,255,255,0.3)", fontFamily: "'Share Tech Mono', monospace" }}>{s.durationMin}min</span>}
+                  <span style={{ flex: 1, fontSize: 12, color: "rgba(243,233,220,0.75)", fontFamily: "'Manrope', sans-serif" }}>{s.label}</span>
+                  {s.durationMin && <span style={{ fontSize: 9, color: "rgba(243,233,220,0.3)", fontFamily: "'Manrope', monospace" }}>{s.durationMin}min</span>}
                   <button onClick={() => removeStep(s.id)} style={{ background: "none", border: "none", color: `${RED}60`, cursor: "pointer", fontSize: 14 }}>×</button>
                 </div>
               ))}
@@ -283,19 +283,19 @@ function RoutineBuilder({ onSave, onClose }: BuilderProps): JSX.Element {
             {/* Add step */}
             <div style={{ display: "flex", gap: 8 }}>
               <select value={newStepType} onChange={e => setNewStepType(e.target.value as StepType)}
-                style={{ padding: "8px 10px", background: "rgba(255,255,255,0.04)", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 8, color: "rgba(255,255,255,0.6)", fontFamily: "'Share Tech Mono', monospace", fontSize: 9, outline: "none" }}>
+                style={{ padding: "8px 10px", background: "rgba(243,233,220,0.04)", border: "1px solid rgba(243,233,220,0.08)", borderRadius: 8, color: "rgba(243,233,220,0.6)", fontFamily: "'Manrope', monospace", fontSize: 9, outline: "none" }}>
                 {(Object.keys(STEP_ICONS) as StepType[]).map(t => <option key={t} value={t}>{t.toUpperCase()}</option>)}
               </select>
               <input value={newStep} onChange={e => setNewStep(e.target.value)} onKeyDown={e => e.key === "Enter" && addStep()} placeholder="Descricao da etapa..."
-                style={{ flex: 1, padding: "8px 12px", background: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 8, color: "rgba(255,255,255,0.8)", fontFamily: "'Rajdhani', sans-serif", fontSize: 12, outline: "none" }} />
+                style={{ flex: 1, padding: "8px 12px", background: "rgba(243,233,220,0.03)", border: "1px solid rgba(243,233,220,0.08)", borderRadius: 8, color: "rgba(243,233,220,0.8)", fontFamily: "'Manrope', sans-serif", fontSize: 12, outline: "none" }} />
               <input value={newStepDur} onChange={e => setNewStepDur(e.target.value)} placeholder="min" type="number"
-                style={{ width: 48, padding: "8px 8px", background: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 8, color: "rgba(255,255,255,0.6)", fontFamily: "'Share Tech Mono', monospace", fontSize: 10, outline: "none" }} />
-              <button onClick={addStep} style={{ padding: "8px 14px", background: `${PURPLE}15`, border: `1px solid ${PURPLE}40`, color: PURPLE, borderRadius: 8, cursor: "pointer", fontFamily: "'Share Tech Mono', monospace", fontSize: 10 }}>+</button>
+                style={{ width: 48, padding: "8px 8px", background: "rgba(243,233,220,0.03)", border: "1px solid rgba(243,233,220,0.08)", borderRadius: 8, color: "rgba(243,233,220,0.6)", fontFamily: "'Manrope', monospace", fontSize: 10, outline: "none" }} />
+              <button onClick={addStep} style={{ padding: "8px 14px", background: `${PURPLE}15`, border: `1px solid ${PURPLE}40`, color: PURPLE, borderRadius: 8, cursor: "pointer", fontFamily: "'Manrope', monospace", fontSize: 10 }}>+</button>
             </div>
           </div>
 
           <button onClick={save} disabled={!name.trim() || steps.length === 0}
-            style={{ padding: "12px", background: `linear-gradient(135deg, ${CYAN}20, ${PURPLE}20)`, border: `1px solid ${CYAN}40`, color: CYAN, borderRadius: 10, cursor: "pointer", fontFamily: "'Share Tech Mono', monospace", fontSize: 11, letterSpacing: "0.1em", opacity: (!name.trim() || steps.length === 0) ? 0.4 : 1 }}>
+            style={{ padding: "12px", background: `linear-gradient(135deg, ${CYAN}20, ${PURPLE}20)`, border: `1px solid ${CYAN}40`, color: CYAN, borderRadius: 10, cursor: "pointer", fontFamily: "'Manrope', monospace", fontSize: 11, letterSpacing: "0.1em", opacity: (!name.trim() || steps.length === 0) ? 0.4 : 1 }}>
             CRIAR ROTINA
           </button>
         </div>
@@ -325,8 +325,8 @@ function RoutineCard({ routine, onRun, onDelete }: CardProps): JSX.Element {
       whileHover={{ y: -2 }}
       style={{
         padding: "18px 20px",
-        background: done ? `linear-gradient(135deg, ${GREEN}08, rgba(255,255,255,0.02))` : "rgba(255,255,255,0.02)",
-        border: `1px solid ${done ? GREEN + "30" : "rgba(255,255,255,0.06)"}`,
+        background: done ? `linear-gradient(135deg, ${GREEN}08, rgba(243,233,220,0.02))` : "rgba(243,233,220,0.02)",
+        border: `1px solid ${done ? GREEN + "30" : "rgba(243,233,220,0.06)"}`,
         borderRadius: 12,
         display: "flex",
         flexDirection: "column",
@@ -348,27 +348,27 @@ function RoutineCard({ routine, onRun, onDelete }: CardProps): JSX.Element {
           {done ? "✓" : routine.icon}
         </div>
         <div style={{ flex: 1, minWidth: 0 }}>
-          <div style={{ fontSize: 13, fontFamily: "'Share Tech Mono', monospace", color: "rgba(255,255,255,0.9)", marginBottom: 3 }}>{routine.name}</div>
+          <div style={{ fontSize: 13, fontFamily: "'Manrope', monospace", color: "rgba(243,233,220,0.9)", marginBottom: 3 }}>{routine.name}</div>
           <div style={{ display: "flex", gap: 8, alignItems: "center" }}>
-            <span style={{ fontSize: 9, color: "rgba(255,255,255,0.3)", fontFamily: "'Share Tech Mono', monospace" }}>
+            <span style={{ fontSize: 9, color: "rgba(243,233,220,0.3)", fontFamily: "'Manrope', monospace" }}>
               {FREQ_LABELS[routine.frequency as Frequency] ?? routine.frequency}
             </span>
-            <span style={{ width: 2, height: 2, borderRadius: "50%", background: "rgba(255,255,255,0.2)", display: "inline-block" }} />
-            <span style={{ fontSize: 9, color: GOLD, fontFamily: "'Share Tech Mono', monospace" }}>+{routine.totalXp} XP</span>
+            <span style={{ width: 2, height: 2, borderRadius: "50%", background: "rgba(243,233,220,0.2)", display: "inline-block" }} />
+            <span style={{ fontSize: 9, color: GOLD, fontFamily: "'Manrope', monospace" }}>+{routine.totalXp} XP</span>
           </div>
         </div>
-        <button onClick={onDelete} style={{ background: "none", border: "none", color: "rgba(255,255,255,0.15)", cursor: "pointer", fontSize: 16, padding: 4, flexShrink: 0 }}
+        <button onClick={onDelete} style={{ background: "none", border: "none", color: "rgba(243,233,220,0.15)", cursor: "pointer", fontSize: 16, padding: 4, flexShrink: 0 }}
           onMouseEnter={e => { (e.target as HTMLButtonElement).style.color = RED; }}
-          onMouseLeave={e => { (e.target as HTMLButtonElement).style.color = "rgba(255,255,255,0.15)"; }}>×</button>
+          onMouseLeave={e => { (e.target as HTMLButtonElement).style.color = "rgba(243,233,220,0.15)"; }}>×</button>
       </div>
 
       {/* Progress */}
       {!done && completedToday > 0 && (
         <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-          <div style={{ flex: 1, height: 3, background: "rgba(255,255,255,0.06)", borderRadius: 2, overflow: "hidden" }}>
+          <div style={{ flex: 1, height: 3, background: "rgba(243,233,220,0.06)", borderRadius: 2, overflow: "hidden" }}>
             <motion.div animate={{ width: `${pct}%` }} style={{ height: "100%", background: CYAN, borderRadius: 2 }} />
           </div>
-          <span style={{ fontSize: 9, color: "rgba(255,255,255,0.3)", fontFamily: "'Share Tech Mono', monospace" }}>{pct}%</span>
+          <span style={{ fontSize: 9, color: "rgba(243,233,220,0.3)", fontFamily: "'Manrope', monospace" }}>{pct}%</span>
         </div>
       )}
 
@@ -378,11 +378,11 @@ function RoutineCard({ routine, onRun, onDelete }: CardProps): JSX.Element {
       {/* Steps preview */}
       <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
         {routine.steps.slice(0, 5).map((s, i) => (
-          <span key={i} style={{ fontSize: 9, padding: "2px 8px", background: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.06)", borderRadius: 20, color: "rgba(255,255,255,0.4)", fontFamily: "'Rajdhani', sans-serif" }}>
+          <span key={i} style={{ fontSize: 9, padding: "2px 8px", background: "rgba(243,233,220,0.03)", border: "1px solid rgba(243,233,220,0.06)", borderRadius: 20, color: "rgba(243,233,220,0.4)", fontFamily: "'Manrope', sans-serif" }}>
             {s.label}
           </span>
         ))}
-        {routine.steps.length > 5 && <span style={{ fontSize: 9, color: "rgba(255,255,255,0.2)", fontFamily: "'Share Tech Mono', monospace" }}>+{routine.steps.length - 5}</span>}
+        {routine.steps.length > 5 && <span style={{ fontSize: 9, color: "rgba(243,233,220,0.2)", fontFamily: "'Manrope', monospace" }}>+{routine.steps.length - 5}</span>}
       </div>
 
       <button onClick={onRun}
@@ -392,7 +392,7 @@ function RoutineCard({ routine, onRun, onDelete }: CardProps): JSX.Element {
           border: `1px solid ${done ? GREEN + "30" : CYAN + "30"}`,
           color: done ? GREEN : CYAN,
           borderRadius: 8, cursor: "pointer",
-          fontFamily: "'Share Tech Mono', monospace", fontSize: 10, letterSpacing: "0.08em",
+          fontFamily: "'Manrope', monospace", fontSize: 10, letterSpacing: "0.08em",
         }}>
         {done ? "✓ CONCLUIDA HOJE" : completedToday > 0 ? `CONTINUAR (${completedToday}/${routine.steps.length})` : "INICIAR ROTINA"}
       </button>
@@ -414,29 +414,29 @@ export function RoutinePage(): JSX.Element {
   const todayDone  = routines.filter(_ => false).length; // computed per card
 
   return (
-    <div style={{ padding: "28px 32px", minHeight: "100vh", background: "#030509", color: "rgba(255,255,255,0.85)", fontFamily: "'Rajdhani', sans-serif" }}>
+    <div style={{ padding: "28px 32px", minHeight: "100vh", background: "#1B1310", color: "rgba(243,233,220,0.85)", fontFamily: "'Manrope', sans-serif" }}>
       {/* Header */}
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: 28 }}>
         <div>
           <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 4 }}>
             <span style={{ color: CYAN, fontSize: 18 }}>◎</span>
-            <h1 style={{ margin: 0, fontSize: 20, fontFamily: "'Share Tech Mono', monospace", color: CYAN, letterSpacing: "0.15em", textShadow: `0 0 18px ${CYAN}40` }}>
+            <h1 style={{ margin: 0, fontSize: 20, fontFamily: "'Manrope', monospace", color: CYAN, letterSpacing: "0.15em", textShadow: `0 0 18px ${CYAN}40` }}>
               ROTINAS
             </h1>
           </div>
-          <p style={{ margin: 0, fontSize: 12, color: "rgba(255,255,255,0.3)", fontFamily: "'Share Tech Mono', monospace" }}>
+          <p style={{ margin: 0, fontSize: 12, color: "rgba(243,233,220,0.3)", fontFamily: "'Manrope', monospace" }}>
             {routines.length} rotina{routines.length !== 1 ? "s" : ""} configurada{routines.length !== 1 ? "s" : ""}
           </p>
         </div>
         <button onClick={() => setShowBuilder(true)}
-          style={{ padding: "10px 20px", background: `${CYAN}15`, border: `1px solid ${CYAN}40`, color: CYAN, borderRadius: 10, cursor: "pointer", fontFamily: "'Share Tech Mono', monospace", fontSize: 10, letterSpacing: "0.08em", display: "flex", alignItems: "center", gap: 8 }}>
+          style={{ padding: "10px 20px", background: `${CYAN}15`, border: `1px solid ${CYAN}40`, color: CYAN, borderRadius: 10, cursor: "pointer", fontFamily: "'Manrope', monospace", fontSize: 10, letterSpacing: "0.08em", display: "flex", alignItems: "center", gap: 8 }}>
           + NOVA ROTINA
         </button>
       </div>
 
       {/* Loading */}
       {isLoading && (
-        <div style={{ textAlign: "center", padding: 80, color: CYAN, fontFamily: "'Share Tech Mono', monospace", fontSize: 12 }}>
+        <div style={{ textAlign: "center", padding: 80, color: CYAN, fontFamily: "'Manrope', monospace", fontSize: 12 }}>
           ◌ CARREGANDO ROTINAS…
         </div>
       )}
@@ -446,11 +446,11 @@ export function RoutinePage(): JSX.Element {
         <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }}
           style={{ textAlign: "center", padding: "60px 20px" }}>
           <div style={{ fontSize: 40, marginBottom: 16, opacity: 0.3 }}>◎</div>
-          <div style={{ fontSize: 12, color: "rgba(255,255,255,0.3)", fontFamily: "'Share Tech Mono', monospace", marginBottom: 20 }}>
+          <div style={{ fontSize: 12, color: "rgba(243,233,220,0.3)", fontFamily: "'Manrope', monospace", marginBottom: 20 }}>
             NENHUMA ROTINA CONFIGURADA
           </div>
           <button onClick={() => setShowBuilder(true)}
-            style={{ padding: "12px 28px", background: `${CYAN}15`, border: `1px solid ${CYAN}40`, color: CYAN, borderRadius: 10, cursor: "pointer", fontFamily: "'Share Tech Mono', monospace", fontSize: 10, letterSpacing: "0.1em" }}>
+            style={{ padding: "12px 28px", background: `${CYAN}15`, border: `1px solid ${CYAN}40`, color: CYAN, borderRadius: 10, cursor: "pointer", fontFamily: "'Manrope', monospace", fontSize: 10, letterSpacing: "0.1em" }}>
             CRIAR PRIMEIRA ROTINA
           </button>
         </motion.div>

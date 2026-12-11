@@ -26,14 +26,14 @@ const GROUP_LABEL: Record<CommandItem["group"], string> = {
 };
 
 const TYPE_COLOR: Record<string, string> = {
-  task:        "#00D4FF",
-  note:        "#7C3AED",
-  transaction: "#F59E0B",
-  contact:     "#10B981",
-  goal:        "#EC4899",
-  media:       "#F97316",
-  travel:      "#14B8A6",
-  journal:     "#8B5CF6",
+  task:        "#D4AF6A",
+  note:        "#A8636E",
+  transaction: "#E0A458",
+  contact:     "#96B280",
+  goal:        "#C77D8A",
+  media:       "#D08A55",
+  travel:      "#8FA68A",
+  journal:     "#B07A84",
 };
 
 // A unified row type so we can flatten local commands + remote results into one list
@@ -120,7 +120,7 @@ export function CommandPalette({ open, color, items, onClose }: CommandPalettePr
       media: "/m/media", gaming: "/m/gaming", chef: "/m/chef", travel: "/m/travel",
       news: "/m/news", social: "/m/social", shop: "/m/shop", lang: "/m/language",
       whatif: "/m/whatif", mindset: "/m/mindset", sec: "/m/security", dev: "/m/dev",
-      quest: "/m/quest",
+      quest: "/m/quest", taste: "/m/gostos",
     };
     const route = MODULE_ROUTE[module] ?? `/${module}`;
     window.history.pushState({}, "", route);
@@ -136,7 +136,7 @@ export function CommandPalette({ open, color, items, onClose }: CommandPalettePr
     <div
       style={{
         position: "fixed", inset: 0, zIndex: 9999,
-        background: "rgba(3,5,9,0.85)", backdropFilter: "blur(8px)",
+        background: "rgba(27,19,16,0.85)", backdropFilter: "blur(8px)",
         display: "flex", alignItems: "flex-start", justifyContent: "center",
         paddingTop: "12vh",
       }}
@@ -146,7 +146,7 @@ export function CommandPalette({ open, color, items, onClose }: CommandPalettePr
         onClick={e => e.stopPropagation()}
         style={{
           width: "min(640px, 90vw)",
-          background: "rgba(3,5,9,0.97)",
+          background: "rgba(27,19,16,0.97)",
           border: `1px solid ${color}30`,
           borderRadius: 14,
           boxShadow: `0 0 60px ${color}18, 0 24px 64px rgba(0,0,0,0.6)`,
@@ -166,12 +166,12 @@ export function CommandPalette({ open, color, items, onClose }: CommandPalettePr
             placeholder="BUSCAR MÓDULOS, AÇÕES OU CONTEÚDO..."
             style={{
               flex: 1, background: "transparent", border: "none", outline: "none",
-              color: "rgba(255,255,255,0.85)", fontFamily: "'Share Tech Mono', monospace",
+              color: "rgba(243,233,220,0.85)", fontFamily: "'Manrope', monospace",
               fontSize: 13, letterSpacing: "0.05em",
             }}
           />
-          {isFetching && <span style={{ fontSize: 10, color, fontFamily: "'Share Tech Mono', monospace", opacity: 0.6 }}>◌</span>}
-          <kbd style={{ fontSize: 9, color: "rgba(255,255,255,0.25)", fontFamily: "'Share Tech Mono', monospace", background: "rgba(255,255,255,0.05)", padding: "2px 6px", borderRadius: 4 }}>ESC</kbd>
+          {isFetching && <span style={{ fontSize: 10, color, fontFamily: "'Manrope', monospace", opacity: 0.6 }}>◌</span>}
+          <kbd style={{ fontSize: 9, color: "rgba(243,233,220,0.25)", fontFamily: "'Manrope', monospace", background: "rgba(243,233,220,0.05)", padding: "2px 6px", borderRadius: 4 }}>ESC</kbd>
         </div>
 
         {/* Results */}
@@ -182,7 +182,7 @@ export function CommandPalette({ open, color, items, onClose }: CommandPalettePr
             if (!grpItems.length) return null;
             return (
               <div key={g}>
-                <div style={{ padding: "8px 18px 4px", fontSize: 9, color: "rgba(255,255,255,0.25)", fontFamily: "'Share Tech Mono', monospace", letterSpacing: "0.12em" }}>
+                <div style={{ padding: "8px 18px 4px", fontSize: 9, color: "rgba(243,233,220,0.25)", fontFamily: "'Manrope', monospace", letterSpacing: "0.12em" }}>
                   {GROUP_LABEL[g]}
                 </div>
                 {grpItems.map(item => {
@@ -204,8 +204,8 @@ export function CommandPalette({ open, color, items, onClose }: CommandPalettePr
                       }}
                     >
                       <div style={{ flex: 1 }}>
-                        <div style={{ fontSize: 11, fontFamily: "'Share Tech Mono', monospace", color: isActive ? color : "rgba(255,255,255,0.75)", letterSpacing: "0.04em" }}>{item.label}</div>
-                        <div style={{ fontSize: 9, color: "rgba(255,255,255,0.3)", fontFamily: "'Rajdhani', sans-serif", marginTop: 1 }}>{item.detail}</div>
+                        <div style={{ fontSize: 11, fontFamily: "'Manrope', monospace", color: isActive ? color : "rgba(243,233,220,0.75)", letterSpacing: "0.04em" }}>{item.label}</div>
+                        <div style={{ fontSize: 9, color: "rgba(243,233,220,0.3)", fontFamily: "'Manrope', sans-serif", marginTop: 1 }}>{item.detail}</div>
                       </div>
                     </div>
                   );
@@ -217,7 +217,7 @@ export function CommandPalette({ open, color, items, onClose }: CommandPalettePr
           {/* Remote search results */}
           {(searchData?.results ?? []).length > 0 && (
             <div>
-              <div style={{ padding: "8px 18px 4px", fontSize: 9, color: "rgba(255,255,255,0.25)", fontFamily: "'Share Tech Mono', monospace", letterSpacing: "0.12em" }}>
+              <div style={{ padding: "8px 18px 4px", fontSize: 9, color: "rgba(243,233,220,0.25)", fontFamily: "'Manrope', monospace", letterSpacing: "0.12em" }}>
                 CONTEÚDO
               </div>
               {(searchData?.results ?? []).map(r => {
@@ -241,10 +241,10 @@ export function CommandPalette({ open, color, items, onClose }: CommandPalettePr
                   >
                     <span style={{ fontSize: 14, color: rc, flexShrink: 0 }}>{r.icon}</span>
                     <div style={{ flex: 1, minWidth: 0 }}>
-                      <div style={{ fontSize: 11, fontFamily: "'Share Tech Mono', monospace", color: isActive ? color : "rgba(255,255,255,0.75)", letterSpacing: "0.03em", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{r.title}</div>
-                      {r.subtitle && <div style={{ fontSize: 9, color: "rgba(255,255,255,0.3)", fontFamily: "'Rajdhani', sans-serif", marginTop: 1 }}>{r.subtitle}</div>}
+                      <div style={{ fontSize: 11, fontFamily: "'Manrope', monospace", color: isActive ? color : "rgba(243,233,220,0.75)", letterSpacing: "0.03em", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{r.title}</div>
+                      {r.subtitle && <div style={{ fontSize: 9, color: "rgba(243,233,220,0.3)", fontFamily: "'Manrope', sans-serif", marginTop: 1 }}>{r.subtitle}</div>}
                     </div>
-                    <span style={{ fontSize: 8, color: rc, background: `${rc}15`, padding: "2px 6px", borderRadius: 4, fontFamily: "'Share Tech Mono', monospace", flexShrink: 0 }}>
+                    <span style={{ fontSize: 8, color: rc, background: `${rc}15`, padding: "2px 6px", borderRadius: 4, fontFamily: "'Manrope', monospace", flexShrink: 0 }}>
                       {r.type.toUpperCase()}
                     </span>
                   </div>
@@ -255,7 +255,7 @@ export function CommandPalette({ open, color, items, onClose }: CommandPalettePr
 
           {/* Empty state */}
           {flat.length === 0 && !isFetching && (
-            <div style={{ padding: 32, textAlign: "center", color: "rgba(255,255,255,0.2)", fontFamily: "'Share Tech Mono', monospace", fontSize: 10 }}>
+            <div style={{ padding: 32, textAlign: "center", color: "rgba(243,233,220,0.2)", fontFamily: "'Manrope', monospace", fontSize: 10 }}>
               {query.trim().length < 2 && query.length > 0
                 ? "DICA: DIGITE 2+ LETRAS PARA BUSCAR CONTEÚDO"
                 : "NENHUM RESULTADO"}
@@ -264,9 +264,9 @@ export function CommandPalette({ open, color, items, onClose }: CommandPalettePr
         </div>
 
         {/* Footer */}
-        <div style={{ padding: "8px 18px", borderTop: `1px solid rgba(255,255,255,0.04)`, display: "flex", gap: 16, alignItems: "center" }}>
+        <div style={{ padding: "8px 18px", borderTop: `1px solid rgba(243,233,220,0.04)`, display: "flex", gap: 16, alignItems: "center" }}>
           {(["↑↓ NAVEGAR", "↵ EXECUTAR", "ESC FECHAR"] as const).map(hint => (
-            <span key={hint} style={{ fontSize: 8, color: "rgba(255,255,255,0.2)", fontFamily: "'Share Tech Mono', monospace", letterSpacing: "0.08em" }}>{hint}</span>
+            <span key={hint} style={{ fontSize: 8, color: "rgba(243,233,220,0.2)", fontFamily: "'Manrope', monospace", letterSpacing: "0.08em" }}>{hint}</span>
           ))}
         </div>
       </div>

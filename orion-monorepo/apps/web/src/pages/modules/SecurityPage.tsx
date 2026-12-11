@@ -10,12 +10,12 @@ import {
   useUpdateSecurityAccount,
 } from "../../hooks/modules/useSecurity.js";
 
-const PRIMARY = "#38BDF8";
+const PRIMARY = "#E0C48A";
 const RISK_COLOR: Record<SecurityRiskLevel, string> = {
-  low: "#10B981",
-  medium: "#F59E0B",
-  high: "#EF4444",
-  critical: "#EC4899",
+  low: "#96B280",
+  medium: "#E0A458",
+  high: "#C8685C",
+  critical: "#C77D8A",
 };
 
 export function SecurityPage(): JSX.Element {
@@ -90,9 +90,9 @@ export function SecurityPage(): JSX.Element {
             <strong>{data?.score ?? 0}</strong>
             <small>{signalText}</small>
           </div>
-          <Metric label="2FA" value={`${data?.twoFactorCoverage ?? 0}%`} color="#10B981" />
-          <Metric label="SENHAS UNICAS" value={`${data?.passwordManagerCoverage ?? 0}%`} color="#F59E0B" />
-          <Metric label="ACHADOS ABERTOS" value={String(data?.openFindings ?? 0)} color="#EC4899" />
+          <Metric label="2FA" value={`${data?.twoFactorCoverage ?? 0}%`} color="#96B280" />
+          <Metric label="SENHAS UNICAS" value={`${data?.passwordManagerCoverage ?? 0}%`} color="#E0A458" />
+          <Metric label="ACHADOS ABERTOS" value={String(data?.openFindings ?? 0)} color="#C77D8A" />
         </section>
 
         <div className="security-grid">

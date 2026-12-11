@@ -42,13 +42,13 @@ export function CareerPage(): JSX.Element {
   const selectedMode = MODES.find((m) => m.id === mode);
 
   return (
-    <ModuleShell icon="↑" label="CARREIRA" sub="Coach · Portfólio · Vagas" color="#F59E0B">
+    <ModuleShell icon="↑" label="CARREIRA" sub="Coach · Portfólio · Vagas" color="#E0A458">
       <div style={{ maxWidth: 820, margin: "0 auto" }}>
         {/* Mode selector */}
         <div style={{ marginBottom: 18 }}>
           <div
             className="hud-label"
-            style={{ fontSize: 9, color: "rgba(255,255,255,0.3)", marginBottom: 8 }}
+            style={{ fontSize: 9, color: "rgba(243,233,220,0.3)", marginBottom: 8 }}
           >
             MODO:
           </div>
@@ -61,9 +61,9 @@ export function CareerPage(): JSX.Element {
                 style={{
                   padding: "6px 12px",
                   fontSize: 10,
-                  background: mode === m.id ? "rgba(245,158,11,0.2)" : "transparent",
-                  border: `1px solid ${mode === m.id ? "#F59E0B" : "rgba(255,255,255,0.1)"}`,
-                  color: mode === m.id ? "#F59E0B" : "rgba(255,255,255,0.4)",
+                  background: mode === m.id ? "rgba(224,164,88,0.2)" : "transparent",
+                  border: `1px solid ${mode === m.id ? "#E0A458" : "rgba(243,233,220,0.1)"}`,
+                  color: mode === m.id ? "#E0A458" : "rgba(243,233,220,0.4)",
                   borderRadius: 6,
                   cursor: "pointer",
                 }}
@@ -77,8 +77,8 @@ export function CareerPage(): JSX.Element {
               style={{
                 marginTop: 6,
                 fontSize: 10,
-                color: "rgba(255,255,255,0.35)",
-                fontFamily: "'Share Tech Mono', monospace",
+                color: "rgba(243,233,220,0.35)",
+                fontFamily: "'Manrope', monospace",
               }}
             >
               → {selectedMode.hint}
@@ -91,8 +91,8 @@ export function CareerPage(): JSX.Element {
           style={{
             padding: 16,
             marginBottom: 24,
-            background: "rgba(255,255,255,0.02)",
-            border: "1px solid rgba(245,158,11,0.25)",
+            background: "rgba(243,233,220,0.02)",
+            border: "1px solid rgba(224,164,88,0.25)",
             borderRadius: 10,
           }}
         >
@@ -112,12 +112,12 @@ export function CareerPage(): JSX.Element {
             style={{
               width: "100%",
               padding: "10px 12px",
-              background: "rgba(255,255,255,0.02)",
-              border: "1px solid rgba(255,255,255,0.08)",
+              background: "rgba(243,233,220,0.02)",
+              border: "1px solid rgba(243,233,220,0.08)",
               borderRadius: 6,
-              color: "#fff",
+              color: "#F3E9DC",
               fontSize: 13,
-              fontFamily: "'Rajdhani', sans-serif",
+              fontFamily: "'Manrope', sans-serif",
               outline: "none",
               resize: "vertical",
               marginBottom: 10,
@@ -130,9 +130,9 @@ export function CareerPage(): JSX.Element {
             style={{
               padding: "8px 16px",
               fontSize: 10,
-              background: "rgba(245,158,11,0.2)",
-              border: "1px solid #F59E0B",
-              color: "#F59E0B",
+              background: "rgba(224,164,88,0.2)",
+              border: "1px solid #E0A458",
+              color: "#E0A458",
               borderRadius: 6,
               cursor: prompt.trim() ? "pointer" : "not-allowed",
               opacity: prompt.trim() ? 1 : 0.4,
@@ -146,7 +146,7 @@ export function CareerPage(): JSX.Element {
         {history.length === 0 && !coach.isPending && (
           <div
             className="hud-label"
-            style={{ color: "rgba(255,255,255,0.25)", textAlign: "center", padding: 40 }}
+            style={{ color: "rgba(243,233,220,0.25)", textAlign: "center", padding: 40 }}
           >
             Coach silencioso. Diga o desafio.
           </div>
@@ -157,8 +157,8 @@ export function CareerPage(): JSX.Element {
               <div
                 style={{
                   fontSize: 9,
-                  color: "#F59E0B",
-                  fontFamily: "'Share Tech Mono', monospace",
+                  color: "#E0A458",
+                  fontFamily: "'Manrope', monospace",
                   letterSpacing: "0.15em",
                   marginBottom: 4,
                 }}
@@ -168,10 +168,10 @@ export function CareerPage(): JSX.Element {
               <div
                 style={{
                   fontSize: 12,
-                  color: "rgba(255,255,255,0.5)",
+                  color: "rgba(243,233,220,0.5)",
                   marginBottom: 8,
                   paddingLeft: 12,
-                  borderLeft: "2px solid rgba(255,255,255,0.15)",
+                  borderLeft: "2px solid rgba(243,233,220,0.15)",
                 }}
               >
                 {qa.q}
@@ -179,12 +179,12 @@ export function CareerPage(): JSX.Element {
               <div
                 style={{
                   padding: 16,
-                  background: "rgba(245,158,11,0.05)",
-                  border: "1px solid rgba(245,158,11,0.18)",
+                  background: "rgba(224,164,88,0.05)",
+                  border: "1px solid rgba(224,164,88,0.18)",
                   borderRadius: 8,
-                  fontFamily: "'Share Tech Mono', monospace",
+                  fontFamily: "'Manrope', monospace",
                   fontSize: 12,
-                  color: "rgba(255,255,255,0.85)",
+                  color: "rgba(243,233,220,0.85)",
                   lineHeight: 1.7,
                   whiteSpace: "pre-wrap",
                 }}
@@ -198,7 +198,7 @@ export function CareerPage(): JSX.Element {
       <ModuleChat
         module="career"
         label="CARREIRA"
-        color="#F59E0B"
+        color="#E0A458"
         welcome="Posso ajudar com curriculo, preparacao para entrevistas, plano de carreira, analise de vagas e desenvolvimento profissional."
         suggestions={["Melhorar meu curriculo", "Preparar entrevista", "Plano de carreira", "Vagas na minha area"]}
       />

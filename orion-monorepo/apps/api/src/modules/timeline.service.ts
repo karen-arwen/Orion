@@ -105,7 +105,7 @@ export async function createTimelineEvent(data: TimelineCreateInput) {
       entityId: data.entityId,
       icon: data.icon ?? defaults.icon,
       color: data.color ?? defaults.color,
-      metadata: data.metadata ?? undefined,
+      metadata: (data.metadata ?? undefined) as Prisma.InputJsonValue | undefined,
     },
   });
 }
@@ -122,7 +122,7 @@ export async function updateTimelineEvent(userId: string, eventId: string, data:
       ...(data.module && { module: data.module }),
       ...(data.icon && { icon: data.icon }),
       ...(data.color && { color: data.color }),
-      ...(data.metadata && { metadata: data.metadata }),
+      ...(data.metadata && { metadata: data.metadata as Prisma.InputJsonValue }),
     },
   });
 }

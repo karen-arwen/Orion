@@ -77,12 +77,12 @@ export function ModuleGrid({
                 padding: "9px 12px",
                 background: isExp ? `${cat.color}08` : "transparent",
                 border: "none",
-                borderBottom: `1px solid ${isExp ? cat.color + "33" : "rgba(255,255,255,0.025)"}`,
+                borderBottom: `1px solid ${isExp ? cat.color + "33" : "rgba(243,233,220,0.025)"}`,
                 cursor: "pointer",
                 transition: "background 180ms ease",
                 position: "relative",
               }}
-              onMouseEnter={(e) => { if (!isExp) e.currentTarget.style.background = "rgba(255,255,255,0.018)"; }}
+              onMouseEnter={(e) => { if (!isExp) e.currentTarget.style.background = "rgba(243,233,220,0.018)"; }}
               onMouseLeave={(e) => { if (!isExp) e.currentTarget.style.background = "transparent"; }}
             >
               {/* Left accent bar quando expandida */}
@@ -100,7 +100,7 @@ export function ModuleGrid({
 
               <span style={{
                 fontSize: 12,
-                color: isExp ? cat.color : "rgba(255,255,255,0.32)",
+                color: isExp ? cat.color : "rgba(243,233,220,0.32)",
                 textShadow: isExp ? `0 0 6px ${cat.color}AA` : "none",
                 minWidth: 14,
                 textAlign: "center",
@@ -114,7 +114,7 @@ export function ModuleGrid({
                   className="hud-label"
                   style={{
                     fontSize: 8.5,
-                    color: isExp ? cat.color : "rgba(255,255,255,0.45)",
+                    color: isExp ? cat.color : "rgba(243,233,220,0.45)",
                     letterSpacing: "0.2em",
                     fontWeight: isExp ? 700 : 500,
                     transition: "color 180ms ease",
@@ -124,7 +124,7 @@ export function ModuleGrid({
                 </div>
                 <div style={{
                   fontSize: 8,
-                  color: isExp ? "rgba(255,255,255,0.32)" : "rgba(255,255,255,0.16)",
+                  color: isExp ? "rgba(243,233,220,0.32)" : "rgba(243,233,220,0.16)",
                   letterSpacing: "0.04em",
                   marginTop: 1,
                   whiteSpace: "nowrap",
@@ -141,12 +141,12 @@ export function ModuleGrid({
                 alignItems: "center",
                 gap: 5,
                 padding: "2px 6px",
-                background: isExp ? `${cat.color}18` : "rgba(255,255,255,0.02)",
-                border: `1px solid ${isExp ? cat.color + "44" : "rgba(255,255,255,0.04)"}`,
+                background: isExp ? `${cat.color}18` : "rgba(243,233,220,0.02)",
+                border: `1px solid ${isExp ? cat.color + "44" : "rgba(243,233,220,0.04)"}`,
                 borderRadius: 3,
-                fontFamily: "'Share Tech Mono', monospace",
+                fontFamily: "'Manrope', monospace",
                 fontSize: 9,
-                color: isExp ? cat.color : "rgba(255,255,255,0.3)",
+                color: isExp ? cat.color : "rgba(243,233,220,0.3)",
                 letterSpacing: "0.04em",
                 transition: "all 180ms ease",
               }}>
@@ -165,7 +165,7 @@ export function ModuleGrid({
               {/* Chevron */}
               <span style={{
                 fontSize: 9,
-                color: isExp ? cat.color : "rgba(255,255,255,0.18)",
+                color: isExp ? cat.color : "rgba(243,233,220,0.18)",
                 transform: isExp ? "rotate(0deg)" : "rotate(-90deg)",
                 transition: "transform 200ms ease",
                 marginLeft: 2,
@@ -217,7 +217,7 @@ export function ModuleGrid({
                       <span
                         style={{
                           fontSize: 15,
-                          color: isSel ? primaryColor : isHovered ? cat.color : "rgba(255,255,255,0.3)",
+                          color: isSel ? primaryColor : isHovered ? cat.color : "rgba(243,233,220,0.3)",
                           filter: isSel ? `drop-shadow(0 0 6px ${primaryColor})` : isHovered ? `drop-shadow(0 0 3px ${cat.color}99)` : "none",
                           minWidth: 18,
                           textAlign: "center",
@@ -231,7 +231,7 @@ export function ModuleGrid({
                           className="hud-label"
                           style={{
                             fontSize: 10,
-                            color: isSel ? primaryColor : isHovered ? "rgba(255,255,255,0.78)" : "rgba(255,255,255,0.5)",
+                            color: isSel ? primaryColor : isHovered ? "rgba(243,233,220,0.78)" : "rgba(243,233,220,0.5)",
                             letterSpacing: "0.1em",
                             fontWeight: isSel ? 700 : 500,
                             textShadow: isSel ? `0 0 6px ${primaryColor}66` : "none",
@@ -242,7 +242,7 @@ export function ModuleGrid({
                         <div
                           style={{
                             fontSize: 8.5,
-                            color: isSel ? "rgba(255,255,255,0.45)" : "rgba(255,255,255,0.2)",
+                            color: isSel ? "rgba(243,233,220,0.45)" : "rgba(243,233,220,0.2)",
                             marginTop: 1,
                             whiteSpace: "nowrap",
                             overflow: "hidden",
@@ -261,15 +261,15 @@ export function ModuleGrid({
                             alignItems: "center",
                             gap: 3,
                             padding: "1px 4px",
-                            background: "rgba(16,185,129,0.12)",
-                            border: "1px solid rgba(16,185,129,0.35)",
+                            background: "rgba(150,178,128,0.12)",
+                            border: "1px solid rgba(150,178,128,0.35)",
                             borderRadius: 2,
                             fontSize: 7,
-                            color: "#10B981",
-                            fontFamily: "'Share Tech Mono', monospace",
+                            color: "#96B280",
+                            fontFamily: "'Manrope', monospace",
                             fontWeight: 700,
                             letterSpacing: "0.12em",
-                            boxShadow: "0 0 4px rgba(16,185,129,0.4)",
+                            boxShadow: "0 0 4px rgba(150,178,128,0.4)",
                             flexShrink: 0,
                           }}
                         >
@@ -277,8 +277,8 @@ export function ModuleGrid({
                             width: 4,
                             height: 4,
                             borderRadius: "50%",
-                            background: "#10B981",
-                            boxShadow: "0 0 4px #10B981",
+                            background: "#96B280",
+                            boxShadow: "0 0 4px #96B280",
                           }} />
                           LIVE
                         </div>
@@ -286,9 +286,9 @@ export function ModuleGrid({
                       {!mod.hasReal && isHovered && (
                         <span style={{
                           fontSize: 9,
-                          color: "rgba(255,255,255,0.18)",
+                          color: "rgba(243,233,220,0.18)",
                           letterSpacing: "0.1em",
-                          fontFamily: "'Share Tech Mono', monospace",
+                          fontFamily: "'Manrope', monospace",
                           flexShrink: 0,
                         }}>
                           →

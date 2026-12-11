@@ -19,6 +19,7 @@ export const ALL_MODULES: readonly OrionModule[] = [
   { id: "sleep",    icon: "☽", label: "SLEEP",         sub: "Rotina · Qualidade · Relax",        cat: "wellness", hasReal: false },
   { id: "creative", icon: "✦", label: "CRIAÇÃO",       sub: "Ideias · Nomes · Conteúdo",         cat: "create",   hasReal: false },
   { id: "entert",   icon: "▷", label: "MÍDIA",         sub: "Filmes · Animes · Séries",          cat: "create",   hasReal: false },
+  { id: "taste",    icon: "♪", label: "GOSTOS",        sub: "YouTube · Spotify · Insta",         cat: "create",   hasReal: true  },
   { id: "gaming",   icon: "▣", label: "GAMING",        sub: "Deals · Builds · Companion",        cat: "create",   hasReal: false },
   { id: "chef",     icon: "◍", label: "CHEF",          sub: "Receitas · Nutrição · Compras",     cat: "create",   hasReal: false },
   { id: "travel",   icon: "◁", label: "TRAVEL",        sub: "Passagens · Deals · Roteiros",      cat: "explore",  hasReal: false },
@@ -37,12 +38,12 @@ export const ALL_MODULES: readonly OrionModule[] = [
 ];
 
 export const MODULE_CATS: Record<string, ModuleCategoryMeta> = {
-  core:     { label: "CORE",        color: "#00D4FF" },
-  growth:   { label: "CRESCIMENTO", color: "#F59E0B" },
-  wellness: { label: "BEM-ESTAR",   color: "#10B981" },
-  create:   { label: "CRIAÇÃO",     color: "#7C3AED" },
-  explore:  { label: "EXPLORAR",    color: "#EC4899" },
-  system:   { label: "SISTEMA",     color: "#64748B" },
+  core:     { label: "CORE",        color: "#D4AF6A" },
+  growth:   { label: "CRESCIMENTO", color: "#E0A458" },
+  wellness: { label: "BEM-ESTAR",   color: "#96B280" },
+  create:   { label: "CRIAÇÃO",     color: "#A8636E" },
+  explore:  { label: "EXPLORAR",    color: "#C77D8A" },
+  system:   { label: "SISTEMA",     color: "#8C7B6E" },
 };
 
 export const QUICK_COMMANDS: readonly string[] = [

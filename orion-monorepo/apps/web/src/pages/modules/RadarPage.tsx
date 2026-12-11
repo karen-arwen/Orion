@@ -10,7 +10,7 @@ import {
   useSearchNews,
 } from "../../hooks/modules/useNews.js";
 
-const PRIMARY = "#EC4899";
+const PRIMARY = "#C77D8A";
 
 type Freshness = "pd" | "pw" | "pm";
 type Tab = "jobs" | "pipeline" | "smart" | "free" | "saved";
@@ -30,7 +30,7 @@ const CATEGORIES: SmartCategory[] = [
     id: "tech_news",
     label: "NOTICIAS TECH",
     icon: "◌",
-    color: "#10B981",
+    color: "#96B280",
     query:
       'tech news 2026 (site:techcrunch.com OR site:theverge.com OR site:tecmundo.com.br OR site:olhardigital.com.br OR site:news.ycombinator.com)',
     freshness: "pd",
@@ -40,7 +40,7 @@ const CATEGORIES: SmartCategory[] = [
     id: "ia",
     label: "IA / LLM",
     icon: "◉",
-    color: "#F59E0B",
+    color: "#E0A458",
     query:
       '("AI" OR "LLM" OR "Claude" OR "GPT" OR "Gemini" OR "agente IA") (release OR launch OR update OR new) (site:anthropic.com OR site:openai.com OR site:techcrunch.com OR site:theverge.com)',
     freshness: "pw",
@@ -50,7 +50,7 @@ const CATEGORIES: SmartCategory[] = [
     id: "games_release",
     label: "GAMES",
     icon: "▣",
-    color: "#7C3AED",
+    color: "#A8636E",
     query:
       '(game OR jogo) (release OR launch OR lancamento OR DLC) 2026 (site:ign.com OR site:gamespot.com OR site:steamcommunity.com OR site:eurogamer.pt)',
     freshness: "pw",
@@ -60,7 +60,7 @@ const CATEGORIES: SmartCategory[] = [
     id: "eventos_geek",
     label: "EVENTOS GEEK BR",
     icon: "▷",
-    color: "#00D4FF",
+    color: "#D4AF6A",
     query:
       '(CCXP OR "Anime Friends" OR "Brasil Game Show" OR BGS OR "Comic Con" OR evento geek) 2026 brasil ingresso',
     freshness: "pm",
@@ -148,8 +148,8 @@ export function RadarPage(): JSX.Element {
                 padding: "8px 14px",
                 fontSize: 10,
                 background: tab === t ? `${PRIMARY}20` : "transparent",
-                border: `1px solid ${tab === t ? PRIMARY : "rgba(255,255,255,0.1)"}`,
-                color: tab === t ? PRIMARY : "rgba(255,255,255,0.42)",
+                border: `1px solid ${tab === t ? PRIMARY : "rgba(243,233,220,0.1)"}`,
+                color: tab === t ? PRIMARY : "rgba(243,233,220,0.42)",
                 borderRadius: 6,
                 cursor: "pointer",
               }}
@@ -164,13 +164,13 @@ export function RadarPage(): JSX.Element {
             <div
               style={{
                 padding: 16,
-                background: "rgba(255,255,255,0.02)",
-                border: "1px solid rgba(0,212,255,0.22)",
+                background: "rgba(243,233,220,0.02)",
+                border: "1px solid rgba(212,175,106,0.22)",
                 borderRadius: 10,
                 marginBottom: 14,
               }}
             >
-              <div className="hud-label" style={{ fontSize: 10, color: "#00D4FF", marginBottom: 12 }}>
+              <div className="hud-label" style={{ fontSize: 10, color: "#D4AF6A", marginBottom: 12 }}>
                 ORQUESTRADOR DE VAGAS
               </div>
               <div className="radar-job-grid">
@@ -205,7 +205,7 @@ export function RadarPage(): JSX.Element {
                     display: "flex",
                     alignItems: "end",
                     gap: 8,
-                    color: "rgba(255,255,255,0.55)",
+                    color: "rgba(243,233,220,0.55)",
                     fontSize: 11,
                   }}
                 >
@@ -224,9 +224,9 @@ export function RadarPage(): JSX.Element {
                 style={{
                   marginTop: 12,
                   padding: "9px 14px",
-                  background: "rgba(0,212,255,0.18)",
-                  border: "1px solid rgba(0,212,255,0.6)",
-                  color: "#00D4FF",
+                  background: "rgba(212,175,106,0.18)",
+                  border: "1px solid rgba(212,175,106,0.6)",
+                  color: "#D4AF6A",
                   borderRadius: 6,
                   cursor: "pointer",
                 }}
@@ -243,7 +243,7 @@ export function RadarPage(): JSX.Element {
                   url={r.url}
                   description={r.description}
                   meta={`${r.fitScore}% fit · ${r.source}${r.signals.length ? ` · ${r.signals.join(" · ")}` : ""}`}
-                  color={r.fitScore >= 70 ? "#10B981" : r.fitScore >= 55 ? "#F59E0B" : "#00D4FF"}
+                  color={r.fitScore >= 70 ? "#96B280" : r.fitScore >= 55 ? "#E0A458" : "#D4AF6A"}
                   onSave={() =>
                     save.mutate({
                       title: r.title,
@@ -263,25 +263,25 @@ export function RadarPage(): JSX.Element {
         {tab === "pipeline" && (
           <div>
             {applications.length === 0 ? (
-              <div style={{ padding: 30, textAlign: "center", background: "rgba(255,255,255,0.015)", border: "1px dashed rgba(236,72,153,0.2)", borderRadius: 10 }}>
+              <div style={{ padding: 30, textAlign: "center", background: "rgba(243,233,220,0.015)", border: "1px dashed rgba(199,125,138,0.2)", borderRadius: 10 }}>
                 <div style={{ fontSize: 28, marginBottom: 10 }}>{String.fromCodePoint(0x1F4CB)}</div>
-                <div style={{ fontSize: 12, color: "rgba(255,255,255,0.4)" }}>Nenhuma candidatura. Busque vagas e clique APLICAR pra adicionar ao pipeline.</div>
+                <div style={{ fontSize: 12, color: "rgba(243,233,220,0.4)" }}>Nenhuma candidatura. Busque vagas e clique APLICAR pra adicionar ao pipeline.</div>
               </div>
             ) : (
               <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))", gap: 12 }}>
                 {(["quero_aplicar", "aplicado", "entrevista", "rejeitado", "aceito"] as const).map((status) => {
-                  const statusMeta = { quero_aplicar: { label: "QUERO APLICAR", color: "#F59E0B" }, aplicado: { label: "APLICADO", color: "#00D4FF" }, entrevista: { label: "ENTREVISTA", color: "#7C3AED" }, rejeitado: { label: "REJEITADO", color: "#EF4444" }, aceito: { label: "ACEITO", color: "#10B981" } };
+                  const statusMeta = { quero_aplicar: { label: "QUERO APLICAR", color: "#E0A458" }, aplicado: { label: "APLICADO", color: "#D4AF6A" }, entrevista: { label: "ENTREVISTA", color: "#A8636E" }, rejeitado: { label: "REJEITADO", color: "#C8685C" }, aceito: { label: "ACEITO", color: "#96B280" } };
                   const meta = statusMeta[status];
                   const apps = applications.filter((a) => a.status === status);
                   return (
-                    <div key={status} style={{ padding: 12, background: "rgba(255,255,255,0.015)", border: `1px solid ${meta.color}22`, borderRadius: 8, minHeight: 120 }}>
+                    <div key={status} style={{ padding: 12, background: "rgba(243,233,220,0.015)", border: `1px solid ${meta.color}22`, borderRadius: 8, minHeight: 120 }}>
                       <div className="hud-label" style={{ fontSize: 9, color: meta.color, marginBottom: 10, paddingBottom: 6, borderBottom: `1px solid ${meta.color}22` }}>{meta.label} ({apps.length})</div>
                       <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
                         {apps.map((a) => (
-                          <div key={a.id} style={{ padding: "6px 8px", background: "rgba(255,255,255,0.02)", border: `1px solid ${meta.color}15`, borderRadius: 4, fontSize: 10 }}>
-                            <a href={a.url} target="_blank" rel="noreferrer" style={{ color: "rgba(255,255,255,0.8)", textDecoration: "none", fontWeight: 600, fontSize: 11 }}>{a.title}</a>
+                          <div key={a.id} style={{ padding: "6px 8px", background: "rgba(243,233,220,0.02)", border: `1px solid ${meta.color}15`, borderRadius: 4, fontSize: 10 }}>
+                            <a href={a.url} target="_blank" rel="noreferrer" style={{ color: "rgba(243,233,220,0.8)", textDecoration: "none", fontWeight: 600, fontSize: 11 }}>{a.title}</a>
                             <div style={{ display: "flex", gap: 3, marginTop: 4, flexWrap: "wrap" }}>
-                              {(["quero_aplicar", "aplicado", "entrevista", "rejeitado", "aceito"] as const).filter((s) => s !== status).map((s) => (<button key={s} onClick={() => updateAppStatus(a.id, s)} style={{ padding: "1px 5px", fontSize: 7, background: "transparent", border: `1px solid ${statusMeta[s].color}30`, color: statusMeta[s].color, borderRadius: 2, cursor: "pointer", fontFamily: "'Share Tech Mono', monospace" }}>{statusMeta[s].label}</button>))}
+                              {(["quero_aplicar", "aplicado", "entrevista", "rejeitado", "aceito"] as const).filter((s) => s !== status).map((s) => (<button key={s} onClick={() => updateAppStatus(a.id, s)} style={{ padding: "1px 5px", fontSize: 7, background: "transparent", border: `1px solid ${statusMeta[s].color}30`, color: statusMeta[s].color, borderRadius: 2, cursor: "pointer", fontFamily: "'Manrope', monospace" }}>{statusMeta[s].label}</button>))}
                             </div>
                           </div>
                         ))}
@@ -305,10 +305,10 @@ export function RadarPage(): JSX.Element {
                   style={{
                     padding: "12px 10px",
                     fontSize: 10,
-                    background: activeCat?.id === c.id ? `${c.color}25` : "rgba(255,255,255,0.02)",
-                    border: `1px solid ${activeCat?.id === c.id ? c.color : "rgba(255,255,255,0.08)"}`,
+                    background: activeCat?.id === c.id ? `${c.color}25` : "rgba(243,233,220,0.02)",
+                    border: `1px solid ${activeCat?.id === c.id ? c.color : "rgba(243,233,220,0.08)"}`,
                     borderLeft: `3px solid ${c.color}`,
-                    color: activeCat?.id === c.id ? c.color : "rgba(255,255,255,0.65)",
+                    color: activeCat?.id === c.id ? c.color : "rgba(243,233,220,0.65)",
                     borderRadius: 6,
                     cursor: "pointer",
                     textAlign: "left",
@@ -377,7 +377,7 @@ export function RadarPage(): JSX.Element {
         {tab === "saved" && (
           <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
             {(saved ?? []).length === 0 && (
-              <div className="hud-label" style={{ color: "rgba(255,255,255,0.25)", textAlign: "center", padding: 40 }}>
+              <div className="hud-label" style={{ color: "rgba(243,233,220,0.25)", textAlign: "center", padding: 40 }}>
                 NADA SALVO AINDA
               </div>
             )}
@@ -410,7 +410,7 @@ export function RadarPage(): JSX.Element {
 function Field(props: { label: string; value: string; onChange: (value: string) => void }): JSX.Element {
   return (
     <label>
-      <span className="hud-label" style={{ display: "block", fontSize: 8, color: "rgba(255,255,255,0.3)", marginBottom: 5 }}>
+      <span className="hud-label" style={{ display: "block", fontSize: 8, color: "rgba(243,233,220,0.3)", marginBottom: 5 }}>
         {props.label}
       </span>
       <input value={props.value} onChange={(e) => props.onChange(e.target.value)} className="orion-input" />
@@ -426,12 +426,12 @@ function SelectField(props: {
 }): JSX.Element {
   return (
     <label>
-      <span className="hud-label" style={{ display: "block", fontSize: 8, color: "rgba(255,255,255,0.3)", marginBottom: 5 }}>
+      <span className="hud-label" style={{ display: "block", fontSize: 8, color: "rgba(243,233,220,0.3)", marginBottom: 5 }}>
         {props.label}
       </span>
       <select value={props.value} onChange={(e) => props.onChange(e.target.value)} className="orion-input">
         {props.options.map(([value, label]) => (
-          <option key={value} value={value} style={{ background: "#0A0F1A", color: "#fff" }}>
+          <option key={value} value={value} style={{ background: "#241A15", color: "#F3E9DC" }}>
             {label}
           </option>
         ))}
@@ -454,19 +454,19 @@ function ResultCard(props: {
     <div
       style={{
         padding: 12,
-        background: "rgba(255,255,255,0.02)",
+        background: "rgba(243,233,220,0.02)",
         border: `1px solid ${props.color}25`,
         borderLeft: `2px solid ${props.color}`,
         borderRadius: 6,
       }}
     >
-      <a href={props.url} target="_blank" rel="noreferrer" style={{ color: "rgba(255,255,255,0.92)", fontWeight: 700, textDecoration: "none" }}>
+      <a href={props.url} target="_blank" rel="noreferrer" style={{ color: "rgba(243,233,220,0.92)", fontWeight: 700, textDecoration: "none" }}>
         {props.title}
       </a>
       <div className="hud-label" style={{ fontSize: 8, color: props.color, margin: "5px 0" }}>
         {props.meta}
       </div>
-      <div style={{ fontSize: 11, color: "rgba(255,255,255,0.55)", lineHeight: 1.5, marginBottom: 8 }}>
+      <div style={{ fontSize: 11, color: "rgba(243,233,220,0.55)", lineHeight: 1.5, marginBottom: 8 }}>
         {props.description.slice(0, 260)}
       </div>
       <div style={{ display: "flex", gap: 6 }}>
@@ -476,7 +476,7 @@ function ResultCard(props: {
         <button onClick={props.onSave} className="orion-link-button">
           {props.saveLabel ?? "SALVAR"}
         </button>
-        {props.onApply && (<button onClick={props.onApply} className="orion-link-button" style={{ color: "#7C3AED", borderColor: "#7C3AED40" }}>PIPELINE</button>)}
+        {props.onApply && (<button onClick={props.onApply} className="orion-link-button" style={{ color: "#A8636E", borderColor: "#A8636E40" }}>PIPELINE</button>)}
       </div>
     </div>
   );

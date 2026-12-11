@@ -5,9 +5,9 @@ import { useTravelPlan } from "../../hooks/modules/useTravel.js";
 import { TimelineRail, type TimelineNode } from "../../components/visual/TimelineRail.js";
 import { TagPill } from "../../components/visual/TagPill.js";
 
-const PRIMARY = "#00D4FF";
-const RISK_COLOR = "#EF4444";
-const ACTION_COLOR = "#10B981";
+const PRIMARY = "#D4AF6A";
+const RISK_COLOR = "#C8685C";
+const ACTION_COLOR = "#96B280";
 
 /* ═══════════════════════════════════════════════════════════════════
    TRAVEL — gerador de roteiro com IA, agora com timeline visual.
@@ -29,15 +29,15 @@ const INTEREST_PRESETS = [
 ];
 
 const PACE_OPTIONS = [
-  { value: "leve", label: "LEVE", color: "#10B981" },
+  { value: "leve", label: "LEVE", color: "#96B280" },
   { value: "equilibrado", label: "EQUILIBRADO", color: PRIMARY },
-  { value: "intenso", label: "INTENSO", color: "#F59E0B" },
+  { value: "intenso", label: "INTENSO", color: "#E0A458" },
 ] as const;
 
 const BUDGET_OPTIONS = [
-  { value: "baixo", label: "BAIXO", color: "#10B981" },
+  { value: "baixo", label: "BAIXO", color: "#96B280" },
   { value: "medio", label: "MEDIO", color: PRIMARY },
-  { value: "alto", label: "ALTO", color: "#EC4899" },
+  { value: "alto", label: "ALTO", color: "#C77D8A" },
 ] as const;
 
 export function TravelPage(): JSX.Element {
@@ -84,7 +84,7 @@ export function TravelPage(): JSX.Element {
         <section className="hud-hero">
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", flexWrap: "wrap", gap: 14 }}>
             <div style={{ flex: 1, minWidth: 240 }}>
-              <span className="hud-label" style={{ color: "rgba(255,255,255,0.4)", fontSize: 8 }}>
+              <span className="hud-label" style={{ color: "rgba(243,233,220,0.4)", fontSize: 8 }}>
                 DESTINO
               </span>
               <input
@@ -95,7 +95,7 @@ export function TravelPage(): JSX.Element {
                   background: "transparent",
                   border: "none",
                   outline: "none",
-                  fontFamily: "'Share Tech Mono', monospace",
+                  fontFamily: "'Manrope', monospace",
                   fontSize: 28,
                   color: PRIMARY,
                   letterSpacing: "0.08em",
@@ -109,7 +109,7 @@ export function TravelPage(): JSX.Element {
                 <TagPill icon="◷" label={`${days} dia${days > 1 ? "s" : ""}`} color={PRIMARY} variant="solid" />
                 <TagPill icon="◆" label={pace} color={PACE_OPTIONS.find((p) => p.value === pace)?.color ?? PRIMARY} />
                 <TagPill icon="$" label={`budget ${budget}`} color={BUDGET_OPTIONS.find((b) => b.value === budget)?.color ?? PRIMARY} />
-                <TagPill label={`${interests.length} interesses`} color="#7C3AED" />
+                <TagPill label={`${interests.length} interesses`} color="#A8636E" />
               </div>
             </div>
           </div>
@@ -124,7 +124,7 @@ export function TravelPage(): JSX.Element {
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: 14, marginBottom: 14 }}>
             {/* Dias */}
             <div>
-              <div className="hud-label" style={{ color: "rgba(255,255,255,0.4)", fontSize: 8, marginBottom: 6 }}>DIAS</div>
+              <div className="hud-label" style={{ color: "rgba(243,233,220,0.4)", fontSize: 8, marginBottom: 6 }}>DIAS</div>
               <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
                 <button
                   onClick={() => setDays((d) => Math.max(1, d - 1))}
@@ -132,7 +132,7 @@ export function TravelPage(): JSX.Element {
                   style={{ padding: "6px 12px", color: PRIMARY, borderColor: `${PRIMARY}44` }}
                 >−</button>
                 <strong style={{
-                  fontFamily: "'Share Tech Mono', monospace",
+                  fontFamily: "'Manrope', monospace",
                   fontSize: 26,
                   color: PRIMARY,
                   textShadow: `0 0 8px ${PRIMARY}66`,
@@ -149,7 +149,7 @@ export function TravelPage(): JSX.Element {
 
             {/* Pace */}
             <div>
-              <div className="hud-label" style={{ color: "rgba(255,255,255,0.4)", fontSize: 8, marginBottom: 6 }}>RITMO</div>
+              <div className="hud-label" style={{ color: "rgba(243,233,220,0.4)", fontSize: 8, marginBottom: 6 }}>RITMO</div>
               <div style={{ display: "flex", gap: 5, flexWrap: "wrap" }}>
                 {PACE_OPTIONS.map((p) => (
                   <TagPill
@@ -166,7 +166,7 @@ export function TravelPage(): JSX.Element {
 
             {/* Budget */}
             <div>
-              <div className="hud-label" style={{ color: "rgba(255,255,255,0.4)", fontSize: 8, marginBottom: 6 }}>ORCAMENTO</div>
+              <div className="hud-label" style={{ color: "rgba(243,233,220,0.4)", fontSize: 8, marginBottom: 6 }}>ORCAMENTO</div>
               <div style={{ display: "flex", gap: 5, flexWrap: "wrap" }}>
                 {BUDGET_OPTIONS.map((b) => (
                   <TagPill
@@ -183,7 +183,7 @@ export function TravelPage(): JSX.Element {
           </div>
 
           <div style={{ marginBottom: 14 }}>
-            <div className="hud-label" style={{ color: "rgba(255,255,255,0.4)", fontSize: 8, marginBottom: 8 }}>
+            <div className="hud-label" style={{ color: "rgba(243,233,220,0.4)", fontSize: 8, marginBottom: 8 }}>
               INTERESSES (toque para incluir/excluir)
             </div>
             <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
@@ -232,10 +232,10 @@ export function TravelPage(): JSX.Element {
             <section className="dash-section" style={{ animation: "fadeUp 0.5s ease both" }}>
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: 14, gap: 12, flexWrap: "wrap" }}>
                 <div>
-                  <span className="hud-label" style={{ color: "rgba(255,255,255,0.4)", fontSize: 8 }}>ROTEIRO GERADO</span>
+                  <span className="hud-label" style={{ color: "rgba(243,233,220,0.4)", fontSize: 8 }}>ROTEIRO GERADO</span>
                   <strong style={{
                     display: "block",
-                    fontFamily: "'Share Tech Mono', monospace",
+                    fontFamily: "'Manrope', monospace",
                     fontSize: 20,
                     color: PRIMARY,
                     marginTop: 4,
@@ -246,13 +246,13 @@ export function TravelPage(): JSX.Element {
                 </div>
                 <TagPill label={`${plan.data.days.length} dias mapeados`} color={ACTION_COLOR} variant="solid" />
               </div>
-              <p style={{ fontSize: 13, color: "rgba(255,255,255,0.66)", lineHeight: 1.6, marginBottom: 14 }}>
+              <p style={{ fontSize: 13, color: "rgba(243,233,220,0.66)", lineHeight: 1.6, marginBottom: 14 }}>
                 {plan.data.summary}
               </p>
 
               {plan.data.assumptions.length > 0 && (
                 <div style={{ marginBottom: 16 }}>
-                  <div className="hud-label" style={{ color: "rgba(255,255,255,0.35)", fontSize: 8, marginBottom: 6 }}>
+                  <div className="hud-label" style={{ color: "rgba(243,233,220,0.35)", fontSize: 8, marginBottom: 6 }}>
                     PREMISSAS
                   </div>
                   <div style={{ display: "flex", flexWrap: "wrap", gap: 5 }}>
@@ -271,10 +271,10 @@ export function TravelPage(): JSX.Element {
                   title: d.title,
                   body: (
                     <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
-                      <DaySegment icon="☀" label="MANHA" text={d.morning} color="#F59E0B" />
+                      <DaySegment icon="☀" label="MANHA" text={d.morning} color="#E0A458" />
                       <DaySegment icon="◐" label="TARDE" text={d.afternoon} color={PRIMARY} />
-                      <DaySegment icon="☾" label="NOITE" text={d.night} color="#7C3AED" />
-                      <DaySegment icon="◇" label="LOGISTICA" text={d.logistics} color="rgba(255,255,255,0.5)" />
+                      <DaySegment icon="☾" label="NOITE" text={d.night} color="#A8636E" />
+                      <DaySegment icon="◇" label="LOGISTICA" text={d.logistics} color="rgba(243,233,220,0.5)" />
                     </div>
                   ),
                 }))}
@@ -291,7 +291,7 @@ export function TravelPage(): JSX.Element {
                     {plan.data.risks.map((risk) => (
                       <li key={risk} style={{
                         fontSize: 12.5,
-                        color: "rgba(255,255,255,0.72)",
+                        color: "rgba(243,233,220,0.72)",
                         lineHeight: 1.5,
                         paddingLeft: 14,
                         position: "relative",
@@ -322,7 +322,7 @@ export function TravelPage(): JSX.Element {
                     {plan.data.nextActions.map((action, i) => (
                       <li key={action} style={{
                         fontSize: 12.5,
-                        color: "rgba(255,255,255,0.72)",
+                        color: "rgba(243,233,220,0.72)",
                         lineHeight: 1.5,
                         paddingLeft: 24,
                         position: "relative",
@@ -331,7 +331,7 @@ export function TravelPage(): JSX.Element {
                           position: "absolute",
                           left: 0,
                           top: 1,
-                          fontFamily: "'Share Tech Mono', monospace",
+                          fontFamily: "'Manrope', monospace",
                           color: ACTION_COLOR,
                           fontSize: 11,
                           fontWeight: 700,
@@ -350,7 +350,7 @@ export function TravelPage(): JSX.Element {
 
 
         {/* Flight Monitor */}
-        <section style={{ marginTop: 20, padding: 18, background: "linear-gradient(135deg, rgba(0,212,255,0.05), transparent)", border: "1px solid rgba(0,212,255,0.15)", borderRadius: 12 }}>
+        <section style={{ marginTop: 20, padding: 18, background: "linear-gradient(135deg, rgba(212,175,106,0.05), transparent)", border: "1px solid rgba(212,175,106,0.15)", borderRadius: 12 }}>
           <div className="hud-label" style={{ fontSize: 10, color: PRIMARY, letterSpacing: "0.12em", marginBottom: 14 }}>{"\u{2708}"} MONITOR DE VOOS</div>
           <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginBottom: 12 }}>
             <input value={flightOrigin} onChange={(e) => setFlightOrigin(e.target.value)} placeholder="Origem (ex: GRU)" className="orion-input" style={{ flex: 1, minWidth: 80 }} />
@@ -359,20 +359,20 @@ export function TravelPage(): JSX.Element {
             <button onClick={addFlightMonitor} disabled={!flightOrigin.trim() || !flightDest.trim()} className="orion-command" style={{ color: PRIMARY, borderColor: PRIMARY + "55", background: PRIMARY + "14" }}>+ MONITORAR</button>
           </div>
           {monitoredFlights.length === 0 ? (
-            <div style={{ padding: 16, textAlign: "center", color: "rgba(255,255,255,0.3)", fontSize: 11, border: "1px dashed rgba(0,212,255,0.15)", borderRadius: 6 }}>Adicione rotas para monitorar. O ORION avisa quando encontrar preços bons.</div>
+            <div style={{ padding: 16, textAlign: "center", color: "rgba(243,233,220,0.3)", fontSize: 11, border: "1px dashed rgba(212,175,106,0.15)", borderRadius: 6 }}>Adicione rotas para monitorar. O NEXUS avisa quando encontrar preços bons.</div>
           ) : (
             <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
               {monitoredFlights.map((f) => (
-                <div key={f.id} style={{ padding: "10px 14px", background: "rgba(255,255,255,0.02)", border: "1px solid rgba(0,212,255,0.15)", borderLeft: "3px solid " + PRIMARY, borderRadius: 6, display: "flex", alignItems: "center", gap: 12 }}>
-                  <span style={{ fontFamily: "'Share Tech Mono', monospace", fontSize: 13, color: PRIMARY, fontWeight: 700 }}>{f.origin} {"\u{2192}"} {f.dest}</span>
-                  {f.maxPrice > 0 && (<span style={{ fontSize: 10, color: "rgba(255,255,255,0.4)", fontFamily: "'Share Tech Mono', monospace" }}>{"\u{2264}"} R${f.maxPrice}</span>)}
-                  <span style={{ fontSize: 9, color: "rgba(255,255,255,0.25)", marginLeft: "auto" }}>monitorando</span>
-                  <button onClick={() => setMonitoredFlights((prev) => prev.filter((x) => x.id !== f.id))} style={{ padding: "2px 6px", fontSize: 10, background: "transparent", border: "1px solid rgba(239,68,68,0.2)", color: "rgba(239,68,68,0.5)", borderRadius: 3, cursor: "pointer" }}>x</button>
+                <div key={f.id} style={{ padding: "10px 14px", background: "rgba(243,233,220,0.02)", border: "1px solid rgba(212,175,106,0.15)", borderLeft: "3px solid " + PRIMARY, borderRadius: 6, display: "flex", alignItems: "center", gap: 12 }}>
+                  <span style={{ fontFamily: "'Manrope', monospace", fontSize: 13, color: PRIMARY, fontWeight: 700 }}>{f.origin} {"\u{2192}"} {f.dest}</span>
+                  {f.maxPrice > 0 && (<span style={{ fontSize: 10, color: "rgba(243,233,220,0.4)", fontFamily: "'Manrope', monospace" }}>{"\u{2264}"} R${f.maxPrice}</span>)}
+                  <span style={{ fontSize: 9, color: "rgba(243,233,220,0.25)", marginLeft: "auto" }}>monitorando</span>
+                  <button onClick={() => setMonitoredFlights((prev) => prev.filter((x) => x.id !== f.id))} style={{ padding: "2px 6px", fontSize: 10, background: "transparent", border: "1px solid rgba(200,104,92,0.2)", color: "rgba(200,104,92,0.5)", borderRadius: 3, cursor: "pointer" }}>x</button>
                 </div>
               ))}
             </div>
           )}
-          <div style={{ marginTop: 10, fontSize: 10, color: "rgba(255,255,255,0.2)", fontFamily: "'Share Tech Mono', monospace" }}>{"\u{1F6C8}"} Monitoramento via Brave Search · Notificação push quando preço cair</div>
+          <div style={{ marginTop: 10, fontSize: 10, color: "rgba(243,233,220,0.2)", fontFamily: "'Manrope', monospace" }}>{"\u{1F6C8}"} Monitoramento via Brave Search · Notificação push quando preço cair</div>
         </section>
 
       </div>
@@ -393,7 +393,7 @@ function DaySegment({ icon, label, text, color }: { icon: string; label: string;
       <span style={{ fontSize: 12, color, marginTop: 2, minWidth: 14, textShadow: `0 0 4px ${color}` }}>{icon}</span>
       <div style={{ flex: 1 }}>
         <span style={{
-          fontFamily: "'Share Tech Mono', monospace",
+          fontFamily: "'Manrope', monospace",
           fontSize: 8,
           color,
           letterSpacing: "0.22em",
@@ -401,7 +401,7 @@ function DaySegment({ icon, label, text, color }: { icon: string; label: string;
         }}>
           {label}
         </span>
-        <span style={{ fontSize: 12, color: "rgba(255,255,255,0.65)", lineHeight: 1.5 }}>
+        <span style={{ fontSize: 12, color: "rgba(243,233,220,0.65)", lineHeight: 1.5 }}>
           {text}
         </span>
       </div>

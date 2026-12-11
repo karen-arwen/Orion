@@ -6,15 +6,15 @@ import { Particles } from "../components/visual/Particles.js";
 import { NeuralRing } from "../components/visual/NeuralRing.js";
 import { api } from "../lib/api.js";
 
-const PRIMARY = "#00D4FF";
+const PRIMARY = "#D4AF6A";
 
 type CommunicationStyle = "direto" | "detalhado" | "estrategico" | "provocativo";
 type DecisionStyle = "rapido" | "analitico" | "cauteloso";
 
 const MODE_OPTIONS: Array<{ id: OrionMode; label: string; desc: string; color: string }> = [
-  { id: "SILENCIOSO", label: "SILENCIOSO", desc: "So alertas criticos. Zero ruido.", color: "#64748B" },
+  { id: "SILENCIOSO", label: "SILENCIOSO", desc: "So alertas criticos. Zero ruido.", color: "#8C7B6E" },
   { id: "NORMAL", label: "NORMAL", desc: "Proativo com bom senso. Sugere quando agrega.", color: PRIMARY },
-  { id: "STARK", label: "STARK", desc: "Antecipa, cruza sinais e provoca movimento.", color: "#F59E0B" },
+  { id: "STARK", label: "STARK", desc: "Antecipa, cruza sinais e provoca movimento.", color: "#E0A458" },
 ];
 
 const FOCUS_AREAS = [
@@ -115,8 +115,8 @@ export function OnboardingScreen(): JSX.Element {
       <header className="onboarding-header">
         <NeuralRing color={PRIMARY} size={46} />
         <div>
-          <div className="hud-label text-glow" style={{ fontSize: 18, color: PRIMARY }}>O.R.I.O.N</div>
-          <div className="hud-label" style={{ fontSize: 9, color: "rgba(255,255,255,0.32)", marginTop: 2 }}>
+          <div className="hud-label text-glow" style={{ fontSize: 18, color: PRIMARY }}>NEXUS</div>
+          <div className="hud-label" style={{ fontSize: 9, color: "rgba(243,233,220,0.32)", marginTop: 2 }}>
             CALIBRACAO INICIAL · PASSO {step} DE 5
           </div>
         </div>
@@ -232,7 +232,7 @@ export function OnboardingScreen(): JSX.Element {
           </button>
         ) : (
           <button onClick={handleComplete} disabled={submitting} className="orion-command onboarding-next">
-            {submitting ? "CALIBRANDO..." : "INICIALIZAR ORION"}
+            {submitting ? "CALIBRANDO..." : "INICIALIZAR NEXUS"}
           </button>
         )}
       </footer>

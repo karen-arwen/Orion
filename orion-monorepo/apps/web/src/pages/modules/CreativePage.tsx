@@ -10,13 +10,13 @@ import {
   useUpdateIdea,
 } from "../../hooks/modules/useCreative.js";
 
-const PRIMARY = "#EC4899";
+const PRIMARY = "#C77D8A";
 
 const COLUMNS: Array<{ id: IdeaStatus; label: string; color: string }> = [
-  { id: "ideia", label: "IDEIA", color: "#64748B" },
-  { id: "rascunho", label: "RASCUNHO", color: "#00D4FF" },
-  { id: "agendado", label: "AGENDADO", color: "#F59E0B" },
-  { id: "publicado", label: "PUBLICADO", color: "#10B981" },
+  { id: "ideia", label: "IDEIA", color: "#8C7B6E" },
+  { id: "rascunho", label: "RASCUNHO", color: "#D4AF6A" },
+  { id: "agendado", label: "AGENDADO", color: "#E0A458" },
+  { id: "publicado", label: "PUBLICADO", color: "#96B280" },
 ];
 
 const FORMATS = ["reels", "tiktok", "carrossel", "stories", "unboxing", "haul", "review", "tutorial", "thread", "blog", "video", "foto"];
@@ -56,7 +56,7 @@ export function CreativePage(): JSX.Element {
           style={{
             padding: 16,
             marginBottom: 18,
-            background: "linear-gradient(135deg, rgba(236,72,153,0.1), transparent)",
+            background: "linear-gradient(135deg, rgba(199,125,138,0.1), transparent)",
             border: `1px solid ${PRIMARY}30`,
             borderRadius: 10,
           }}
@@ -70,17 +70,17 @@ export function CreativePage(): JSX.Element {
               onChange={(e) => setNiche(e.target.value)}
               style={{
                 padding: "8px 10px",
-                background: "rgba(255,255,255,0.04)",
+                background: "rgba(243,233,220,0.04)",
                 border: `1px solid ${PRIMARY}40`,
                 borderRadius: 6,
-                color: "#fff",
+                color: "#F3E9DC",
                 fontSize: 12,
-                fontFamily: "'Rajdhani', sans-serif",
+                fontFamily: "'Manrope', sans-serif",
                 outline: "none",
               }}
             >
               {["geral", "ugc", "kpop", "fanmade", "lifestyle", "geek", "anime", "games", "make", "dev", "moda", "culinaria"].map((n) => (
-                <option key={n} value={n} style={{ background: "#0A0F1A" }}>{n}</option>
+                <option key={n} value={n} style={{ background: "#241A15" }}>{n}</option>
               ))}
             </select>
             <input
@@ -91,12 +91,12 @@ export function CreativePage(): JSX.Element {
                 flex: 1,
                 minWidth: 200,
                 padding: "8px 10px",
-                background: "rgba(255,255,255,0.02)",
-                border: "1px solid rgba(255,255,255,0.08)",
+                background: "rgba(243,233,220,0.02)",
+                border: "1px solid rgba(243,233,220,0.08)",
                 borderRadius: 6,
-                color: "#fff",
+                color: "#F3E9DC",
                 fontSize: 12,
-                fontFamily: "'Rajdhani', sans-serif",
+                fontFamily: "'Manrope', sans-serif",
                 outline: "none",
               }}
             />
@@ -118,7 +118,7 @@ export function CreativePage(): JSX.Element {
             </button>
           </div>
           {generate.data && generate.data.length > 0 && (
-            <div style={{ marginTop: 10, fontSize: 11, color: "#10B981" }}>
+            <div style={{ marginTop: 10, fontSize: 11, color: "#96B280" }}>
               ✓ {generate.data.length} ideias geradas e salvas como "IDEIA"
             </div>
           )}
@@ -131,8 +131,8 @@ export function CreativePage(): JSX.Element {
             gap: 8,
             marginBottom: 18,
             padding: 12,
-            background: "rgba(255,255,255,0.02)",
-            border: "1px solid rgba(255,255,255,0.05)",
+            background: "rgba(243,233,220,0.02)",
+            border: "1px solid rgba(243,233,220,0.05)",
             borderRadius: 8,
             flexWrap: "wrap",
           }}
@@ -146,13 +146,13 @@ export function CreativePage(): JSX.Element {
               flex: 1,
               minWidth: 200,
               padding: "8px 10px",
-              background: "rgba(255,255,255,0.02)",
-              border: "1px solid rgba(255,255,255,0.08)",
+              background: "rgba(243,233,220,0.02)",
+              border: "1px solid rgba(243,233,220,0.08)",
               borderRadius: 6,
-              color: "#fff",
+              color: "#F3E9DC",
               fontSize: 13,
               outline: "none",
-              fontFamily: "'Rajdhani', sans-serif",
+              fontFamily: "'Manrope', sans-serif",
             }}
           />
           <select
@@ -160,17 +160,17 @@ export function CreativePage(): JSX.Element {
             onChange={(e) => setNewFormat(e.target.value)}
             style={{
               padding: "8px 10px",
-              background: "rgba(255,255,255,0.04)",
-              border: "1px solid rgba(255,255,255,0.1)",
+              background: "rgba(243,233,220,0.04)",
+              border: "1px solid rgba(243,233,220,0.1)",
               borderRadius: 6,
-              color: "#fff",
+              color: "#F3E9DC",
               fontSize: 12,
-              fontFamily: "'Share Tech Mono', monospace",
+              fontFamily: "'Manrope', monospace",
               outline: "none",
             }}
           >
             {FORMATS.map((f) => (
-              <option key={f} value={f} style={{ background: "#0A0F1A" }}>{f}</option>
+              <option key={f} value={f} style={{ background: "#241A15" }}>{f}</option>
             ))}
           </select>
           <button
@@ -180,9 +180,9 @@ export function CreativePage(): JSX.Element {
             style={{
               padding: "8px 14px",
               fontSize: 10,
-              background: "rgba(255,255,255,0.05)",
-              border: "1px solid rgba(255,255,255,0.15)",
-              color: "rgba(255,255,255,0.7)",
+              background: "rgba(243,233,220,0.05)",
+              border: "1px solid rgba(243,233,220,0.15)",
+              color: "rgba(243,233,220,0.7)",
               borderRadius: 6,
               cursor: newTitle.trim() ? "pointer" : "not-allowed",
               opacity: newTitle.trim() ? 1 : 0.4,
@@ -195,7 +195,7 @@ export function CreativePage(): JSX.Element {
         {isLoading && (
           <div
             className="hud-label"
-            style={{ color: "rgba(255,255,255,0.4)", padding: 40, textAlign: "center" }}
+            style={{ color: "rgba(243,233,220,0.4)", padding: 40, textAlign: "center" }}
           >
             ◌ carregando…
           </div>
@@ -209,7 +209,7 @@ export function CreativePage(): JSX.Element {
                 key={col.id}
                 style={{
                   padding: 12,
-                  background: "rgba(255,255,255,0.015)",
+                  background: "rgba(243,233,220,0.015)",
                   border: `1px solid ${col.color}25`,
                   borderRadius: 10,
                   minHeight: 300,
@@ -241,8 +241,8 @@ export function CreativePage(): JSX.Element {
                     <div
                       style={{
                         fontSize: 10,
-                        color: "rgba(255,255,255,0.15)",
-                        fontFamily: "'Share Tech Mono', monospace",
+                        color: "rgba(243,233,220,0.15)",
+                        fontFamily: "'Manrope', monospace",
                         textAlign: "center",
                         padding: 16,
                       }}
@@ -280,7 +280,7 @@ function IdeaCard({ idea, color, onMove, onDelete }: IdeaCardProps): JSX.Element
     <div
       style={{
         padding: 10,
-        background: "rgba(255,255,255,0.03)",
+        background: "rgba(243,233,220,0.03)",
         border: `1px solid ${color}22`,
         borderLeft: `3px solid ${color}`,
         borderRadius: 6,
@@ -289,13 +289,13 @@ function IdeaCard({ idea, color, onMove, onDelete }: IdeaCardProps): JSX.Element
     >
       <div
         onClick={() => setOpen((p) => !p)}
-        style={{ color: "rgba(255,255,255,0.9)", marginBottom: 6, lineHeight: 1.4, cursor: "pointer" }}
+        style={{ color: "rgba(243,233,220,0.9)", marginBottom: 6, lineHeight: 1.4, cursor: "pointer" }}
       >
         {idea.title}
       </div>
       <div
         className="hud-label"
-        style={{ fontSize: 8, color: "rgba(255,255,255,0.3)", marginBottom: 6 }}
+        style={{ fontSize: 8, color: "rgba(243,233,220,0.3)", marginBottom: 6 }}
       >
         {idea.format} · {idea.niche}
       </div>
@@ -307,7 +307,7 @@ function IdeaCard({ idea, color, onMove, onDelete }: IdeaCardProps): JSX.Element
             background: "rgba(0,0,0,0.2)",
             borderRadius: 4,
             fontSize: 11,
-            color: "rgba(255,255,255,0.65)",
+            color: "rgba(243,233,220,0.65)",
             whiteSpace: "pre-wrap",
             lineHeight: 1.5,
           }}
@@ -327,8 +327,8 @@ function IdeaCard({ idea, color, onMove, onDelete }: IdeaCardProps): JSX.Element
                 padding: "2px 6px",
                 fontSize: 8,
                 background: "transparent",
-                border: "1px solid rgba(255,255,255,0.1)",
-                color: "rgba(255,255,255,0.4)",
+                border: "1px solid rgba(243,233,220,0.1)",
+                color: "rgba(243,233,220,0.4)",
                 borderRadius: 3,
                 cursor: "pointer",
               }}
@@ -343,8 +343,8 @@ function IdeaCard({ idea, color, onMove, onDelete }: IdeaCardProps): JSX.Element
             padding: "2px 6px",
             fontSize: 8,
             background: "transparent",
-            border: "1px solid rgba(239,68,68,0.2)",
-            color: "rgba(239,68,68,0.7)",
+            border: "1px solid rgba(200,104,92,0.2)",
+            color: "rgba(200,104,92,0.7)",
             borderRadius: 3,
             cursor: "pointer",
           }}

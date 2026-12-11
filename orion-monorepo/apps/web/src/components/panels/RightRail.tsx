@@ -12,9 +12,9 @@ interface RightRailProps {
 }
 
 const MODE_COLORS: Record<OrionMode, string> = {
-  SILENCIOSO: "#64748B",
-  NORMAL: "#00D4FF",
-  STARK: "#F59E0B",
+  SILENCIOSO: "#8C7B6E",
+  NORMAL: "#D4AF6A",
+  STARK: "#E0A458",
 };
 
 export function RightRail({
@@ -29,12 +29,12 @@ export function RightRail({
   const color = profile.theme.primary;
 
   const statusRows: Array<{ label: string; state: string; color: string }> = [
-    { label: "Núcleo IA", state: "ONLINE", color: "#10B981" },
-    { label: "Gmail MCP", state: connectedProviders.includes("gmail") ? "CONECTADO" : "OFF", color: connectedProviders.includes("gmail") ? "#10B981" : "#64748B" },
-    { label: "Calendar MCP", state: connectedProviders.includes("gcal") ? "CONECTADO" : "OFF", color: connectedProviders.includes("gcal") ? "#10B981" : "#64748B" },
-    { label: "Drive MCP", state: connectedProviders.includes("gdrive") ? "CONECTADO" : "OFF", color: connectedProviders.includes("gdrive") ? "#10B981" : "#64748B" },
-    { label: "Memória", state: "ATIVA", color: "#10B981" },
-    { label: "Modo", state: mode, color: MODE_COLORS[mode] ?? "#00D4FF" },
+    { label: "Núcleo IA", state: "ONLINE", color: "#96B280" },
+    { label: "Gmail MCP", state: connectedProviders.includes("gmail") ? "CONECTADO" : "OFF", color: connectedProviders.includes("gmail") ? "#96B280" : "#8C7B6E" },
+    { label: "Calendar MCP", state: connectedProviders.includes("gcal") ? "CONECTADO" : "OFF", color: connectedProviders.includes("gcal") ? "#96B280" : "#8C7B6E" },
+    { label: "Drive MCP", state: connectedProviders.includes("gdrive") ? "CONECTADO" : "OFF", color: connectedProviders.includes("gdrive") ? "#96B280" : "#8C7B6E" },
+    { label: "Memória", state: "ATIVA", color: "#96B280" },
+    { label: "Modo", state: mode, color: MODE_COLORS[mode] ?? "#D4AF6A" },
   ];
 
   return (
@@ -46,11 +46,11 @@ export function RightRail({
         display: "flex",
         flexDirection: "column",
         gap: 14,
-        background: "linear-gradient(180deg, rgba(255,255,255,0.01), transparent)",
+        background: "linear-gradient(180deg, rgba(243,233,220,0.01), transparent)",
       }}
     >
       <div>
-        <div className="hud-label" style={{ fontSize: 8, color: "rgba(255,255,255,0.13)", marginBottom: 10 }}>
+        <div className="hud-label" style={{ fontSize: 8, color: "rgba(243,233,220,0.13)", marginBottom: 10 }}>
           ALERTAS PROATIVOS · {alerts.length}
         </div>
         <div style={{ maxHeight: 340, overflowY: "auto", paddingRight: 2 }}>
@@ -59,7 +59,7 @@ export function RightRail({
               className="hud-label"
               style={{
                 fontSize: 10,
-                color: "rgba(255,255,255,0.13)",
+                color: "rgba(243,233,220,0.13)",
                 textAlign: "center",
                 padding: 16,
                 lineHeight: 1.8,
@@ -83,7 +83,7 @@ export function RightRail({
       </div>
 
       <div>
-        <div className="hud-label" style={{ fontSize: 8, color: "rgba(255,255,255,0.13)", marginBottom: 8 }}>
+        <div className="hud-label" style={{ fontSize: 8, color: "rgba(243,233,220,0.13)", marginBottom: 8 }}>
           STATUS
         </div>
         {statusRows.map((s) => (
@@ -94,10 +94,10 @@ export function RightRail({
               justifyContent: "space-between",
               alignItems: "center",
               padding: "6px 0",
-              borderBottom: "1px solid rgba(255,255,255,0.02)",
+              borderBottom: "1px solid rgba(243,233,220,0.02)",
             }}
           >
-            <span style={{ fontSize: 10, color: "rgba(255,255,255,0.21)" }}>{s.label}</span>
+            <span style={{ fontSize: 10, color: "rgba(243,233,220,0.21)" }}>{s.label}</span>
             <span
               className="hud-label"
               style={{ fontSize: 8, color: s.color, textShadow: `0 0 6px ${s.color}40` }}
@@ -109,19 +109,19 @@ export function RightRail({
       </div>
 
       <div>
-        <div className="hud-label" style={{ fontSize: 8, color: "rgba(255,255,255,0.13)", marginBottom: 10 }}>
+        <div className="hud-label" style={{ fontSize: 8, color: "rgba(243,233,220,0.13)", marginBottom: 10 }}>
           PROJETOS
         </div>
         {projects.length === 0 ? (
-          <div style={{ fontSize: 10, color: "rgba(255,255,255,0.18)" }}>—</div>
+          <div style={{ fontSize: 10, color: "rgba(243,233,220,0.18)" }}>—</div>
         ) : (
           projects.map((p) => (
             <div key={p.id} style={{ marginBottom: 9 }}>
               <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 4 }}>
-                <span style={{ fontSize: 10, color: "rgba(255,255,255,0.66)" }}>{p.name}</span>
-                <span style={{ fontSize: 8, color: "rgba(255,255,255,0.15)" }}>{p.progress}%</span>
+                <span style={{ fontSize: 10, color: "rgba(243,233,220,0.66)" }}>{p.name}</span>
+                <span style={{ fontSize: 8, color: "rgba(243,233,220,0.15)" }}>{p.progress}%</span>
               </div>
-              <div style={{ height: 2.5, background: "rgba(255,255,255,0.03)", borderRadius: 2 }}>
+              <div style={{ height: 2.5, background: "rgba(243,233,220,0.03)", borderRadius: 2 }}>
                 <div
                   style={{
                     width: `${p.progress}%`,
@@ -143,13 +143,13 @@ export function RightRail({
           marginTop: "auto",
           textAlign: "center",
           padding: "10px 0",
-          borderTop: "1px solid rgba(255,255,255,0.02)",
+          borderTop: "1px solid rgba(243,233,220,0.02)",
           fontSize: 8,
-          color: "rgba(255,255,255,0.07)",
+          color: "rgba(243,233,220,0.07)",
           lineHeight: 2,
         }}
       >
-        O.R.I.O.N v2.0 · SaaS READY
+        NEXUS · powered by ORION
         <br />
         MODO {mode}
         <br />

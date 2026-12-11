@@ -40,7 +40,7 @@ function ensureStyles(): void {
 }
 
 const baseStyle: CSSProperties = {
-  background: "rgba(0, 212, 255, 0.08)",
+  background: "rgba(212,175,106, 0.08)",
   position: "relative",
   overflow: "hidden",
   animation: "hud-skeleton-pulse 2s ease-in-out infinite",
@@ -52,12 +52,12 @@ const sweepStyle: CSSProperties = {
   left: 0,
   right: 0,
   bottom: 0,
-  background: "linear-gradient(90deg, transparent, rgba(0, 212, 255, 0.06), transparent)",
+  background: "linear-gradient(90deg, transparent, rgba(212,175,106, 0.06), transparent)",
   animation: "hud-skeleton-sweep 1.8s ease-in-out infinite",
 };
 
 /**
- * Skeleton loading HUD-style do ORION.
+ * Skeleton loading HUD-style do NEXUS.
  * Usa a paleta cyan com animação de sweep sutil.
  */
 export function HudSkeleton({
@@ -88,10 +88,10 @@ export function HudSkeleton({
       <div
         className={className}
         style={{
-          border: "1px solid rgba(0, 212, 255, 0.1)",
+          border: "1px solid rgba(212,175,106, 0.1)",
           borderRadius: 10,
           padding: "16px 20px",
-          background: "rgba(0, 212, 255, 0.02)",
+          background: "rgba(212,175,106, 0.02)",
         }}
       >
         <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 16 }}>
@@ -116,10 +116,10 @@ export function HudSkeleton({
       <div
         className={className}
         style={{
-          border: "1px solid rgba(0, 212, 255, 0.1)",
+          border: "1px solid rgba(212,175,106, 0.1)",
           borderRadius: 10,
           padding: "20px",
-          background: "rgba(0, 212, 255, 0.02)",
+          background: "rgba(212,175,106, 0.02)",
         }}
       >
         <HudSkeleton width="30%" height={14} />
@@ -193,10 +193,10 @@ export function ModuleSkeleton(): JSX.Element {
           <div
             key={i}
             style={{
-              border: "1px solid rgba(0, 212, 255, 0.1)",
+              border: "1px solid rgba(212,175,106, 0.1)",
               borderRadius: 10,
               padding: 16,
-              background: "rgba(0, 212, 255, 0.02)",
+              background: "rgba(212,175,106, 0.02)",
             }}
           >
             <HudSkeleton width="50%" height={11} />

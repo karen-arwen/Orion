@@ -6,7 +6,7 @@ interface StatusDotProps {
 
 export function StatusDot({
   active = true,
-  color = "#10B981",
+  color = "#96B280",
   pulse = true,
 }: StatusDotProps): JSX.Element {
   return (
@@ -16,7 +16,7 @@ export function StatusDot({
         height: 7,
         borderRadius: "50%",
         flexShrink: 0,
-        background: active ? color : "rgba(255,255,255,0.08)",
+        background: active ? color : "rgba(243,233,220,0.08)",
         boxShadow: active && pulse ? `0 0 0 0 ${color}60` : "none",
         animation: active && pulse ? "ripple 2s ease-out infinite" : "none",
       }}

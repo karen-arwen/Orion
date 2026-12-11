@@ -275,15 +275,15 @@ export function ChatPanel({
 
   const iconBtn = (active: boolean): CSSProperties => ({
     width: 34, height: 34, borderRadius: 7, flexShrink: 0,
-    background: active ? `${color}18` : "rgba(255,255,255,0.025)",
-    border: `1px solid ${active ? color + "55" : "rgba(255,255,255,0.08)"}`,
-    color: active ? color : "rgba(255,255,255,0.36)",
+    background: active ? `${color}18` : "rgba(243,233,220,0.025)",
+    border: `1px solid ${active ? color + "55" : "rgba(243,233,220,0.08)"}`,
+    color: active ? color : "rgba(243,233,220,0.36)",
     cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center",
   });
 
   const dropStyle: CSSProperties = {
     position: "absolute", bottom: "calc(100% + 8px)", left: 0, right: 0,
-    background: "rgba(3,5,9,0.97)", border: `1px solid ${color}25`, borderRadius: 10,
+    background: "rgba(27,19,16,0.97)", border: `1px solid ${color}25`, borderRadius: 10,
     overflow: "hidden", zIndex: 50,
     boxShadow: `0 -8px 32px rgba(0,0,0,0.5), 0 0 0 1px ${color}10`,
   };
@@ -310,13 +310,13 @@ export function ChatPanel({
       {/* Typing indicator */}
       {loading && activeTools.length === 0 && (
         <div style={{ padding: "6px 22px", display: "flex", alignItems: "center" }}>
-          <div style={{ display: "flex", alignItems: "center", gap: 10, padding: "8px 14px", background: "rgba(255,255,255,0.02)", border: `1px solid ${color}15`, borderRadius: 10 }}>
+          <div style={{ display: "flex", alignItems: "center", gap: 10, padding: "8px 14px", background: "rgba(243,233,220,0.02)", border: `1px solid ${color}15`, borderRadius: 10 }}>
             <div style={{ display: "flex", gap: 3 }}>
               {[0, 1, 2].map(i => (
                 <div key={i} style={{ width: 5, height: 5, borderRadius: "50%", background: color, opacity: 0.6, animation: `orionPulse 1.2s ease-in-out ${i * 0.2}s infinite` }} />
               ))}
             </div>
-            <span style={{ fontSize: 9, fontFamily: "'Share Tech Mono', monospace", color: `${color}88`, letterSpacing: "0.08em", textTransform: "uppercase" }}>PROCESSANDO</span>
+            <span style={{ fontSize: 9, fontFamily: "'Manrope', monospace", color: `${color}88`, letterSpacing: "0.08em", textTransform: "uppercase" }}>PROCESSANDO</span>
           </div>
         </div>
       )}
@@ -330,12 +330,12 @@ export function ChatPanel({
       {/* Quick commands + resumo */}
       <div style={{ padding: "0 22px", display: "flex", gap: 5, flexWrap: "wrap", alignItems: "center", marginBottom: 4 }}>
         {QUICK_COMMANDS.map(cmd => (
-          <button key={cmd} onClick={() => onSend(cmd)} style={{ padding: "4px 9px", fontSize: 9, fontFamily: "'Share Tech Mono', monospace", background: "rgba(255,255,255,0.015)", border: "1px solid rgba(255,255,255,0.07)", color: "rgba(255,255,255,0.25)", borderRadius: 20, cursor: "pointer", whiteSpace: "nowrap" }}>
+          <button key={cmd} onClick={() => onSend(cmd)} style={{ padding: "4px 9px", fontSize: 9, fontFamily: "'Manrope', monospace", background: "rgba(243,233,220,0.015)", border: "1px solid rgba(243,233,220,0.07)", color: "rgba(243,233,220,0.25)", borderRadius: 20, cursor: "pointer", whiteSpace: "nowrap" }}>
             {cmd}
           </button>
         ))}
         {hasConversation && (
-          <button onClick={handleSummary} style={{ padding: "4px 10px", fontSize: 9, fontFamily: "'Share Tech Mono', monospace", background: `${color}10`, border: `1px solid ${color}30`, color, borderRadius: 20, cursor: "pointer", whiteSpace: "nowrap", marginLeft: 4 }}>
+          <button onClick={handleSummary} style={{ padding: "4px 10px", fontSize: 9, fontFamily: "'Manrope', monospace", background: `${color}10`, border: `1px solid ${color}30`, color, borderRadius: 20, cursor: "pointer", whiteSpace: "nowrap", marginLeft: 4 }}>
             ◈ RESUMO DA SESSÃO
           </button>
         )}
@@ -351,12 +351,12 @@ export function ChatPanel({
           <AnimatePresence>
             {mentionOpen && filteredModules.length > 0 && (
               <motion.div key="mention" initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} style={dropStyle}>
-                <div style={{ padding: "6px 12px 4px", fontSize: 8, color: "rgba(255,255,255,0.25)", fontFamily: "'Share Tech Mono', monospace", letterSpacing: 1.5 }}>MÓDULOS</div>
+                <div style={{ padding: "6px 12px 4px", fontSize: 8, color: "rgba(243,233,220,0.25)", fontFamily: "'Manrope', monospace", letterSpacing: 1.5 }}>MÓDULOS</div>
                 {filteredModules.map((m, i) => (
                   <div key={m.id} onClick={() => pickMention(m)}
                     style={{ padding: "9px 14px", display: "flex", gap: 10, alignItems: "center", cursor: "pointer", background: i === mentionIdx ? `${color}10` : "transparent", borderLeft: i === mentionIdx ? `2px solid ${color}` : "2px solid transparent" }}>
                     <span style={{ color, fontSize: 12 }}>{m.icon}</span>
-                    <span style={{ fontSize: 12, color: i === mentionIdx ? "#fff" : "rgba(255,255,255,0.7)", fontFamily: "'Rajdhani', sans-serif" }}>{m.label}</span>
+                    <span style={{ fontSize: 12, color: i === mentionIdx ? "#F3E9DC" : "rgba(243,233,220,0.7)", fontFamily: "'Manrope', sans-serif" }}>{m.label}</span>
                   </div>
                 ))}
               </motion.div>
@@ -367,14 +367,14 @@ export function ChatPanel({
           <AnimatePresence>
             {slashOpen && filteredSlash.length > 0 && (
               <motion.div key="slash" initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} style={dropStyle}>
-                <div style={{ padding: "6px 12px 4px", fontSize: 8, color: "rgba(255,255,255,0.25)", fontFamily: "'Share Tech Mono', monospace", letterSpacing: 1.5 }}>COMANDOS</div>
+                <div style={{ padding: "6px 12px 4px", fontSize: 8, color: "rgba(243,233,220,0.25)", fontFamily: "'Manrope', monospace", letterSpacing: 1.5 }}>COMANDOS</div>
                 {filteredSlash.map((s, i) => (
                   <div key={s.cmd} onClick={() => pickSlash(s)}
                     style={{ padding: "9px 14px", display: "flex", gap: 10, alignItems: "center", cursor: "pointer", background: i === slashIdx ? `${color}10` : "transparent", borderLeft: i === slashIdx ? `2px solid ${color}` : "2px solid transparent" }}>
-                    <span style={{ fontFamily: "'Share Tech Mono', monospace", fontSize: 11, color, minWidth: 80 }}>{s.cmd}</span>
+                    <span style={{ fontFamily: "'Manrope', monospace", fontSize: 11, color, minWidth: 80 }}>{s.cmd}</span>
                     <div>
-                      <div style={{ fontSize: 12, color: i === slashIdx ? "#fff" : "rgba(255,255,255,0.7)", fontFamily: "'Rajdhani', sans-serif" }}>{s.label}</div>
-                      <div style={{ fontSize: 10, color: "rgba(255,255,255,0.28)", fontFamily: "'Share Tech Mono', monospace" }}>{s.detail}</div>
+                      <div style={{ fontSize: 12, color: i === slashIdx ? "#F3E9DC" : "rgba(243,233,220,0.7)", fontFamily: "'Manrope', sans-serif" }}>{s.label}</div>
+                      <div style={{ fontSize: 10, color: "rgba(243,233,220,0.28)", fontFamily: "'Manrope', monospace" }}>{s.detail}</div>
                     </div>
                   </div>
                 ))}
@@ -391,10 +391,10 @@ export function ChatPanel({
                 style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 6, padding: "5px 10px", background: `${color}0D`, border: `1px solid ${color}30`, borderRadius: 8, maxWidth: "fit-content" }}
               >
                 <Paperclip size={12} color={color} />
-                <span style={{ fontSize: 11, color, fontFamily: "'Share Tech Mono', monospace", maxWidth: 200, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+                <span style={{ fontSize: 11, color, fontFamily: "'Manrope', monospace", maxWidth: 200, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
                   {attachedFile.name}
                 </span>
-                <button onClick={() => setAttachedFile(null)} style={{ background: "none", border: "none", cursor: "pointer", color: "rgba(255,255,255,0.35)", padding: 0, display: "flex", lineHeight: 1 }}>
+                <button onClick={() => setAttachedFile(null)} style={{ background: "none", border: "none", cursor: "pointer", color: "rgba(243,233,220,0.35)", padding: 0, display: "flex", lineHeight: 1 }}>
                   <X size={12} />
                 </button>
               </motion.div>
@@ -410,7 +410,7 @@ export function ChatPanel({
             style={{ display: "none" }}
           />
 
-          <div style={{ display: "flex", gap: 9, alignItems: "flex-end", background: "rgba(255,255,255,0.02)", border: `1px solid ${attachedFile ? color + "40" : color + "20"}`, borderRadius: 11, padding: "9px 12px", transition: "border-color 0.2s" }}>
+          <div style={{ display: "flex", gap: 9, alignItems: "flex-end", background: "rgba(243,233,220,0.02)", border: `1px solid ${attachedFile ? color + "40" : color + "20"}`, borderRadius: 11, padding: "9px 12px", transition: "border-color 0.2s" }}>
             {/* Paperclip */}
             <button
               title="Anexar arquivo"
@@ -426,9 +426,9 @@ export function ChatPanel({
               value={input}
               onChange={e => handleInputChange(e.target.value)}
               onKeyDown={handleKey}
-              placeholder={attachedFile ? `Pergunta sobre ${attachedFile.name}...` : "Comando para O.R.I.O.N... (@ módulo, /comando)"}
+              placeholder={attachedFile ? `Pergunta sobre ${attachedFile.name}...` : "Fale com a Lumi… (@ módulo, /comando)"}
               rows={1}
-              style={{ flex: 1, background: "transparent", border: "none", color: "rgba(255,255,255,0.8)", fontSize: 13, resize: "none", fontFamily: "'Rajdhani', sans-serif", lineHeight: 1.5, minHeight: 22, maxHeight: 300, overflowY: "auto", outline: "none", overflowX: "hidden" }}
+              style={{ flex: 1, background: "transparent", border: "none", color: "rgba(243,233,220,0.8)", fontSize: 13, resize: "none", fontFamily: "'Manrope', sans-serif", lineHeight: 1.5, minHeight: 22, maxHeight: 300, overflowY: "auto", outline: "none", overflowX: "hidden" }}
             />
             <button title={listening ? "Parar" : "Ditar"} onClick={toggleDictation} type="button" style={{ ...iconBtn(listening), alignSelf: "flex-end", marginBottom: 1 }}>
               {listening ? <MicOff size={16} /> : <Mic size={16} />}
@@ -439,13 +439,13 @@ export function ChatPanel({
             <button
               onClick={() => { void handleSendWithFile(); }}
               disabled={loading || analyzingFile || (!input.trim() && !attachedFile)}
-              style={{ width: 34, height: 34, borderRadius: 7, flexShrink: 0, alignSelf: "flex-end", background: (loading || analyzingFile) ? "rgba(255,255,255,0.03)" : `linear-gradient(135deg, ${color}20, rgba(124,58,237,0.09))`, border: `1px solid ${(loading || analyzingFile) ? "rgba(255,255,255,0.07)" : color + "45"}`, color: (loading || analyzingFile) ? "rgba(255,255,255,0.15)" : color, cursor: (loading || analyzingFile) ? "not-allowed" : "pointer", display: "flex", alignItems: "center", justifyContent: "center", boxShadow: (loading || analyzingFile) ? "none" : `0 0 8px ${color}18` }}
+              style={{ width: 34, height: 34, borderRadius: 7, flexShrink: 0, alignSelf: "flex-end", background: (loading || analyzingFile) ? "rgba(243,233,220,0.03)" : `linear-gradient(135deg, ${color}20, rgba(168,99,110,0.09))`, border: `1px solid ${(loading || analyzingFile) ? "rgba(243,233,220,0.07)" : color + "45"}`, color: (loading || analyzingFile) ? "rgba(243,233,220,0.15)" : color, cursor: (loading || analyzingFile) ? "not-allowed" : "pointer", display: "flex", alignItems: "center", justifyContent: "center", boxShadow: (loading || analyzingFile) ? "none" : `0 0 8px ${color}18` }}
             >
               {analyzingFile ? "◌" : loading ? "○" : <Send size={15} />}
             </button>
           </div>
         </div>
-        <div className="hud-label" style={{ fontSize: 8, color: "rgba(255,255,255,0.08)", marginTop: 5, textAlign: "center" }}>
+        <div className="hud-label" style={{ fontSize: 8, color: "rgba(243,233,220,0.08)", marginTop: 5, textAlign: "center" }}>
           ENTER enviar · SHIFT+ENTER linha · @ módulo · / comando · 📎 arquivo
         </div>
       </div>
@@ -454,7 +454,7 @@ export function ChatPanel({
       <AnimatePresence>
         {showToast && (
           <motion.div key="toast" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 10 }}
-            style={{ position: "fixed", bottom: 90, left: "50%", transform: "translateX(-50%)", padding: "9px 18px", background: `${color}15`, border: `1px solid ${color}40`, borderRadius: 8, fontSize: 12, color, fontFamily: "'Share Tech Mono', monospace", zIndex: 1000, backdropFilter: "blur(6px)" }}>
+            style={{ position: "fixed", bottom: 90, left: "50%", transform: "translateX(-50%)", padding: "9px 18px", background: `${color}15`, border: `1px solid ${color}40`, borderRadius: 8, fontSize: 12, color, fontFamily: "'Manrope', monospace", zIndex: 1000, backdropFilter: "blur(6px)" }}>
             {showToast}
           </motion.div>
         )}

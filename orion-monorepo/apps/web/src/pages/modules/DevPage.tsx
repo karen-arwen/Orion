@@ -13,11 +13,11 @@ import {
 import { TagPill } from "../../components/visual/TagPill.js";
 import { RingGauge } from "../../components/visual/RingGauge.js";
 
-const PRIMARY = "#38BDF8";
-const ACCENT = "#00D4FF";
-const SUCCESS = "#10B981";
-const DANGER = "#EF4444";
-const WARN = "#F59E0B";
+const PRIMARY = "#E0C48A";
+const ACCENT = "#D4AF6A";
+const SUCCESS = "#96B280";
+const DANGER = "#C8685C";
+const WARN = "#E0A458";
 
 const EXT_COLOR: Record<string, string> = {
   ".ts": "#3178C6",
@@ -25,8 +25,8 @@ const EXT_COLOR: Record<string, string> = {
   ".js": "#F7DF1E",
   ".jsx": "#F7DF1E",
   ".json": WARN,
-  ".md": "#A78BFA",
-  ".css": "#EC4899",
+  ".md": "#C99AA2",
+  ".css": "#C77D8A",
   ".prisma": "#2D3748",
 };
 
@@ -34,7 +34,7 @@ const KIND_COLOR: Record<string, string> = {
   inspect: PRIMARY,
   patch: WARN,
   validate: SUCCESS,
-  review: "#7C3AED",
+  review: "#A8636E",
 };
 
 /* ═══════════════════════════════════════════════════════════════════
@@ -93,7 +93,7 @@ export function DevPage(): JSX.Element {
     : exitCode === 0 ? "pass"
     : "fail";
   const lastRunMeta = {
-    idle: { label: "IDLE", color: "rgba(255,255,255,0.4)", icon: "○" },
+    idle: { label: "IDLE", color: "rgba(243,233,220,0.4)", icon: "○" },
     pass: { label: "PASS", color: SUCCESS, icon: "◉" },
     fail: { label: "FAIL", color: DANGER, icon: "×" },
   }[lastRunStatus];
@@ -106,12 +106,12 @@ export function DevPage(): JSX.Element {
         <section className="hud-hero">
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 18, flexWrap: "wrap" }}>
             <div>
-              <span className="hud-label" style={{ color: "rgba(255,255,255,0.4)", fontSize: 8 }}>
+              <span className="hud-label" style={{ color: "rgba(243,233,220,0.4)", fontSize: 8 }}>
                 WORKSPACE INDEX
               </span>
               <div style={{ display: "flex", alignItems: "baseline", gap: 12, marginTop: 6 }}>
                 <strong style={{
-                  fontFamily: "'Share Tech Mono', monospace",
+                  fontFamily: "'Manrope', monospace",
                   fontSize: 30,
                   color: PRIMARY,
                   letterSpacing: "0.06em",
@@ -119,14 +119,14 @@ export function DevPage(): JSX.Element {
                 }}>
                   {workspace.data?.counts.total ?? 0}
                 </strong>
-                <span style={{ fontSize: 12, color: "rgba(255,255,255,0.5)" }}>arquivos com escrita protegida</span>
+                <span style={{ fontSize: 12, color: "rgba(243,233,220,0.5)" }}>arquivos com escrita protegida</span>
               </div>
               <div style={{ display: "flex", flexWrap: "wrap", gap: 5, marginTop: 12 }}>
                 {topExt.map(([ext, count]) => (
                   <TagPill
                     key={ext}
                     label={`${ext} · ${count}`}
-                    color={EXT_COLOR[ext] ?? "rgba(255,255,255,0.5)"}
+                    color={EXT_COLOR[ext] ?? "rgba(243,233,220,0.5)"}
                     size="xs"
                   />
                 ))}
@@ -156,7 +156,7 @@ export function DevPage(): JSX.Element {
                 centerLabel={String(contextMap.data?.totals.sharedTypes ?? 0)}
                 topLabel="TYPES"
                 bottomLabel="SHARED"
-                color="#A78BFA"
+                color="#C99AA2"
                 size={70}
                 thickness={5}
               />
@@ -172,11 +172,11 @@ export function DevPage(): JSX.Element {
                 {lastRunMeta.icon}
               </span>
               <div>
-                <div className="hud-label" style={{ fontSize: 8, color: "rgba(255,255,255,0.4)" }}>
+                <div className="hud-label" style={{ fontSize: 8, color: "rgba(243,233,220,0.4)" }}>
                   ULTIMO RUN APROVADO
                 </div>
                 <strong style={{
-                  fontFamily: "'Share Tech Mono', monospace",
+                  fontFamily: "'Manrope', monospace",
                   fontSize: 14,
                   color: lastRunMeta.color,
                   letterSpacing: "0.06em",
@@ -189,7 +189,7 @@ export function DevPage(): JSX.Element {
               <span style={{
                 fontSize: 11,
                 color: DANGER,
-                fontFamily: "'Share Tech Mono', monospace",
+                fontFamily: "'Manrope', monospace",
                 padding: "4px 8px",
                 background: `${DANGER}15`,
                 borderRadius: 4,
@@ -209,7 +209,7 @@ export function DevPage(): JSX.Element {
         <div style={{ display: "grid", gridTemplateColumns: "minmax(220px, 280px) 1fr", gap: 12 }}>
           {/* File tree */}
           <section className="dash-section" style={{ padding: 0, overflow: "hidden" }}>
-            <div style={{ padding: "12px 14px", borderBottom: "1px solid rgba(255,255,255,0.04)" }}>
+            <div style={{ padding: "12px 14px", borderBottom: "1px solid rgba(243,233,220,0.04)" }}>
               <div className="hud-label" style={{ color: PRIMARY, fontSize: 10, marginBottom: 8, letterSpacing: "0.22em" }}>
                 EXPLORER · {filteredFiles.length}
               </div>
@@ -234,10 +234,10 @@ export function DevPage(): JSX.Element {
               display: "flex",
               flexDirection: "column",
               gap: 1,
-              fontFamily: "'Share Tech Mono', monospace",
+              fontFamily: "'Manrope', monospace",
             }}>
               {filteredFiles.map((item) => {
-                const color = EXT_COLOR[item.ext] ?? "rgba(255,255,255,0.4)";
+                const color = EXT_COLOR[item.ext] ?? "rgba(243,233,220,0.4)";
                 const isActive = selected === item.path;
                 return (
                   <button
@@ -251,7 +251,7 @@ export function DevPage(): JSX.Element {
                       background: isActive ? `${color}22` : "transparent",
                       border: "none",
                       borderLeft: isActive ? `2px solid ${color}` : "2px solid transparent",
-                      color: isActive ? color : "rgba(255,255,255,0.65)",
+                      color: isActive ? color : "rgba(243,233,220,0.65)",
                       fontSize: 11,
                       letterSpacing: "0.02em",
                       cursor: "pointer",
@@ -265,7 +265,7 @@ export function DevPage(): JSX.Element {
                     <span style={{ flex: 1, overflow: "hidden", textOverflow: "ellipsis" }}>
                       {item.path.replace(/^.*\/([^/]+\/[^/]+)$/, "$1")}
                     </span>
-                    <span style={{ fontSize: 9, color: "rgba(255,255,255,0.3)" }}>
+                    <span style={{ fontSize: 9, color: "rgba(243,233,220,0.3)" }}>
                       {Math.round(item.size / 1024)}K
                     </span>
                   </button>
@@ -276,15 +276,15 @@ export function DevPage(): JSX.Element {
 
           {/* Preview */}
           <section className="dash-section" style={{ padding: 0, overflow: "hidden" }}>
-            <div style={{ padding: "12px 14px", borderBottom: "1px solid rgba(255,255,255,0.04)", display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 8 }}>
+            <div style={{ padding: "12px 14px", borderBottom: "1px solid rgba(243,233,220,0.04)", display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 8 }}>
               <div>
                 <div className="hud-label" style={{ color: PRIMARY, fontSize: 10, letterSpacing: "0.22em" }}>
                   PREVIEW
                 </div>
                 <code style={{
                   fontSize: 11,
-                  color: selected ? ACCENT : "rgba(255,255,255,0.3)",
-                  fontFamily: "'Share Tech Mono', monospace",
+                  color: selected ? ACCENT : "rgba(243,233,220,0.3)",
+                  fontFamily: "'Manrope', monospace",
                   letterSpacing: "0.04em",
                 }}>
                   {selected || "(nenhum arquivo selecionado)"}
@@ -301,10 +301,10 @@ export function DevPage(): JSX.Element {
               padding: 14,
               maxHeight: 520,
               overflow: "auto",
-              fontFamily: "'Share Tech Mono', monospace",
+              fontFamily: "'Manrope', monospace",
               fontSize: 11.5,
               lineHeight: 1.55,
-              color: "rgba(255,255,255,0.78)",
+              color: "rgba(243,233,220,0.78)",
               background: "rgba(0,0,0,0.2)",
               margin: 0,
               borderRadius: 0,
@@ -330,7 +330,7 @@ export function DevPage(): JSX.Element {
                   background: activeTab === tab.id ? `${PRIMARY}10` : "transparent",
                   border: "none",
                   borderBottom: activeTab === tab.id ? `2px solid ${PRIMARY}` : "2px solid transparent",
-                  color: activeTab === tab.id ? PRIMARY : "rgba(255,255,255,0.4)",
+                  color: activeTab === tab.id ? PRIMARY : "rgba(243,233,220,0.4)",
                   fontSize: 10,
                   letterSpacing: "0.22em",
                   cursor: "pointer",
@@ -350,7 +350,7 @@ export function DevPage(): JSX.Element {
                     <span className="hud-label" style={{ color: ACCENT, fontSize: 10, letterSpacing: "0.22em" }}>
                       ◆ PATCH PROPOSAL
                     </span>
-                    <p style={{ fontSize: 11, color: "rgba(255,255,255,0.45)", marginTop: 4, maxWidth: 540, lineHeight: 1.4 }}>
+                    <p style={{ fontSize: 11, color: "rgba(243,233,220,0.45)", marginTop: 4, maxWidth: 540, lineHeight: 1.4 }}>
                       Manda pra Action Queue. Modo PATCH edita por search/replace e mostra diff antes de gravar.
                     </p>
                   </div>
@@ -375,7 +375,7 @@ export function DevPage(): JSX.Element {
                   onChange={(e) => setDraftPath(e.target.value)}
                   disabled={proposalMode === "patch" && Boolean(selected)}
                   placeholder="path/do/arquivo.ts"
-                  style={{ marginBottom: 10, fontFamily: "'Share Tech Mono', monospace", fontSize: 12 }}
+                  style={{ marginBottom: 10, fontFamily: "'Manrope', monospace", fontSize: 12 }}
                 />
 
                 {proposalMode === "patch" ? (
@@ -389,7 +389,7 @@ export function DevPage(): JSX.Element {
                         rows={8}
                         className="orion-input"
                         style={{
-                          fontFamily: "'Share Tech Mono', monospace",
+                          fontFamily: "'Manrope', monospace",
                           fontSize: 11,
                           background: `${DANGER}08`,
                           borderColor: `${DANGER}33`,
@@ -407,7 +407,7 @@ export function DevPage(): JSX.Element {
                         rows={8}
                         className="orion-input"
                         style={{
-                          fontFamily: "'Share Tech Mono', monospace",
+                          fontFamily: "'Manrope', monospace",
                           fontSize: 11,
                           background: `${SUCCESS}08`,
                           borderColor: `${SUCCESS}33`,
@@ -424,7 +424,7 @@ export function DevPage(): JSX.Element {
                     rows={10}
                     className="orion-input"
                     style={{
-                      fontFamily: "'Share Tech Mono', monospace",
+                      fontFamily: "'Manrope', monospace",
                       fontSize: 11,
                       resize: "vertical",
                       lineHeight: 1.5,
@@ -468,7 +468,7 @@ export function DevPage(): JSX.Element {
                     borderRadius: 6,
                     fontSize: 11,
                     color: SUCCESS,
-                    fontFamily: "'Share Tech Mono', monospace",
+                    fontFamily: "'Manrope', monospace",
                   }}>
                     ◉ Proposta criada · {proposal.data.path} · {proposal.data.mode} · decisao {proposal.data.decisionId.slice(0, 8)}
                   </div>
@@ -484,7 +484,7 @@ export function DevPage(): JSX.Element {
                     <span className="hud-label" style={{ color: WARN, fontSize: 10, letterSpacing: "0.22em" }}>
                       ⚙ COMMAND PROPOSAL
                     </span>
-                    <p style={{ fontSize: 11, color: "rgba(255,255,255,0.45)", marginTop: 4, lineHeight: 1.4 }}>
+                    <p style={{ fontSize: 11, color: "rgba(243,233,220,0.45)", marginTop: 4, lineHeight: 1.4 }}>
                       Permitidos: <code>npm run &lt;script&gt; [args]</code> e <code>git status/diff/log/show/branch</code>.
                     </p>
                   </div>
@@ -494,7 +494,7 @@ export function DevPage(): JSX.Element {
                     value={commandPreset}
                     onChange={(e) => setCommandPreset(e.target.value)}
                     className="orion-input"
-                    style={{ flex: 1, minWidth: 280, fontFamily: "'Share Tech Mono', monospace", fontSize: 12 }}
+                    style={{ flex: 1, minWidth: 280, fontFamily: "'Manrope', monospace", fontSize: 12 }}
                     placeholder="npm run typecheck"
                   />
                   <button
@@ -530,7 +530,7 @@ export function DevPage(): JSX.Element {
                     borderRadius: 6,
                     fontSize: 11,
                     color: SUCCESS,
-                    fontFamily: "'Share Tech Mono', monospace",
+                    fontFamily: "'Manrope', monospace",
                   }}>
                     ◉ Comando preparado · {command.data.commandLine} · decisao {command.data.decisionId.slice(0, 8)}
                   </div>
@@ -549,13 +549,13 @@ export function DevPage(): JSX.Element {
                   </span>
                   <TagPill icon={lastRunMeta.icon} label={lastRunMeta.label} color={lastRunMeta.color} variant="solid" />
                 </div>
-                <p style={{ fontSize: 12, color: "rgba(255,255,255,0.7)", lineHeight: 1.55, marginBottom: 10 }}>
+                <p style={{ fontSize: 12, color: "rgba(243,233,220,0.7)", lineHeight: 1.55, marginBottom: 10 }}>
                   {diagnosis.data?.primaryError ?? "Rode um comando aprovado pra gerar diagnostico automatico."}
                 </p>
 
                 {(diagnosis.data?.files ?? []).length > 0 && (
                   <div style={{ marginBottom: 10 }}>
-                    <div className="hud-label" style={{ fontSize: 8, color: "rgba(255,255,255,0.4)", marginBottom: 6 }}>
+                    <div className="hud-label" style={{ fontSize: 8, color: "rgba(243,233,220,0.4)", marginBottom: 6 }}>
                       ARQUIVOS ENVOLVIDOS
                     </div>
                     <div style={{ display: "flex", flexDirection: "column", gap: 4 }}>
@@ -570,8 +570,8 @@ export function DevPage(): JSX.Element {
                             background: `${DANGER}08`,
                             border: `1px solid ${DANGER}22`,
                             borderLeft: `2px solid ${DANGER}`,
-                            color: "rgba(255,255,255,0.78)",
-                            fontFamily: "'Share Tech Mono', monospace",
+                            color: "rgba(243,233,220,0.78)",
+                            fontFamily: "'Manrope', monospace",
                             fontSize: 11,
                             borderRadius: 4,
                             cursor: "pointer",
@@ -595,7 +595,7 @@ export function DevPage(): JSX.Element {
                       {diagnosis.data!.suggestedNextSteps.slice(0, 4).map((step, i) => (
                         <li key={step} style={{
                           fontSize: 11.5,
-                          color: "rgba(255,255,255,0.7)",
+                          color: "rgba(243,233,220,0.7)",
                           paddingLeft: 22,
                           position: "relative",
                           lineHeight: 1.5,
@@ -604,7 +604,7 @@ export function DevPage(): JSX.Element {
                             position: "absolute",
                             left: 0,
                             color: ACCENT,
-                            fontFamily: "'Share Tech Mono', monospace",
+                            fontFamily: "'Manrope', monospace",
                             fontSize: 10,
                             fontWeight: 700,
                           }}>{String(i + 1).padStart(2, "0")}</span>
@@ -619,10 +619,10 @@ export function DevPage(): JSX.Element {
               {/* Runbook */}
               {(runbook.data?.steps ?? []).length > 0 && (
                 <div>
-                  <span className="hud-label" style={{ color: "#7C3AED", fontSize: 10, letterSpacing: "0.22em" }}>
+                  <span className="hud-label" style={{ color: "#A8636E", fontSize: 10, letterSpacing: "0.22em" }}>
                     ◧ DEBUG RUNBOOK
                   </span>
-                  <p style={{ fontSize: 11, color: "rgba(255,255,255,0.45)", marginTop: 4, marginBottom: 10 }}>
+                  <p style={{ fontSize: 11, color: "rgba(243,233,220,0.45)", marginTop: 4, marginBottom: 10 }}>
                     {runbook.data?.title}
                   </p>
                   <div style={{ display: "flex", flexDirection: "column", gap: 8 }} className="hud-stagger">
@@ -639,7 +639,7 @@ export function DevPage(): JSX.Element {
                           gap: 10,
                         }}>
                           <span style={{
-                            fontFamily: "'Share Tech Mono', monospace",
+                            fontFamily: "'Manrope', monospace",
                             fontSize: 14,
                             color,
                             minWidth: 24,
@@ -651,9 +651,9 @@ export function DevPage(): JSX.Element {
                           <div style={{ flex: 1 }}>
                             <div style={{ display: "flex", alignItems: "center", gap: 6, marginBottom: 4 }}>
                               <TagPill label={step.kind} color={color} variant="solid" size="xs" />
-                              <strong style={{ fontSize: 12.5, color: "rgba(255,255,255,0.88)" }}>{step.label}</strong>
+                              <strong style={{ fontSize: 12.5, color: "rgba(243,233,220,0.88)" }}>{step.label}</strong>
                             </div>
-                            <p style={{ fontSize: 11.5, color: "rgba(255,255,255,0.6)", margin: 0, lineHeight: 1.5 }}>
+                            <p style={{ fontSize: 11.5, color: "rgba(243,233,220,0.6)", margin: 0, lineHeight: 1.5 }}>
                               {step.detail}
                             </p>
                             <div style={{ display: "flex", gap: 6, marginTop: 6 }}>

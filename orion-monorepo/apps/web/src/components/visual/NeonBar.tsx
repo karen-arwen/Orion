@@ -23,7 +23,7 @@ export function NeonBar({
   label,
   value,
   max,
-  color = "#00D4FF",
+  color = "#D4AF6A",
   hint,
   marker,
   size = "md",
@@ -37,7 +37,7 @@ export function NeonBar({
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: 8 }}>
         <span
           className="hud-label"
-          style={{ fontSize: labelSize, color: "rgba(255,255,255,0.55)", letterSpacing: "0.16em" }}
+          style={{ fontSize: labelSize, color: "rgba(243,233,220,0.55)", letterSpacing: "0.16em" }}
         >
           {label}
         </span>
@@ -46,7 +46,7 @@ export function NeonBar({
             style={{
               fontSize: labelSize,
               color,
-              fontFamily: "'Share Tech Mono', monospace",
+              fontFamily: "'Manrope', monospace",
               letterSpacing: "0.04em",
             }}
           >
@@ -59,7 +59,7 @@ export function NeonBar({
           position: "relative",
           height,
           borderRadius: height / 2,
-          background: "rgba(255,255,255,0.04)",
+          background: "rgba(243,233,220,0.04)",
           overflow: "hidden",
         }}
       >
@@ -85,8 +85,8 @@ export function NeonBar({
               bottom: -2,
               left: `${marker}%`,
               width: 2,
-              background: "rgba(255,255,255,0.6)",
-              boxShadow: "0 0 4px rgba(255,255,255,0.5)",
+              background: "rgba(243,233,220,0.6)",
+              boxShadow: "0 0 4px rgba(243,233,220,0.5)",
             }}
           />
         )}

@@ -90,7 +90,7 @@ describe("Pattern Detector", () => {
     const perSample = 0.05;
     const samples = 7;
     const confidence = Math.min(0.9, baseCon + samples * perSample);
-    expect(confidence).toBe(0.85);
+    expect(confidence).toBeCloseTo(0.85);
   });
 
   it("should detect best focus time bucket", () => {

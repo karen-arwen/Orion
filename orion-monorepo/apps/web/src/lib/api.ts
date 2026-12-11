@@ -1,5 +1,13 @@
+import { useGameStore } from "../stores/game.store.js";
 import type {
   ApiResponse,
+  GameBoard,
+  TasteItemInput,
+  TasteOverview,
+  TasteSource,
+  GameOutcome,
+  GameProfile,
+  GameSocial,
   Automation,
   AutonomyCore,
   AutonomyPolicy,
@@ -137,7 +145,21 @@ interface DayBucket {
    Erro: descompacta {ok:false, error} e lança ApiClientError tipado.
 ═══════════════════════════════════════════════════════════════════ */
 
-const BASE_URL = (import.meta.env.VITE_API_URL ?? "http://localhost:3001").replace(/\/$/, "");
+/**
+ * URL da API. Se a API configurada é localhost mas a página foi aberta por
+ * outro host (ex.: celular em http://192.168.0.10:5173), usa a mesma origem —
+ * o Vite repassa /v1 para a API (ver vite.config.ts). Assim dá pra testar no
+ * celular sem mexer no .env.
+ */
+function resolveBaseUrl(): string {
+  const configured = (import.meta.env.VITE_API_URL ?? "http://localhost:3001").replace(/\/$/, "");
+  if (typeof window === "undefined") return configured;
+  const apiIsLocal = /\/\/(localhost|127\.0\.0\.1)(:|\/|$)/.test(configured);
+  const pageIsLocal = ["localhost", "127.0.0.1"].includes(window.location.hostname);
+  return apiIsLocal && !pageIsLocal ? window.location.origin : configured;
+}
+
+export const BASE_URL = resolveBaseUrl();
 
 export class ApiClientError extends Error {
   public readonly code: string;
@@ -264,7 +286,10 @@ export async function request<T>(
   if (token) headers.set("Authorization", `Bearer ${token}`);
 
   const res = await fetch(url.toString(), { ...init, headers, credentials: "include" });
-  const body = (await res.json().catch(() => ({}))) as ApiResponse<T>;
+  const body = (await res.json().catch(() => ({}))) as ApiResponse<T> & { game?: GameOutcome };
+
+  // NEXUS: respostas que mexem no jogo trazem `game` → janela do Sistema / toasts
+  if (body.ok && body.game) useGameStore.getState().ingest(body.game);
 
   if (!body.ok) {
     throw new ApiClientError(res.status, body.error?.code ?? "UNKNOWN", body.error?.message ?? "Falha");
@@ -743,12 +768,21 @@ export const api = {
       request<{ results: Array<{ type: string; id: string; title: string; subtitle?: string; module: string; icon: string; score: number }> }>("/search", { params: { q } }),
   },
   quest: {
-    profile: () =>
-      request<{ totalXp: number; level: number; levelName: string; xpToNext: number; xpProgress: number; achievements: Array<{ id: string; title: string; description: string; icon: string; rarity: string; xpReward: number; unlockedAt?: string }>; activeQuests: Array<{ id: string; title: string; description: string; icon: string; xpReward: number; type: string; progress: number; target: number; completed: boolean; expiresAt?: string }>; recentXpLog: Array<{ action: string; xp: number; ts: string; module?: string }> }>("/m/quest/profile"),
-    award: (action: string, xp: number, module?: string) =>
-      request<{ xp: number; newAchievements: unknown[] }>("/m/quest/award", { method: "POST", body: JSON.stringify({ action, xp, module }) }),
-    progress: (questId: string, increment?: number) =>
-      request<{ ok: boolean }>("/m/quest/progress", { method: "POST", body: JSON.stringify({ questId, increment }) }),
+    board: () => request<GameBoard>("/m/quest/board"),
+    profile: () => request<GameProfile>("/m/quest/profile"),
+    social: () => request<GameSocial>("/m/quest/social"),
+    addFriend: (code: string) => request<{ added: boolean }>("/m/quest/friends", { method: "POST", body: JSON.stringify({ code }) }),
+    removeFriend: (id: string) => request<{ removed: boolean }>(`/m/quest/friends/${encodeURIComponent(id)}`, { method: "DELETE" }),
+    complete: (id: string) => request<GameOutcome>(`/m/quest/quests/${id}/complete`, { method: "POST" }),
+    undo: (id: string) => request<GameOutcome>(`/m/quest/quests/${id}/undo`, { method: "POST" }),
+  },
+  taste: {
+    overview: () => request<TasteOverview>("/m/taste"),
+    enable: (s: TasteSource) => request<TasteOverview>(`/m/taste/${s}/enable`, { method: "POST" }),
+    importItems: (s: TasteSource, items: TasteItemInput[]) => request<TasteOverview>(`/m/taste/${s}/import`, { method: "POST", body: JSON.stringify({ items }) }),
+    sync: (s: TasteSource) => request<TasteOverview>(`/m/taste/${s}/sync`, { method: "POST" }),
+    remove: (s: TasteSource) => request<TasteOverview>(`/m/taste/${s}`, { method: "DELETE" }),
+    removeAll: () => request<TasteOverview>("/m/taste", { method: "DELETE" }),
   },
   routines: {
     list: () => request<Array<{ id: string; name: string; icon: string; description?: string; frequency: string; steps: Array<{ id: string; label: string; type: string; durationMin?: number }>; active: boolean; createdAt: string; totalXp: number }>>("/m/routines"),

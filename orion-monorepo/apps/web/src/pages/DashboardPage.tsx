@@ -5,12 +5,12 @@ import { useNavigate } from "react-router-dom";
 import { api, request } from "../lib/api.js";
 
 /* ═══════════════════════════════════════════════════════════════════
-   ORION DASHBOARD — Painel inteligente de vida
+   NEXUS DASHBOARD — Painel inteligente de vida
    Widgets: Daily Brief · Agenda · Hábitos · Projetos · Tarefas · Humor
 ═══════════════════════════════════════════════════════════════════ */
 
-const C = "#00D4FF";
-const BG = "#030509";
+const C = "#D4AF6A";
+const BG = "#1B1310";
 
 // ─── Hooks ────────────────────────────────────────────────────────
 
@@ -90,8 +90,8 @@ function BriefWidget(): JSX.Element {
   return (
     <div style={{
       gridColumn: "1 / -1",
-      background: `linear-gradient(135deg, rgba(0,212,255,0.06) 0%, rgba(0,212,255,0.02) 100%)`,
-      border: `1px solid rgba(0,212,255,0.2)`,
+      background: `linear-gradient(135deg, rgba(212,175,106,0.06) 0%, rgba(212,175,106,0.02) 100%)`,
+      border: `1px solid rgba(212,175,106,0.2)`,
       borderRadius: 16,
       padding: "28px 32px",
       position: "relative",
@@ -101,26 +101,26 @@ function BriefWidget(): JSX.Element {
       <div style={{
         position: "absolute", top: -60, right: -60,
         width: 300, height: 300,
-        background: "radial-gradient(circle, rgba(0,212,255,0.08) 0%, transparent 70%)",
+        background: "radial-gradient(circle, rgba(212,175,106,0.08) 0%, transparent 70%)",
         pointerEvents: "none",
       }} />
 
       {/* Header */}
       <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", marginBottom: 20 }}>
         <div>
-          <div style={{ fontSize: 10, letterSpacing: "0.35em", color: `${C}80`, fontFamily: "'Share Tech Mono', monospace", marginBottom: 6 }}>
-            ◈ ORION DAILY BRIEF · {timeLabel.toUpperCase()} · {new Date().toLocaleDateString("pt-BR", { weekday: "long", day: "numeric", month: "long" }).toUpperCase()}
+          <div style={{ fontSize: 10, letterSpacing: "0.35em", color: `${C}80`, fontFamily: "'Manrope', monospace", marginBottom: 6 }}>
+            ◈ NEXUS DAILY BRIEF · {timeLabel.toUpperCase()} · {new Date().toLocaleDateString("pt-BR", { weekday: "long", day: "numeric", month: "long" }).toUpperCase()}
           </div>
           {isLoading ? (
-            <div style={{ fontSize: 22, color: C, fontFamily: "'Rajdhani', sans-serif", fontWeight: 600 }}>
+            <div style={{ fontSize: 22, color: C, fontFamily: "'Manrope', sans-serif", fontWeight: 600 }}>
               Gerando briefing...
             </div>
           ) : brief ? (
-            <div style={{ fontSize: 22, color: "#fff", fontFamily: "'Rajdhani', sans-serif", fontWeight: 600, letterSpacing: "0.02em" }}>
+            <div style={{ fontSize: 22, color: "#F3E9DC", fontFamily: "'Manrope', sans-serif", fontWeight: 600, letterSpacing: "0.02em" }}>
               {brief.greeting}.
             </div>
           ) : (
-            <div style={{ fontSize: 18, color: "rgba(255,255,255,0.5)", fontFamily: "'Rajdhani', sans-serif" }}>
+            <div style={{ fontSize: 18, color: "rgba(243,233,220,0.5)", fontFamily: "'Manrope', sans-serif" }}>
               Conecte-se para ver o briefing do dia
             </div>
           )}
@@ -133,7 +133,7 @@ function BriefWidget(): JSX.Element {
             border: `1px solid ${C}30`,
             borderRadius: 8,
             color: refreshing ? `${C}60` : C,
-            fontFamily: "'Share Tech Mono', monospace",
+            fontFamily: "'Manrope', monospace",
             fontSize: 10,
             letterSpacing: "0.2em",
             padding: "6px 14px",
@@ -150,24 +150,24 @@ function BriefWidget(): JSX.Element {
         <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 24 }}>
           {/* Summary + Focus */}
           <div>
-            <p style={{ fontSize: 14, color: "rgba(255,255,255,0.75)", lineHeight: 1.7, margin: "0 0 16px", fontFamily: "'Rajdhani', sans-serif" }}>
+            <p style={{ fontSize: 14, color: "rgba(243,233,220,0.75)", lineHeight: 1.7, margin: "0 0 16px", fontFamily: "'Manrope', sans-serif" }}>
               {brief.summary}
             </p>
             <div style={{
-              background: `rgba(0,212,255,0.08)`,
+              background: `rgba(212,175,106,0.08)`,
               border: `1px solid ${C}20`,
               borderRadius: 10,
               padding: "12px 16px",
               marginBottom: 14,
             }}>
-              <div style={{ fontSize: 9, letterSpacing: "0.3em", color: `${C}80`, fontFamily: "'Share Tech Mono', monospace", marginBottom: 6 }}>
+              <div style={{ fontSize: 9, letterSpacing: "0.3em", color: `${C}80`, fontFamily: "'Manrope', monospace", marginBottom: 6 }}>
                 ▶ FOCO AGORA
               </div>
-              <div style={{ fontSize: 13, color: C, fontFamily: "'Rajdhani', sans-serif", fontWeight: 500 }}>
+              <div style={{ fontSize: 13, color: C, fontFamily: "'Manrope', sans-serif", fontWeight: 500 }}>
                 {brief.focusTip}
               </div>
             </div>
-            <div style={{ fontSize: 12, color: "rgba(255,255,255,0.35)", fontStyle: "italic", fontFamily: "'Rajdhani', sans-serif" }}>
+            <div style={{ fontSize: 12, color: "rgba(243,233,220,0.35)", fontStyle: "italic", fontFamily: "'Manrope', sans-serif" }}>
               "{brief.affirmation}"
             </div>
           </div>
@@ -175,28 +175,28 @@ function BriefWidget(): JSX.Element {
           {/* Stats rápidos */}
           <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
             {/* Hábitos */}
-            <div style={{ background: "rgba(255,255,255,0.03)", borderRadius: 10, padding: "12px 16px" }}>
-              <div style={{ fontSize: 9, letterSpacing: "0.3em", color: "rgba(255,255,255,0.3)", fontFamily: "'Share Tech Mono', monospace", marginBottom: 8 }}>
+            <div style={{ background: "rgba(243,233,220,0.03)", borderRadius: 10, padding: "12px 16px" }}>
+              <div style={{ fontSize: 9, letterSpacing: "0.3em", color: "rgba(243,233,220,0.3)", fontFamily: "'Manrope', monospace", marginBottom: 8 }}>
                 HÁBITOS HOJE
               </div>
               <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
-                <div style={{ flex: 1, height: 4, background: "rgba(255,255,255,0.08)", borderRadius: 2, overflow: "hidden" }}>
+                <div style={{ flex: 1, height: 4, background: "rgba(243,233,220,0.08)", borderRadius: 2, overflow: "hidden" }}>
                   <div style={{
                     height: "100%",
                     background: brief.habitStatus.total > 0
-                      ? brief.habitStatus.done / brief.habitStatus.total >= 0.8 ? "#10B981" : C
+                      ? brief.habitStatus.done / brief.habitStatus.total >= 0.8 ? "#96B280" : C
                       : C,
                     width: brief.habitStatus.total > 0 ? `${(brief.habitStatus.done / brief.habitStatus.total) * 100}%` : "0%",
                     transition: "width 1s ease",
                     borderRadius: 2,
                   }} />
                 </div>
-                <span style={{ fontSize: 13, color: "#fff", fontFamily: "'Share Tech Mono', monospace", whiteSpace: "nowrap" }}>
+                <span style={{ fontSize: 13, color: "#F3E9DC", fontFamily: "'Manrope', monospace", whiteSpace: "nowrap" }}>
                   {brief.habitStatus.done}/{brief.habitStatus.total}
                 </span>
               </div>
               {brief.habitStatus.streak > 0 && (
-                <div style={{ fontSize: 11, color: "#F59E0B", marginTop: 4, fontFamily: "'Share Tech Mono', monospace" }}>
+                <div style={{ fontSize: 11, color: "#E0A458", marginTop: 4, fontFamily: "'Manrope', monospace" }}>
                   🔥 {brief.habitStatus.streak} dias de streak
                 </div>
               )}
@@ -204,11 +204,11 @@ function BriefWidget(): JSX.Element {
 
             {/* Project alert */}
             {brief.projectAlert && (
-              <div style={{ background: "rgba(245,158,11,0.08)", border: "1px solid rgba(245,158,11,0.2)", borderRadius: 10, padding: "12px 16px" }}>
-                <div style={{ fontSize: 9, letterSpacing: "0.3em", color: "#F59E0B80", fontFamily: "'Share Tech Mono', monospace", marginBottom: 4 }}>
+              <div style={{ background: "rgba(224,164,88,0.08)", border: "1px solid rgba(224,164,88,0.2)", borderRadius: 10, padding: "12px 16px" }}>
+                <div style={{ fontSize: 9, letterSpacing: "0.3em", color: "#E0A45880", fontFamily: "'Manrope', monospace", marginBottom: 4 }}>
                   ⚠ PROJETO PARADO
                 </div>
-                <div style={{ fontSize: 12, color: "#F59E0B", fontFamily: "'Rajdhani', sans-serif" }}>
+                <div style={{ fontSize: 12, color: "#E0A458", fontFamily: "'Manrope', sans-serif" }}>
                   {brief.projectAlert}
                 </div>
               </div>
@@ -216,15 +216,15 @@ function BriefWidget(): JSX.Element {
 
             {/* Mood */}
             {brief.mood !== null && (
-              <div style={{ background: "rgba(255,255,255,0.03)", borderRadius: 10, padding: "12px 16px" }}>
-                <div style={{ fontSize: 9, letterSpacing: "0.3em", color: "rgba(255,255,255,0.3)", fontFamily: "'Share Tech Mono', monospace", marginBottom: 6 }}>
+              <div style={{ background: "rgba(243,233,220,0.03)", borderRadius: 10, padding: "12px 16px" }}>
+                <div style={{ fontSize: 9, letterSpacing: "0.3em", color: "rgba(243,233,220,0.3)", fontFamily: "'Manrope', monospace", marginBottom: 6 }}>
                   HUMOR REGISTRADO
                 </div>
                 <div style={{ display: "flex", gap: 4 }}>
                   {[1, 2, 3, 4, 5].map(n => (
                     <div key={n} style={{
                       width: 20, height: 20, borderRadius: "50%",
-                      background: n <= (brief.mood ?? 0) ? C : "rgba(255,255,255,0.08)",
+                      background: n <= (brief.mood ?? 0) ? C : "rgba(243,233,220,0.08)",
                       boxShadow: n <= (brief.mood ?? 0) ? `0 0 8px ${C}60` : "none",
                     }} />
                   ))}
@@ -236,7 +236,7 @@ function BriefWidget(): JSX.Element {
       )}
 
       {error && (
-        <div style={{ fontSize: 13, color: "rgba(255,255,255,0.4)", fontFamily: "'Share Tech Mono', monospace" }}>
+        <div style={{ fontSize: 13, color: "rgba(243,233,220,0.4)", fontFamily: "'Manrope', monospace" }}>
           ◌ Brief indisponível — verifique a API
         </div>
       )}
@@ -259,15 +259,15 @@ function AgendaWidget({ navigate }: { navigate: (path: string) => void }): JSX.E
             <div key={i} style={{
               display: "flex", alignItems: "center", gap: 12,
               padding: "8px 0",
-              borderBottom: i < agendaItems.length - 1 ? "1px solid rgba(255,255,255,0.05)" : "none",
+              borderBottom: i < agendaItems.length - 1 ? "1px solid rgba(243,233,220,0.05)" : "none",
             }}>
               <div style={{
                 width: 3, height: 32, borderRadius: 2,
                 background: e.color ?? C, flexShrink: 0,
               }} />
               <div>
-                <div style={{ fontSize: 10, color: `${C}80`, fontFamily: "'Share Tech Mono', monospace" }}>{e.time}</div>
-                <div style={{ fontSize: 13, color: "rgba(255,255,255,0.85)", fontFamily: "'Rajdhani', sans-serif" }}>{e.title}</div>
+                <div style={{ fontSize: 10, color: `${C}80`, fontFamily: "'Manrope', monospace" }}>{e.time}</div>
+                <div style={{ fontSize: 13, color: "rgba(243,233,220,0.85)", fontFamily: "'Manrope', sans-serif" }}>{e.title}</div>
               </div>
             </div>
           ))}
@@ -305,11 +305,11 @@ function HabitsWidget({ navigate }: { navigate: (path: string) => void }): JSX.E
                 }}>
                   {done ? "✓" : ""}
                 </div>
-                <span style={{ fontSize: 12, color: done ? "rgba(255,255,255,0.8)" : "rgba(255,255,255,0.4)", fontFamily: "'Rajdhani', sans-serif", flex: 1 }}>
+                <span style={{ fontSize: 12, color: done ? "rgba(243,233,220,0.8)" : "rgba(243,233,220,0.4)", fontFamily: "'Manrope', sans-serif", flex: 1 }}>
                   {h.icon as string} {h.name as string}
                 </span>
                 {(h.streak as number) > 0 && (
-                  <span style={{ fontSize: 10, color: "#F59E0B", fontFamily: "'Share Tech Mono', monospace" }}>
+                  <span style={{ fontSize: 10, color: "#E0A458", fontFamily: "'Manrope', monospace" }}>
                     {h.streak as number}🔥
                   </span>
                 )}
@@ -326,7 +326,7 @@ function TasksWidget({ navigate }: { navigate: (path: string) => void }): JSX.El
   const { data: brief } = useDailyBrief(false);
   const tasks = brief?.topTasks ?? [];
 
-  const priorityColor = (p: number) => p >= 3 ? "#EF4444" : p === 2 ? "#F59E0B" : "rgba(255,255,255,0.3)";
+  const priorityColor = (p: number) => p >= 3 ? "#C8685C" : p === 2 ? "#E0A458" : "rgba(243,233,220,0.3)";
 
   return (
     <div style={widgetStyle}>
@@ -339,14 +339,14 @@ function TasksWidget({ navigate }: { navigate: (path: string) => void }): JSX.El
             <div key={i} style={{
               display: "flex", alignItems: "flex-start", gap: 10,
               padding: "8px 0",
-              borderBottom: i < tasks.length - 1 ? "1px solid rgba(255,255,255,0.05)" : "none",
+              borderBottom: i < tasks.length - 1 ? "1px solid rgba(243,233,220,0.05)" : "none",
             }}>
               <div style={{
                 width: 6, height: 6, borderRadius: "50%", flexShrink: 0, marginTop: 5,
                 background: priorityColor(t.priority),
                 boxShadow: `0 0 6px ${priorityColor(t.priority)}60`,
               }} />
-              <span style={{ fontSize: 13, color: "rgba(255,255,255,0.8)", fontFamily: "'Rajdhani', sans-serif", lineHeight: 1.4 }}>
+              <span style={{ fontSize: 13, color: "rgba(243,233,220,0.8)", fontFamily: "'Manrope', sans-serif", lineHeight: 1.4 }}>
                 {t.title}
               </span>
             </div>
@@ -370,14 +370,14 @@ function ProjectsWidget({ navigate }: { navigate: (path: string) => void }): JSX
           {(projects as Array<Record<string, unknown>>).slice(0, 4).map((p, i) => (
             <div key={i}>
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 5 }}>
-                <span style={{ fontSize: 13, color: "rgba(255,255,255,0.8)", fontFamily: "'Rajdhani', sans-serif" }}>
+                <span style={{ fontSize: 13, color: "rgba(243,233,220,0.8)", fontFamily: "'Manrope', sans-serif" }}>
                   {p.name as string}
                 </span>
-                <span style={{ fontSize: 10, color: p.color as string ?? C, fontFamily: "'Share Tech Mono', monospace" }}>
+                <span style={{ fontSize: 10, color: p.color as string ?? C, fontFamily: "'Manrope', monospace" }}>
                   {p.progress as number}%
                 </span>
               </div>
-              <div style={{ height: 3, background: "rgba(255,255,255,0.06)", borderRadius: 2, overflow: "hidden" }}>
+              <div style={{ height: 3, background: "rgba(243,233,220,0.06)", borderRadius: 2, overflow: "hidden" }}>
                 <motion.div
                   initial={{ width: 0 }}
                   animate={{ width: `${p.progress as number}%` }}
@@ -397,7 +397,7 @@ function JournalWidget({ navigate }: { navigate: (path: string) => void }): JSX.
   const { data: today } = useJournalToday();
   const entry = today as Record<string, unknown> | null | undefined;
   const hasEntry = !!entry;
-  const moodColors = ["", "#EF4444", "#F97316", "#F59E0B", "#10B981", "#00D4FF"];
+  const moodColors = ["", "#C8685C", "#D08A55", "#E0A458", "#96B280", "#D4AF6A"];
 
   return (
     <div style={widgetStyle}>
@@ -408,21 +408,21 @@ function JournalWidget({ navigate }: { navigate: (path: string) => void }): JSX.
             {[1, 2, 3, 4, 5].map(n => (
               <div key={n} style={{
                 width: 24, height: 24, borderRadius: "50%",
-                background: n <= (entry?.mood as number ?? 0) ? moodColors[entry?.mood as number ?? 0] : "rgba(255,255,255,0.06)",
-                border: n <= (entry?.mood as number ?? 0) ? "none" : "1px solid rgba(255,255,255,0.1)",
+                background: n <= (entry?.mood as number ?? 0) ? moodColors[entry?.mood as number ?? 0] : "rgba(243,233,220,0.06)",
+                border: n <= (entry?.mood as number ?? 0) ? "none" : "1px solid rgba(243,233,220,0.1)",
                 boxShadow: n <= (entry?.mood as number ?? 0) ? `0 0 10px ${moodColors[entry?.mood as number ?? 0]}50` : "none",
               }} />
             ))}
-            <span style={{ fontSize: 10, color: "rgba(255,255,255,0.3)", fontFamily: "'Share Tech Mono', monospace", marginLeft: 4, alignSelf: "center" }}>
+            <span style={{ fontSize: 10, color: "rgba(243,233,220,0.3)", fontFamily: "'Manrope', monospace", marginLeft: 4, alignSelf: "center" }}>
               HUMOR {entry?.mood as number}/5
             </span>
           </div>
           {Boolean(entry?.highlight) && (
-            <p style={{ fontSize: 13, color: "rgba(255,255,255,0.6)", lineHeight: 1.5, margin: 0, fontFamily: "'Rajdhani', sans-serif", fontStyle: "italic" }}>
+            <p style={{ fontSize: 13, color: "rgba(243,233,220,0.6)", lineHeight: 1.5, margin: 0, fontFamily: "'Manrope', sans-serif", fontStyle: "italic" }}>
               "{(entry.highlight as string).slice(0, 100)}{(entry.highlight as string).length > 100 ? "..." : ""}"
             </p>
           )}
-          <div style={{ fontSize: 10, color: `${C}60`, marginTop: 10, fontFamily: "'Share Tech Mono', monospace" }}>
+          <div style={{ fontSize: 10, color: `${C}60`, marginTop: 10, fontFamily: "'Manrope', monospace" }}>
             ◉ REGISTRADO HOJE
           </div>
         </div>
@@ -433,7 +433,7 @@ function JournalWidget({ navigate }: { navigate: (path: string) => void }): JSX.
             onClick={() => navigate("/m/journal")}
             style={{
               background: `${C}15`, border: `1px solid ${C}30`, borderRadius: 8,
-              color: C, fontFamily: "'Share Tech Mono', monospace", fontSize: 10,
+              color: C, fontFamily: "'Manrope', monospace", fontSize: 10,
               letterSpacing: "0.2em", padding: "8px 16px", cursor: "pointer",
               width: "100%", marginTop: 12, transition: "all 0.2s",
             }}
@@ -455,7 +455,7 @@ function WidgetHeader({ label, icon, onClick }: { label: string; icon: string; o
     <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 16 }}>
       <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
         <span style={{ color: C, fontSize: 12 }}>{icon}</span>
-        <span style={{ fontSize: 9, letterSpacing: "0.3em", color: `${C}80`, fontFamily: "'Share Tech Mono', monospace" }}>
+        <span style={{ fontSize: 9, letterSpacing: "0.3em", color: `${C}80`, fontFamily: "'Manrope', monospace" }}>
           {label}
         </span>
       </div>
@@ -463,12 +463,12 @@ function WidgetHeader({ label, icon, onClick }: { label: string; icon: string; o
         onClick={onClick}
         style={{
           background: "transparent", border: "none",
-          color: "rgba(255,255,255,0.2)", fontSize: 10,
-          cursor: "pointer", padding: 0, fontFamily: "'Share Tech Mono', monospace",
+          color: "rgba(243,233,220,0.2)", fontSize: 10,
+          cursor: "pointer", padding: 0, fontFamily: "'Manrope', monospace",
           letterSpacing: "0.1em", transition: "color 0.2s",
         }}
         onMouseEnter={e => { e.currentTarget.style.color = C; }}
-        onMouseLeave={e => { e.currentTarget.style.color = "rgba(255,255,255,0.2)"; }}
+        onMouseLeave={e => { e.currentTarget.style.color = "rgba(243,233,220,0.2)"; }}
       >
         VER TUDO →
       </button>
@@ -479,15 +479,15 @@ function WidgetHeader({ label, icon, onClick }: { label: string; icon: string; o
 function EmptyState({ text, sub }: { text: string; sub: string }): JSX.Element {
   return (
     <div style={{ textAlign: "center", padding: "12px 0" }}>
-      <div style={{ fontSize: 13, color: "rgba(255,255,255,0.3)", fontFamily: "'Rajdhani', sans-serif" }}>{text}</div>
-      <div style={{ fontSize: 11, color: "rgba(255,255,255,0.15)", marginTop: 4, fontFamily: "'Rajdhani', sans-serif" }}>{sub}</div>
+      <div style={{ fontSize: 13, color: "rgba(243,233,220,0.3)", fontFamily: "'Manrope', sans-serif" }}>{text}</div>
+      <div style={{ fontSize: 11, color: "rgba(243,233,220,0.15)", marginTop: 4, fontFamily: "'Manrope', sans-serif" }}>{sub}</div>
     </div>
   );
 }
 
 function Loading(): JSX.Element {
   return (
-    <div style={{ textAlign: "center", padding: "12px 0", fontSize: 10, color: `${C}60`, fontFamily: "'Share Tech Mono', monospace", letterSpacing: "0.2em" }}>
+    <div style={{ textAlign: "center", padding: "12px 0", fontSize: 10, color: `${C}60`, fontFamily: "'Manrope', monospace", letterSpacing: "0.2em" }}>
       ◌ CARREGANDO...
     </div>
   );
@@ -496,8 +496,8 @@ function Loading(): JSX.Element {
 // ─── Estilo base de widget ────────────────────────────────────────
 
 const widgetStyle: React.CSSProperties = {
-  background: "rgba(255,255,255,0.02)",
-  border: "1px solid rgba(255,255,255,0.07)",
+  background: "rgba(243,233,220,0.02)",
+  border: "1px solid rgba(243,233,220,0.07)",
   borderRadius: 12,
   padding: "20px 22px",
   transition: "border-color 0.2s",
@@ -516,22 +516,22 @@ function SystemStatus(): JSX.Element {
     <div style={{
       display: "flex", alignItems: "center", gap: 24,
       marginBottom: 28, paddingBottom: 16,
-      borderBottom: "1px solid rgba(255,255,255,0.05)",
+      borderBottom: "1px solid rgba(243,233,220,0.05)",
     }}>
       <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
         <div style={{
           width: 6, height: 6, borderRadius: "50%",
-          background: "#10B981", boxShadow: "0 0 8px #10B98180",
+          background: "#96B280", boxShadow: "0 0 8px #96B28080",
           animation: "pulse 2s ease-in-out infinite",
         }} />
-        <span style={{ fontSize: 9, letterSpacing: "0.35em", color: "#10B981", fontFamily: "'Share Tech Mono', monospace" }}>
-          ORION ONLINE
+        <span style={{ fontSize: 9, letterSpacing: "0.35em", color: "#96B280", fontFamily: "'Manrope', monospace" }}>
+          NEXUS ONLINE
         </span>
       </div>
-      <span style={{ fontSize: 9, letterSpacing: "0.2em", color: "rgba(255,255,255,0.2)", fontFamily: "'Share Tech Mono', monospace" }}>
+      <span style={{ fontSize: 9, letterSpacing: "0.2em", color: "rgba(243,233,220,0.2)", fontFamily: "'Manrope', monospace" }}>
         {time.toLocaleDateString("pt-BR", { weekday: "long", day: "2-digit", month: "long", year: "numeric" }).toUpperCase()}
       </span>
-      <span style={{ fontSize: 9, letterSpacing: "0.2em", color: C, fontFamily: "'Share Tech Mono', monospace", marginLeft: "auto" }}>
+      <span style={{ fontSize: 9, letterSpacing: "0.2em", color: C, fontFamily: "'Manrope', monospace", marginLeft: "auto" }}>
         {time.toLocaleTimeString("pt-BR")}
       </span>
     </div>
@@ -544,7 +544,7 @@ export function DashboardPage(): JSX.Element {
   const navigate = useNavigate();
 
   return (
-    <div style={{ background: BG, minHeight: "100vh", padding: "32px", fontFamily: "'Share Tech Mono', monospace" }}>
+    <div style={{ background: BG, minHeight: "100vh", padding: "32px", fontFamily: "'Manrope', monospace" }}>
       <style>{`
         @keyframes pulse {
           0%, 100% { opacity: 1; }

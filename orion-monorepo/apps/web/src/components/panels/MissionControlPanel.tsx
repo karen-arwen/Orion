@@ -15,16 +15,16 @@ interface MissionControlPanelProps {
 }
 
 function statusColor(status: string): string {
-  if (status === "executed" || status === "success" || status === "confirmed") return "#10B981";
-  if (status === "blocked" || status === "failed") return "#EF4444";
-  if (status === "decision" || status === "pending") return "#F59E0B";
-  return "#00D4FF";
+  if (status === "executed" || status === "success" || status === "confirmed") return "#96B280";
+  if (status === "blocked" || status === "failed") return "#C8685C";
+  if (status === "decision" || status === "pending") return "#E0A458";
+  return "#D4AF6A";
 }
 
 function priorityColor(priority: string): string {
-  if (priority === "critical" || priority === "high") return "#EF4444";
-  if (priority === "medium") return "#F59E0B";
-  return "#10B981";
+  if (priority === "critical" || priority === "high") return "#C8685C";
+  if (priority === "medium") return "#E0A458";
+  return "#96B280";
 }
 
 export function MissionControlPanel({ profile, onSendToChat }: MissionControlPanelProps): JSX.Element {
@@ -97,10 +97,10 @@ export function MissionControlPanel({ profile, onSendToChat }: MissionControlPan
           </button>
         </div>
         {[
-          ["Autonomia", autonomyScore, "score operacional", autonomyScore >= 70 ? "#10B981" : autonomyScore >= 40 ? "#F59E0B" : "#EF4444"],
-          ["Aguardando", waiting, "alertas + decisoes", waiting > 0 ? "#F59E0B" : "#10B981"],
-          ["Executadas", executed, "acoes recentes", "#10B981"],
-          ["Bloqueadas", blocked, "por politica", blocked > 0 ? "#EF4444" : c2],
+          ["Autonomia", autonomyScore, "score operacional", autonomyScore >= 70 ? "#96B280" : autonomyScore >= 40 ? "#E0A458" : "#C8685C"],
+          ["Aguardando", waiting, "alertas + decisoes", waiting > 0 ? "#E0A458" : "#96B280"],
+          ["Executadas", executed, "acoes recentes", "#96B280"],
+          ["Bloqueadas", blocked, "por politica", blocked > 0 ? "#C8685C" : c2],
         ].map(([label, value, sub, color]) => (
           <div key={String(label)} className="mission-metric" style={{ borderColor: `${String(color)}30` }}>
             <span className="hud-label" style={{ color: String(color) }}>{label}</span>
@@ -151,7 +151,7 @@ export function MissionControlPanel({ profile, onSendToChat }: MissionControlPan
         <article className="mission-panel">
           <div className="mission-panel-head">
             <div>
-              <div className="hud-label" style={{ color: "#F59E0B" }}>DECISOES PENDENTES</div>
+              <div className="hud-label" style={{ color: "#E0A458" }}>DECISOES PENDENTES</div>
               <p>Acoes preparadas, aguardando aprovacao humana.</p>
             </div>
             <span>{pendingDecisions.length}</span>
@@ -219,7 +219,7 @@ export function MissionControlPanel({ profile, onSendToChat }: MissionControlPan
         <article className="mission-panel">
           <div className="mission-panel-head">
             <div>
-              <div className="hud-label" style={{ color: "#10B981" }}>POSTURA</div>
+              <div className="hud-label" style={{ color: "#96B280" }}>POSTURA</div>
               <p>Resumo do estado operacional atual.</p>
             </div>
           </div>
@@ -250,7 +250,7 @@ export function MissionControlPanel({ profile, onSendToChat }: MissionControlPan
             }
             style={{ color: c, borderColor: `${c}45`, background: `${c}10` }}
           >
-            PEDIR ANALISE AO ORION
+            PEDIR ANALISE AO NEXUS
           </button>
         </article>
       </section>

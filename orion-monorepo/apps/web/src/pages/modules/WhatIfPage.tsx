@@ -5,11 +5,11 @@ import { useWhatIfScenario } from "../../hooks/modules/useWhatIf.js";
 import { RingGauge } from "../../components/visual/RingGauge.js";
 import { TagPill } from "../../components/visual/TagPill.js";
 
-const PRIMARY = "#00D4FF";
-const SUCCESS = "#10B981";
-const DANGER = "#EF4444";
-const WARN = "#F59E0B";
-const PURPLE = "#7C3AED";
+const PRIMARY = "#D4AF6A";
+const SUCCESS = "#96B280";
+const DANGER = "#C8685C";
+const WARN = "#E0A458";
+const PURPLE = "#A8636E";
 
 /* ═══════════════════════════════════════════════════════════════════
    WHAT-IF — simulador de cenarios estrategicos.
@@ -54,10 +54,10 @@ export function WhatIfPage(): JSX.Element {
         <section className="hud-hero">
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: 20, flexWrap: "wrap" }}>
             <div style={{ flex: 1, minWidth: 260 }}>
-              <span className="hud-label" style={{ color: "rgba(255,255,255,0.4)", fontSize: 8 }}>
+              <span className="hud-label" style={{ color: "rgba(243,233,220,0.4)", fontSize: 8 }}>
                 DECISION SIMULATOR
               </span>
-              <p style={{ fontSize: 12, color: "rgba(255,255,255,0.5)", marginTop: 6, maxWidth: 520, lineHeight: 1.5 }}>
+              <p style={{ fontSize: 12, color: "rgba(243,233,220,0.5)", marginTop: 6, maxWidth: 520, lineHeight: 1.5 }}>
                 Formule a pergunta como uma hipotese. O Orion roda cenarios, mapeia opcoes e te entrega upside/downside com nivel de confianca.
               </p>
             </div>
@@ -87,7 +87,7 @@ export function WhatIfPage(): JSX.Element {
               resize: "vertical",
               fontSize: 14,
               lineHeight: 1.6,
-              fontFamily: "'Rajdhani', sans-serif",
+              fontFamily: "'Manrope', sans-serif",
             }}
           />
 
@@ -95,7 +95,7 @@ export function WhatIfPage(): JSX.Element {
 
           <div style={{ display: "grid", gridTemplateColumns: "1fr auto", gap: 14, alignItems: "flex-end", flexWrap: "wrap" }}>
             <div>
-              <div className="hud-label" style={{ color: "rgba(255,255,255,0.4)", fontSize: 8, marginBottom: 8 }}>HORIZONTE</div>
+              <div className="hud-label" style={{ color: "rgba(243,233,220,0.4)", fontSize: 8, marginBottom: 8 }}>HORIZONTE</div>
               <div style={{ display: "flex", gap: 5, flexWrap: "wrap" }}>
                 {HORIZON_OPTIONS.map((h) => (
                   <TagPill
@@ -113,7 +113,7 @@ export function WhatIfPage(): JSX.Element {
           </div>
 
           <div style={{ marginTop: 12 }}>
-            <div className="hud-label" style={{ color: "rgba(255,255,255,0.4)", fontSize: 8, marginBottom: 6 }}>RESTRICOES OU RECURSOS CONHECIDOS</div>
+            <div className="hud-label" style={{ color: "rgba(243,233,220,0.4)", fontSize: 8, marginBottom: 6 }}>RESTRICOES OU RECURSOS CONHECIDOS</div>
             <input
               className="orion-input"
               value={constraints}
@@ -154,7 +154,7 @@ export function WhatIfPage(): JSX.Element {
               </div>
               <p style={{
                 fontSize: 14,
-                color: "rgba(255,255,255,0.85)",
+                color: "rgba(243,233,220,0.85)",
                 lineHeight: 1.7,
                 marginBottom: 14,
               }}>
@@ -162,7 +162,7 @@ export function WhatIfPage(): JSX.Element {
               </p>
               {scenario.data.assumptions.length > 0 && (
                 <div>
-                  <div className="hud-label" style={{ color: "rgba(255,255,255,0.35)", fontSize: 8, marginBottom: 6 }}>
+                  <div className="hud-label" style={{ color: "rgba(243,233,220,0.35)", fontSize: 8, marginBottom: 6 }}>
                     PREMISSAS DO MODELO
                   </div>
                   <div style={{ display: "flex", flexWrap: "wrap", gap: 5 }}>
@@ -225,9 +225,9 @@ export function WhatIfPage(): JSX.Element {
                       >
                         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: 10 }}>
                           <strong style={{
-                            fontFamily: "'Share Tech Mono', monospace",
+                            fontFamily: "'Manrope', monospace",
                             fontSize: 14,
-                            color: "rgba(255,255,255,0.92)",
+                            color: "rgba(243,233,220,0.92)",
                             letterSpacing: "0.04em",
                           }}>
                             {row.option}
@@ -249,7 +249,7 @@ export function WhatIfPage(): JSX.Element {
                             borderLeft: `2px solid ${SUCCESS}`,
                             borderRadius: 3,
                             fontSize: 11.5,
-                            color: "rgba(255,255,255,0.75)",
+                            color: "rgba(243,233,220,0.75)",
                             lineHeight: 1.5,
                           }}>
                             <strong style={{ color: SUCCESS, fontSize: 8, letterSpacing: "0.2em", display: "block", marginBottom: 2 }}>
@@ -263,7 +263,7 @@ export function WhatIfPage(): JSX.Element {
                             borderLeft: `2px solid ${DANGER}`,
                             borderRadius: 3,
                             fontSize: 11.5,
-                            color: "rgba(255,255,255,0.65)",
+                            color: "rgba(243,233,220,0.65)",
                             lineHeight: 1.5,
                           }}>
                             <strong style={{ color: DANGER, fontSize: 8, letterSpacing: "0.2em", display: "block", marginBottom: 2 }}>
@@ -274,7 +274,7 @@ export function WhatIfPage(): JSX.Element {
                         </div>
 
                         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", paddingTop: 6, borderTop: `1px solid ${effort.color}22` }}>
-                          <span className="hud-label" style={{ fontSize: 8, color: "rgba(255,255,255,0.4)" }}>
+                          <span className="hud-label" style={{ fontSize: 8, color: "rgba(243,233,220,0.4)" }}>
                             ESFORCO
                           </span>
                           <TagPill label={effort.label} color={effort.color} variant="solid" size="xs" />
@@ -293,14 +293,14 @@ export function WhatIfPage(): JSX.Element {
                   <div className="hud-label" style={{ color: PURPLE, fontSize: 10, marginBottom: 10, letterSpacing: "0.22em" }}>
                     ◉ INDICADORES LIDERANTES
                   </div>
-                  <p style={{ fontSize: 11, color: "rgba(255,255,255,0.4)", marginBottom: 10, lineHeight: 1.4 }}>
+                  <p style={{ fontSize: 11, color: "rgba(243,233,220,0.4)", marginBottom: 10, lineHeight: 1.4 }}>
                     Sinais antecipados que confirmam se a hipotese esta indo na direcao certa.
                   </p>
                   <ul style={{ listStyle: "none", padding: 0, margin: 0, display: "flex", flexDirection: "column", gap: 8 }} className="hud-stagger">
                     {scenario.data.leadingIndicators.map((indicator) => (
                       <li key={indicator} style={{
                         fontSize: 12.5,
-                        color: "rgba(255,255,255,0.72)",
+                        color: "rgba(243,233,220,0.72)",
                         lineHeight: 1.5,
                         paddingLeft: 16,
                         position: "relative",
@@ -327,14 +327,14 @@ export function WhatIfPage(): JSX.Element {
                   <div className="hud-label" style={{ color: SUCCESS, fontSize: 10, marginBottom: 10, letterSpacing: "0.22em" }}>
                     ▷ PROXIMAS ACOES
                   </div>
-                  <p style={{ fontSize: 11, color: "rgba(255,255,255,0.4)", marginBottom: 10, lineHeight: 1.4 }}>
+                  <p style={{ fontSize: 11, color: "rgba(243,233,220,0.4)", marginBottom: 10, lineHeight: 1.4 }}>
                     Movimentos especificos para testar a hipotese no horizonte definido.
                   </p>
                   <ol style={{ listStyle: "none", padding: 0, margin: 0, display: "flex", flexDirection: "column", gap: 9, counterReset: "act" }} className="hud-stagger">
                     {scenario.data.nextActions.map((action, i) => (
                       <li key={action} style={{
                         fontSize: 12.5,
-                        color: "rgba(255,255,255,0.72)",
+                        color: "rgba(243,233,220,0.72)",
                         lineHeight: 1.5,
                         paddingLeft: 26,
                         position: "relative",
@@ -343,7 +343,7 @@ export function WhatIfPage(): JSX.Element {
                           position: "absolute",
                           left: 0,
                           top: 1,
-                          fontFamily: "'Share Tech Mono', monospace",
+                          fontFamily: "'Manrope', monospace",
                           color: SUCCESS,
                           fontSize: 11,
                           fontWeight: 700,
@@ -387,7 +387,7 @@ function OutcomeCard({ label, icon, text, color, accent }: { label: string; icon
         top: 0,
         right: 0,
         padding: "3px 8px",
-        fontFamily: "'Share Tech Mono', monospace",
+        fontFamily: "'Manrope', monospace",
         fontSize: 7,
         color,
         background: `${color}22`,
@@ -404,7 +404,7 @@ function OutcomeCard({ label, icon, text, color, accent }: { label: string; icon
       </div>
       <p style={{
         fontSize: 12.5,
-        color: "rgba(255,255,255,0.78)",
+        color: "rgba(243,233,220,0.78)",
         lineHeight: 1.6,
         margin: 0,
       }}>

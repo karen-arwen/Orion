@@ -45,6 +45,7 @@ import { notificationsRouter } from "./m/notifications.routes.js";
 import { trackingRouter } from "./m/tracking.routes.js";
 import { searchRouter } from "./search.routes.js";
 import { questRouter } from "./m/quest.routes.js";
+import { tasteRouter } from "./m/taste.routes.js";
 import { routineRouter } from "./m/routine.routes.js";
 import { journalRouter } from "./m/journal.routes.js";
 import { projectsEnhancedRouter } from "./m/projects-enhanced.routes.js";
@@ -116,7 +117,11 @@ router.use("/m/chef", chefRouter);
 router.use("/m/mindset", mindsetRouter);
 router.use("/m/social", socialRouter);
 router.use("/m/security", securityRouter);
-router.use("/m/dev", devRouter);
+// Módulo Dev mexe em arquivos e roda comandos no workspace local: fica fora
+// da produção, a não ser que ENABLE_DEV_MODULE=true seja definido de propósito.
+if (process.env.NODE_ENV !== "production" || process.env.ENABLE_DEV_MODULE === "true") {
+  router.use("/m/dev", devRouter);
+}
 router.use("/m/timeline", timelineRouter);
 router.use("/m/twin", twinRouter);
 router.use("/m/workflows", workflowRouter);
@@ -124,6 +129,7 @@ router.use("/m/notifications", notificationsRouter);
 router.use("/m/tracking", trackingRouter);
 router.use("/search", searchRouter);
 router.use("/m/quest", questRouter);
+router.use("/m/taste", tasteRouter);
 router.use("/m/routines", routineRouter);
 router.use("/m/journal", journalRouter);
 router.use("/brief", briefRouter);

@@ -7,9 +7,9 @@ interface ActionCardProps {
 }
 
 const TONE_COLOR: Record<ChatActionCard["tone"], string> = {
-  primary: "#00D4FF",
-  warn: "#F59E0B",
-  system: "#10B981",
+  primary: "#D4AF6A",
+  warn: "#E0A458",
+  system: "#96B280",
 };
 
 export function ActionCard({ card, color, onRun }: ActionCardProps): JSX.Element {
@@ -20,7 +20,7 @@ export function ActionCard({ card, color, onRun }: ActionCardProps): JSX.Element
       className="orion-action-card"
       style={{
         borderColor: `${tone}45`,
-        background: `linear-gradient(135deg, ${tone}16, rgba(255,255,255,0.015))`,
+        background: `linear-gradient(135deg, ${tone}16, rgba(243,233,220,0.015))`,
         boxShadow: `0 0 14px ${tone}10`,
       }}
     >

@@ -1,3 +1,4 @@
+import type { Prisma } from "@prisma/client";
 import Anthropic from "@anthropic-ai/sdk";
 import { env } from "../config/env.js";
 import { prisma } from "../db/prisma.js";
@@ -197,7 +198,7 @@ export async function runAgent(input: AgentInput): Promise<AgentOutput> {
     let depth = 0;
     let currentRunId: string | null = input.parentRunId;
     while (currentRunId && depth < 5) {
-      const parent = await prisma.agentRun.findUnique({ where: { id: currentRunId } });
+      const parent: { parentRunId: string | null } | null = await prisma.agentRun.findUnique({ where: { id: currentRunId }, select: { parentRunId: true } });
       currentRunId = parent?.parentRunId ?? null;
       depth++;
     }
@@ -210,7 +211,7 @@ export async function runAgent(input: AgentInput): Promise<AgentOutput> {
       agentId: agent.id,
       userId: input.userId,
       trigger: input.trigger ?? "user",
-      input: input.input,
+      input: input.input as Prisma.InputJsonValue,
       status: "running",
       parentRunId: input.parentRunId,
     },
@@ -261,7 +262,7 @@ export async function runAgent(input: AgentInput): Promise<AgentOutput> {
       where: { id: run.id },
       data: {
         status: "completed",
-        output,
+        output: output as Prisma.InputJsonValue,
         tokensUsed,
         costUsd,
         durationMs,

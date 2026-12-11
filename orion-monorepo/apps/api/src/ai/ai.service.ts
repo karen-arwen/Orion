@@ -3,6 +3,7 @@ import { env } from "../config/env.js";
 import { prisma } from "../db/prisma.js";
 import { callClaude } from "./claude.js";
 import { buildSystemPrompt } from "./system-prompt.js";
+import { getTasteSummary } from "../taste/taste.service.js";
 import { memoryService } from "../memory/memory.service.js";
 import { extractAndSaveMemories } from "../memory/memory-extractor.js";
 import { searchRelevantMemories, renderMemoriesForPrompt } from "../memory/long-term.service.js";
@@ -231,6 +232,8 @@ export const aiService = {
     if (toolContext.externalConnectors.github) activeTools.push("github_list_repos / github_list_issues / github_list_prs / github_repo_summary / github_notifications / github_create_issue");
     if (toolContext.externalConnectors.microsoft) activeTools.push("outlook_list_emails / outlook_get_email / outlook_send_email / outlook_list_events / teams_list_teams / teams_list_messages / teams_send_message / onedrive_recent");
 
+    const tasteSummary = await getTasteSummary(userId).catch(() => "");
+
     const systemPrompt = buildSystemPrompt({
       profile,
       mode: profile.mode,
@@ -239,6 +242,7 @@ export const aiService = {
       memoryContext,
       behavioralProfile,
       moduleContext,
+      tasteSummary,
     });
 
     // 6. Chama Claude (com tool loop)

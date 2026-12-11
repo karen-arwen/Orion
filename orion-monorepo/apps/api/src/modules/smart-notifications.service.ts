@@ -20,29 +20,42 @@ interface NotificationInput {
   scheduledFor?: Date;
 }
 
+const PRIORITY_ORDER = ["silent", "low", "normal", "high", "critical"] as const;
+
+/** Prioridade numérica (1-10) → rótulo da tabela. */
+function priorityLabel(n: number): (typeof PRIORITY_ORDER)[number] {
+  if (n >= 9) return "critical";
+  if (n >= 7) return "high";
+  if (n >= 4) return "normal";
+  if (n >= 2) return "low";
+  return "silent";
+}
+
+const rankOf = (p: string): number => Math.max(0, PRIORITY_ORDER.indexOf(p as (typeof PRIORITY_ORDER)[number]));
+
 /** Criar smart notification com agrupamento */
 export async function createSmartNotification(input: NotificationInput) {
-  // Se tem groupKey, verificar se já existe grupo recente
+  const priority = priorityLabel(input.priority);
+  // Se tem groupKey, agrupa com uma notificação não lida da última hora
   if (input.groupKey) {
     const recent = await prisma.smartNotification.findFirst({
       where: {
         userId: input.userId,
         groupKey: input.groupKey,
-        status: "pending",
-        createdAt: { gte: new Date(Date.now() - 3600000) }, // última hora
+        read: false,
+        createdAt: { gte: new Date(Date.now() - 3600000) },
       },
     });
 
     if (recent) {
-      // Incrementar contador do grupo em vez de criar nova
-      const currentMeta = (recent.metadata as Record<string, unknown>) ?? {};
-      const groupCount = ((currentMeta.groupCount as number) ?? 1) + 1;
+      const m = /\(\+(\d+)\)$/.exec(recent.title);
+      const extra = (m ? Number(m[1]) : 0) + 1;
       return prisma.smartNotification.update({
         where: { id: recent.id },
         data: {
-          title: `${input.title} (+${groupCount - 1})`,
-          priority: Math.max(recent.priority, input.priority),
-          metadata: { ...currentMeta, groupCount, lastItem: input.metadata },
+          title: `${input.title} (+${extra})`,
+          body: input.body ?? recent.body,
+          priority: rankOf(priority) > rankOf(recent.priority) ? priority : recent.priority,
         },
       });
     }
@@ -52,81 +65,64 @@ export async function createSmartNotification(input: NotificationInput) {
     data: {
       userId: input.userId,
       title: input.title,
-      body: input.body,
-      type: input.type,
+      body: input.body ?? "",
       channel: input.channel,
-      priority: input.priority,
+      priority,
       module: input.module,
-      entityId: input.entityId,
       actionUrl: input.actionUrl,
       groupKey: input.groupKey,
-      metadata: input.metadata ?? {},
-      scheduledFor: input.scheduledFor,
-      status: input.scheduledFor ? "scheduled" : "pending",
+      // agendada = adiada até a data
+      snoozedTo: input.scheduledFor,
     },
   });
 }
 
-/** Listar notificações pendentes, priorizadas */
+/** Listar notificações pendentes (não lidas, não adiadas), priorizadas */
 export async function listPendingNotifications(userId: string, limit = 30) {
-  return prisma.smartNotification.findMany({
+  const rows = await prisma.smartNotification.findMany({
     where: {
       userId,
-      status: { in: ["pending", "scheduled"] },
-      OR: [
-        { scheduledFor: null },
-        { scheduledFor: { lte: new Date() } },
-      ],
+      read: false,
+      OR: [{ snoozedTo: null }, { snoozedTo: { lte: new Date() } }],
     },
-    orderBy: [{ priority: "desc" }, { createdAt: "desc" }],
-    take: limit,
+    orderBy: { createdAt: "desc" },
+    take: limit * 2,
   });
+  return rows.sort((a, b) => rankOf(b.priority) - rankOf(a.priority)).slice(0, limit);
 }
 
 /** Marcar como entregue */
 export async function markDelivered(userId: string, id: string) {
-  return prisma.smartNotification.update({
-    where: { id, userId },
-    data: { status: "delivered", deliveredAt: new Date() },
-  });
+  return prisma.smartNotification.update({ where: { id, userId }, data: { delivered: true } });
 }
 
 /** Marcar como lida */
 export async function markNotifRead(userId: string, id: string) {
-  return prisma.smartNotification.update({
-    where: { id, userId },
-    data: { status: "read", readAt: new Date() },
-  });
+  return prisma.smartNotification.update({ where: { id, userId }, data: { read: true, readAt: new Date() } });
 }
 
-/** Dismiss notification */
+/** Dispensar = marcar como lida */
 export async function dismissNotif(userId: string, id: string) {
-  return prisma.smartNotification.update({
-    where: { id, userId },
-    data: { status: "dismissed" },
-  });
+  return markNotifRead(userId, id);
 }
 
 /** Stats rápidos */
 export async function getNotifStats(userId: string) {
   const [pending, delivered, today] = await Promise.all([
-    prisma.smartNotification.count({ where: { userId, status: "pending" } }),
-    prisma.smartNotification.count({ where: { userId, status: "delivered" } }),
+    prisma.smartNotification.count({ where: { userId, read: false } }),
+    prisma.smartNotification.count({ where: { userId, delivered: true } }),
     prisma.smartNotification.count({
-      where: {
-        userId,
-        createdAt: { gte: new Date(new Date().setHours(0, 0, 0, 0)) },
-      },
+      where: { userId, createdAt: { gte: new Date(new Date().setHours(0, 0, 0, 0)) } },
     }),
   ]);
   return { pending, delivered, today };
 }
 
-/** Bulk dismiss old notifications */
+/** Dispensa notificações antigas não lidas */
 export async function cleanOldNotifications(userId: string, daysOld = 7) {
   const cutoff = new Date(Date.now() - daysOld * 86400000);
   return prisma.smartNotification.updateMany({
-    where: { userId, status: { in: ["pending", "delivered"] }, createdAt: { lt: cutoff } },
-    data: { status: "dismissed" },
+    where: { userId, read: false, createdAt: { lt: cutoff } },
+    data: { read: true, readAt: new Date() },
   });
 }

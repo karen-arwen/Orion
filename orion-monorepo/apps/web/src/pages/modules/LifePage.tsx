@@ -15,14 +15,14 @@ import {
   useSuggestNext,
 } from "../../hooks/modules/useLife.js";
 
-const PURPLE = "#7C3AED";
-const CYAN = "#00D4FF";
-const GREEN = "#10B981";
-const RED = "#EF4444";
-const YELLOW = "#F59E0B";
+const PURPLE = "#A8636E";
+const CYAN = "#D4AF6A";
+const GREEN = "#96B280";
+const RED = "#C8685C";
+const YELLOW = "#E0A458";
 
 const COLUMNS: Array<{ id: TaskStatus; label: string; color: string; icon: string }> = [
-  { id: "todo",  label: "TODO",   color: "#64748B", icon: "◯" },
+  { id: "todo",  label: "TODO",   color: "#8C7B6E", icon: "◯" },
   { id: "doing", label: "DOING",  color: CYAN,       icon: "▷" },
   { id: "done",  label: "DONE",   color: GREEN,      icon: "✓" },
 ];
@@ -145,7 +145,7 @@ export function LifePage(): JSX.Element {
 
         {/* Stats bar */}
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(110px, 1fr))", gap: 8, marginBottom: 16 }}>
-          <Stat label="TODO"      value={`${todoCount}`}        color="#64748B" />
+          <Stat label="TODO"      value={`${todoCount}`}        color="#8C7B6E" />
           <Stat label="FAZENDO"   value={`${doingCount}`}       color={CYAN} />
           <Stat label="FEITO"     value={`${doneCount}`}        color={GREEN} />
           <Stat label="ATRASADAS" value={`${overdueList.length}`} color={overdueList.length > 0 ? RED : GREEN} onClick={() => setTab("overdue")} />
@@ -161,7 +161,7 @@ export function LifePage(): JSX.Element {
             ["overdue", `⚠ ATRASADAS${overdueList.length > 0 ? ` (${overdueList.length})` : ""}`],
           ] as const).map(([id, label]) => (
             <button key={id} onClick={() => setTab(id)} className="hud-label"
-              style={{ padding: "8px 14px", fontSize: 9, background: tab === id ? `${PURPLE}18` : "transparent", border: "none", borderBottom: tab === id ? `2px solid ${PURPLE}` : "2px solid transparent", color: tab === id ? PURPLE : "rgba(255,255,255,0.35)", cursor: "pointer" }}>
+              style={{ padding: "8px 14px", fontSize: 9, background: tab === id ? `${PURPLE}18` : "transparent", border: "none", borderBottom: tab === id ? `2px solid ${PURPLE}` : "2px solid transparent", color: tab === id ? PURPLE : "rgba(243,233,220,0.35)", cursor: "pointer" }}>
               {label}
             </button>
           ))}
@@ -170,10 +170,10 @@ export function LifePage(): JSX.Element {
         {/* Suggest next */}
         <div style={{ padding: 14, marginBottom: 16, background: `linear-gradient(135deg, ${PURPLE}08, transparent)`, border: `1px solid ${PURPLE}25`, borderRadius: 10 }}>
           <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
-            <span className="hud-label" style={{ fontSize: 8, color: "rgba(255,255,255,0.4)" }}>ENERGIA AGORA:</span>
+            <span className="hud-label" style={{ fontSize: 8, color: "rgba(243,233,220,0.4)" }}>ENERGIA AGORA:</span>
             {([1,2,3] as const).map(n => (
               <button key={n} onClick={() => setCurrentEnergy(n)} className="hud-label"
-                style={{ padding: "4px 10px", fontSize: 9, background: currentEnergy === n ? `${PURPLE}25` : "transparent", border: `1px solid ${currentEnergy === n ? PURPLE : "rgba(255,255,255,0.15)"}`, color: currentEnergy === n ? PURPLE : "rgba(255,255,255,0.4)", borderRadius: 4, cursor: "pointer" }}>
+                style={{ padding: "4px 10px", fontSize: 9, background: currentEnergy === n ? `${PURPLE}25` : "transparent", border: `1px solid ${currentEnergy === n ? PURPLE : "rgba(243,233,220,0.15)"}`, color: currentEnergy === n ? PURPLE : "rgba(243,233,220,0.4)", borderRadius: 4, cursor: "pointer" }}>
                 {n === 1 ? "BAIXA" : n === 2 ? "NORMAL" : "ALTA"}
               </button>
             ))}
@@ -186,7 +186,7 @@ export function LifePage(): JSX.Element {
           <AnimatePresence>
             {suggest.data && (
               <motion.div initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: "auto" }} exit={{ opacity: 0, height: 0 }}
-                style={{ marginTop: 10, fontSize: 12, color: "rgba(255,255,255,0.8)", fontFamily: "'Share Tech Mono', monospace", whiteSpace: "pre-wrap", lineHeight: 1.6 }}>
+                style={{ marginTop: 10, fontSize: 12, color: "rgba(243,233,220,0.8)", fontFamily: "'Manrope', monospace", whiteSpace: "pre-wrap", lineHeight: 1.6 }}>
                 {suggest.data.suggestion}
               </motion.div>
             )}
@@ -194,7 +194,7 @@ export function LifePage(): JSX.Element {
         </div>
 
         {/* Create form */}
-        <div style={{ padding: 14, marginBottom: 18, background: "rgba(255,255,255,0.02)", border: `1px solid ${PURPLE}18`, borderRadius: 10 }}>
+        <div style={{ padding: 14, marginBottom: 18, background: "rgba(243,233,220,0.02)", border: `1px solid ${PURPLE}18`, borderRadius: 10 }}>
           <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginBottom: showAdvanced ? 12 : 0 }}>
             <input value={newTitle} onChange={e => setNewTitle(e.target.value)}
               onKeyDown={e => e.key === "Enter" && !showAdvanced && handleCreate()}
@@ -203,7 +203,7 @@ export function LifePage(): JSX.Element {
             <EnergySelect label="E" value={newEnergy} onChange={setNewEnergy} color={PURPLE} />
             <PrioritySelect label="P" value={newPriority} onChange={setNewPriority} color={PURPLE} />
             <button onClick={() => setShowAdvanced(p => !p)} className="hud-label"
-              style={{ padding: "7px 10px", fontSize: 9, background: showAdvanced ? `${YELLOW}15` : "transparent", border: `1px solid ${showAdvanced ? YELLOW : "rgba(255,255,255,0.1)"}`, color: showAdvanced ? YELLOW : "rgba(255,255,255,0.4)", borderRadius: 5, cursor: "pointer" }}>
+              style={{ padding: "7px 10px", fontSize: 9, background: showAdvanced ? `${YELLOW}15` : "transparent", border: `1px solid ${showAdvanced ? YELLOW : "rgba(243,233,220,0.1)"}`, color: showAdvanced ? YELLOW : "rgba(243,233,220,0.4)", borderRadius: 5, cursor: "pointer" }}>
               ⚙ MAIS
             </button>
             <motion.button whileHover={{ scale: 1.02 }} onClick={handleCreate} disabled={!newTitle.trim() || create.isPending}
@@ -218,25 +218,25 @@ export function LifePage(): JSX.Element {
               <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} style={{ overflow: "hidden" }}>
                 <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))", gap: 12, paddingTop: 12, borderTop: `1px solid ${PURPLE}15` }}>
                   <div>
-                    <div className="hud-label" style={{ fontSize: 8, color: "rgba(255,255,255,0.4)", marginBottom: 6 }}>PRAZO (DUE DATE)</div>
+                    <div className="hud-label" style={{ fontSize: 8, color: "rgba(243,233,220,0.4)", marginBottom: 6 }}>PRAZO (DUE DATE)</div>
                     <input type="date" value={newDueAt} onChange={e => setNewDueAt(e.target.value)}
                       className="orion-input" style={{ colorScheme: "dark" }} />
                   </div>
                   <div>
-                    <div className="hud-label" style={{ fontSize: 8, color: "rgba(255,255,255,0.4)", marginBottom: 6 }}>EST. MINUTOS</div>
+                    <div className="hud-label" style={{ fontSize: 8, color: "rgba(243,233,220,0.4)", marginBottom: 6 }}>EST. MINUTOS</div>
                     <input type="number" value={newEstMin} onChange={e => setNewEstMin(e.target.value)}
                       placeholder="ex: 30" className="orion-input" />
                   </div>
                   <div>
-                    <div className="hud-label" style={{ fontSize: 8, color: "rgba(255,255,255,0.4)", marginBottom: 6 }}>RECORRÊNCIA</div>
+                    <div className="hud-label" style={{ fontSize: 8, color: "rgba(243,233,220,0.4)", marginBottom: 6 }}>RECORRÊNCIA</div>
                     <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
                       <button onClick={() => setNewRecurring(p => !p)}
-                        style={{ padding: "5px 10px", fontSize: 10, background: newRecurring ? `${GREEN}15` : "transparent", border: `1px solid ${newRecurring ? GREEN : "rgba(255,255,255,0.1)"}`, color: newRecurring ? GREEN : "rgba(255,255,255,0.4)", borderRadius: 4, cursor: "pointer", fontFamily: "'Share Tech Mono', monospace" }}>
+                        style={{ padding: "5px 10px", fontSize: 10, background: newRecurring ? `${GREEN}15` : "transparent", border: `1px solid ${newRecurring ? GREEN : "rgba(243,233,220,0.1)"}`, color: newRecurring ? GREEN : "rgba(243,233,220,0.4)", borderRadius: 4, cursor: "pointer", fontFamily: "'Manrope', monospace" }}>
                         {newRecurring ? "✓ ATIVO" : "◯ OFF"}
                       </button>
                       {newRecurring && (
                         <select value={newRule} onChange={e => setNewRule(e.target.value as RecurrenceRule)}
-                          style={{ padding: "5px 8px", background: "rgba(255,255,255,0.05)", border: `1px solid ${GREEN}40`, color: GREEN, borderRadius: 4, fontSize: 11, fontFamily: "'Share Tech Mono', monospace", cursor: "pointer" }}>
+                          style={{ padding: "5px 8px", background: "rgba(243,233,220,0.05)", border: `1px solid ${GREEN}40`, color: GREEN, borderRadius: 4, fontSize: 11, fontFamily: "'Manrope', monospace", cursor: "pointer" }}>
                           {RECURRENCE_OPTS.map(o => <option key={o.v} value={o.v}>{o.label}</option>)}
                         </select>
                       )}
@@ -257,7 +257,7 @@ export function LifePage(): JSX.Element {
         <AnimatePresence>
           {celebrateId && (
             <motion.div initial={{ opacity: 0, y: -20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -20 }}
-              style={{ position: "fixed", top: 80, left: "50%", transform: "translateX(-50%)", zIndex: 999, padding: "12px 24px", background: `linear-gradient(135deg, ${GREEN}CC, ${CYAN}AA)`, borderRadius: 10, color: "#fff", fontSize: 14, fontFamily: "'Share Tech Mono', monospace", boxShadow: `0 4px 24px ${GREEN}55`, letterSpacing: "0.1em" }}>
+              style={{ position: "fixed", top: 80, left: "50%", transform: "translateX(-50%)", zIndex: 999, padding: "12px 24px", background: `linear-gradient(135deg, ${GREEN}CC, ${CYAN}AA)`, borderRadius: 10, color: "#F3E9DC", fontSize: 14, fontFamily: "'Manrope', monospace", boxShadow: `0 4px 24px ${GREEN}55`, letterSpacing: "0.1em" }}>
               🎉 TAREFA CONCLUÍDA!
             </motion.div>
           )}
@@ -270,7 +270,7 @@ export function LifePage(): JSX.Element {
             {tasks.data && (
               <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 12 }}>
                 {COLUMNS.map(col => (
-                  <div key={col.id} style={{ padding: 12, background: "rgba(255,255,255,0.015)", border: `1px solid ${col.color}22`, borderRadius: 10, minHeight: 280 }}>
+                  <div key={col.id} style={{ padding: 12, background: "rgba(243,233,220,0.015)", border: `1px solid ${col.color}22`, borderRadius: 10, minHeight: 280 }}>
                     <div className="hud-label" style={{ fontSize: 10, color: col.color, marginBottom: 12, paddingBottom: 8, borderBottom: `1px solid ${col.color}20`, display: "flex", alignItems: "center", gap: 6 }}>
                       <span>{col.icon}</span>{col.label} · {columnTasks(col.id).length}
                     </div>
@@ -292,7 +292,7 @@ export function LifePage(): JSX.Element {
                         />
                       ))}
                       {columnTasks(col.id).length === 0 && (
-                        <div style={{ fontSize: 11, color: "rgba(255,255,255,0.12)", fontFamily: "'Share Tech Mono', monospace", textAlign: "center", padding: 20 }}>—</div>
+                        <div style={{ fontSize: 11, color: "rgba(243,233,220,0.12)", fontFamily: "'Manrope', monospace", textAlign: "center", padding: 20 }}>—</div>
                       )}
                     </div>
                   </div>
@@ -324,14 +324,14 @@ export function LifePage(): JSX.Element {
                 const day = new Date(d).getDate();
                 return (
                   <button key={d} onClick={() => setSelectedDate(d)}
-                    style={{ minWidth: 52, padding: "8px 6px", background: isSel ? `${PURPLE}25` : isToday ? `${CYAN}0A` : "rgba(255,255,255,0.02)", border: `1px solid ${isSel ? PURPLE : isToday ? `${CYAN}40` : "rgba(255,255,255,0.07)"}`, borderRadius: 8, cursor: "pointer", textAlign: "center", flexShrink: 0 }}>
-                    <div className="hud-label" style={{ fontSize: 8, color: isSel ? PURPLE : "rgba(255,255,255,0.3)" }}>{wd.toUpperCase()}</div>
-                    <div style={{ fontSize: 15, fontFamily: "'Share Tech Mono', monospace", color: isSel ? PURPLE : isToday ? CYAN : "rgba(255,255,255,0.65)", marginTop: 2 }}>{day}</div>
+                    style={{ minWidth: 52, padding: "8px 6px", background: isSel ? `${PURPLE}25` : isToday ? `${CYAN}0A` : "rgba(243,233,220,0.02)", border: `1px solid ${isSel ? PURPLE : isToday ? `${CYAN}40` : "rgba(243,233,220,0.07)"}`, borderRadius: 8, cursor: "pointer", textAlign: "center", flexShrink: 0 }}>
+                    <div className="hud-label" style={{ fontSize: 8, color: isSel ? PURPLE : "rgba(243,233,220,0.3)" }}>{wd.toUpperCase()}</div>
+                    <div style={{ fontSize: 15, fontFamily: "'Manrope', monospace", color: isSel ? PURPLE : isToday ? CYAN : "rgba(243,233,220,0.65)", marginTop: 2 }}>{day}</div>
                   </button>
                 );
               })}
               <input type="date" value={selectedDate} onChange={e => setSelectedDate(e.target.value)}
-                style={{ padding: "8px 10px", background: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 8, color: "rgba(255,255,255,0.5)", fontSize: 11, cursor: "pointer", colorScheme: "dark", minWidth: 120 }} />
+                style={{ padding: "8px 10px", background: "rgba(243,233,220,0.03)", border: "1px solid rgba(243,233,220,0.08)", borderRadius: 8, color: "rgba(243,233,220,0.5)", fontSize: 11, cursor: "pointer", colorScheme: "dark", minWidth: 120 }} />
             </div>
             <DateTaskList
               tasks={dateTasks.data ?? []}
@@ -354,21 +354,21 @@ export function LifePage(): JSX.Element {
               <>
                 <div style={{ padding: "10px 14px", marginBottom: 14, background: `${RED}08`, border: `1px solid ${RED}25`, borderRadius: 8, display: "flex", alignItems: "center", gap: 8 }}>
                   <span style={{ color: RED, fontSize: 16 }}>⚠</span>
-                  <span style={{ fontSize: 12, color: `${RED}cc`, fontFamily: "'Share Tech Mono', monospace" }}>{overdueList.length} tarefa{overdueList.length > 1 ? "s" : ""} com prazo vencido</span>
+                  <span style={{ fontSize: 12, color: `${RED}cc`, fontFamily: "'Manrope', monospace" }}>{overdueList.length} tarefa{overdueList.length > 1 ? "s" : ""} com prazo vencido</span>
                 </div>
                 <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
                   {overdueList.map(t => (
                     <motion.div key={t.id} layout style={{ padding: 14, background: `${RED}06`, border: `1px solid ${RED}25`, borderLeft: `3px solid ${RED}`, borderRadius: 8 }}>
                       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start" }}>
                         <div style={{ flex: 1 }}>
-                          <div style={{ fontFamily: "'Share Tech Mono', monospace", fontSize: 13, color: "rgba(255,255,255,0.9)", marginBottom: 4 }}>{t.title}</div>
-                          {t.dueAt && <div style={{ fontSize: 10, color: RED, fontFamily: "'Share Tech Mono', monospace" }}>⚠ VENCEU EM {fmtDate(t.dueAt)}</div>}
+                          <div style={{ fontFamily: "'Manrope', monospace", fontSize: 13, color: "rgba(243,233,220,0.9)", marginBottom: 4 }}>{t.title}</div>
+                          {t.dueAt && <div style={{ fontSize: 10, color: RED, fontFamily: "'Manrope', monospace" }}>⚠ VENCEU EM {fmtDate(t.dueAt)}</div>}
                         </div>
                         <div style={{ display: "flex", gap: 5 }}>
                           <button onClick={() => handleMove(t.id, "doing", t.isRecurring)}
-                            style={{ padding: "4px 8px", fontSize: 9, background: `${CYAN}12`, border: `1px solid ${CYAN}33`, color: CYAN, borderRadius: 4, cursor: "pointer", fontFamily: "'Share Tech Mono', monospace" }}>→ DOING</button>
+                            style={{ padding: "4px 8px", fontSize: 9, background: `${CYAN}12`, border: `1px solid ${CYAN}33`, color: CYAN, borderRadius: 4, cursor: "pointer", fontFamily: "'Manrope', monospace" }}>→ DOING</button>
                           <button onClick={() => handleMove(t.id, "done", t.isRecurring)}
-                            style={{ padding: "4px 8px", fontSize: 9, background: `${GREEN}12`, border: `1px solid ${GREEN}33`, color: GREEN, borderRadius: 4, cursor: "pointer", fontFamily: "'Share Tech Mono', monospace" }}>✓ DONE</button>
+                            style={{ padding: "4px 8px", fontSize: 9, background: `${GREEN}12`, border: `1px solid ${GREEN}33`, color: GREEN, borderRadius: 4, cursor: "pointer", fontFamily: "'Manrope', monospace" }}>✓ DONE</button>
                           <button onClick={() => remove.mutate(t.id)}
                             style={{ padding: "4px 8px", fontSize: 9, background: "transparent", border: `1px solid ${RED}33`, color: `${RED}aa`, borderRadius: 4, cursor: "pointer" }}>×</button>
                         </div>
@@ -419,17 +419,17 @@ function TaskCard({
   return (
     <motion.div layout
       animate={{ borderColor: celebrating ? GREEN : overdue ? `${RED}55` : `${color}22`, boxShadow: celebrating ? `0 0 16px ${GREEN}44` : "none" }}
-      style={{ padding: "10px 12px", background: celebrating ? `${GREEN}08` : overdue ? `${RED}05` : "rgba(255,255,255,0.03)", border: `1px solid ${color}22`, borderLeft: `3px solid ${overdue ? RED : color}`, borderRadius: 7, fontSize: 12 }}>
+      style={{ padding: "10px 12px", background: celebrating ? `${GREEN}08` : overdue ? `${RED}05` : "rgba(243,233,220,0.03)", border: `1px solid ${color}22`, borderLeft: `3px solid ${overdue ? RED : color}`, borderRadius: 7, fontSize: 12 }}>
 
       {/* Header */}
-      <div style={{ marginBottom: 6, color: "rgba(255,255,255,0.9)", lineHeight: 1.4, display: "flex", alignItems: "flex-start", gap: 6 }}>
+      <div style={{ marginBottom: 6, color: "rgba(243,233,220,0.9)", lineHeight: 1.4, display: "flex", alignItems: "flex-start", gap: 6 }}>
         {celebrating && <span>✅ </span>}
         <span style={{ flex: 1 }}>{task.title}</span>
-        {task.isRecurring && <span style={{ fontSize: 9, color: GREEN, background: `${GREEN}15`, border: `1px solid ${GREEN}33`, padding: "1px 5px", borderRadius: 3, fontFamily: "'Share Tech Mono', monospace", flexShrink: 0 }}>↻ {task.recurrenceRule}</span>}
+        {task.isRecurring && <span style={{ fontSize: 9, color: GREEN, background: `${GREEN}15`, border: `1px solid ${GREEN}33`, padding: "1px 5px", borderRadius: 3, fontFamily: "'Manrope', monospace", flexShrink: 0 }}>↻ {task.recurrenceRule}</span>}
       </div>
 
       {/* Meta row */}
-      <div style={{ display: "flex", gap: 8, alignItems: "center", fontFamily: "'Share Tech Mono', monospace", fontSize: 9, color: "rgba(255,255,255,0.3)", marginBottom: 8, flexWrap: "wrap" }}>
+      <div style={{ display: "flex", gap: 8, alignItems: "center", fontFamily: "'Manrope', monospace", fontSize: 9, color: "rgba(243,233,220,0.3)", marginBottom: 8, flexWrap: "wrap" }}>
         <span>E:{task.energy}</span>
         <span>P:{task.priority}</span>
         {task.estMinutes && <span>~{task.estMinutes}m</span>}
@@ -440,7 +440,7 @@ function TaskCard({
         )}
         {hasSubtasks && (
           <button onClick={onToggleExpand}
-            style={{ background: "transparent", border: `1px solid rgba(255,255,255,0.1)`, color: "rgba(255,255,255,0.45)", borderRadius: 3, padding: "1px 6px", cursor: "pointer", fontSize: 9, fontFamily: "'Share Tech Mono', monospace" }}>
+            style={{ background: "transparent", border: `1px solid rgba(243,233,220,0.1)`, color: "rgba(243,233,220,0.45)", borderRadius: 3, padding: "1px 6px", cursor: "pointer", fontSize: 9, fontFamily: "'Manrope', monospace" }}>
             {expanded ? "▲" : "▼"} {doneSubCount}/{subtasks.length} subs
           </button>
         )}
@@ -450,16 +450,16 @@ function TaskCard({
       <AnimatePresence>
         {expanded && hasSubtasks && (
           <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} style={{ overflow: "hidden", marginBottom: 8 }}>
-            <div style={{ borderLeft: `2px solid rgba(255,255,255,0.08)`, marginLeft: 6, paddingLeft: 10, display: "flex", flexDirection: "column", gap: 5 }}>
+            <div style={{ borderLeft: `2px solid rgba(243,233,220,0.08)`, marginLeft: 6, paddingLeft: 10, display: "flex", flexDirection: "column", gap: 5 }}>
               {subtasks.map(sub => (
-                <div key={sub.id} style={{ display: "flex", alignItems: "center", gap: 6, padding: "5px 8px", background: "rgba(255,255,255,0.02)", borderRadius: 5 }}>
+                <div key={sub.id} style={{ display: "flex", alignItems: "center", gap: 6, padding: "5px 8px", background: "rgba(243,233,220,0.02)", borderRadius: 5 }}>
                   <button onClick={() => onSubMove(sub, sub.status === "done" ? "todo" : "done")}
-                    style={{ width: 14, height: 14, borderRadius: 3, border: `1.5px solid ${sub.status === "done" ? GREEN : "rgba(255,255,255,0.2)"}`, background: sub.status === "done" ? `${GREEN}30` : "transparent", cursor: "pointer", flexShrink: 0, display: "flex", alignItems: "center", justifyContent: "center" }}>
+                    style={{ width: 14, height: 14, borderRadius: 3, border: `1.5px solid ${sub.status === "done" ? GREEN : "rgba(243,233,220,0.2)"}`, background: sub.status === "done" ? `${GREEN}30` : "transparent", cursor: "pointer", flexShrink: 0, display: "flex", alignItems: "center", justifyContent: "center" }}>
                     {sub.status === "done" && <span style={{ fontSize: 8, color: GREEN }}>✓</span>}
                   </button>
-                  <span style={{ flex: 1, fontSize: 11, color: sub.status === "done" ? "rgba(255,255,255,0.3)" : "rgba(255,255,255,0.75)", textDecoration: sub.status === "done" ? "line-through" : "none" }}>{sub.title}</span>
+                  <span style={{ flex: 1, fontSize: 11, color: sub.status === "done" ? "rgba(243,233,220,0.3)" : "rgba(243,233,220,0.75)", textDecoration: sub.status === "done" ? "line-through" : "none" }}>{sub.title}</span>
                   <button onClick={() => onSubDelete(sub)}
-                    style={{ background: "transparent", border: "none", color: "rgba(255,255,255,0.2)", cursor: "pointer", fontSize: 10 }}>×</button>
+                    style={{ background: "transparent", border: "none", color: "rgba(243,233,220,0.2)", cursor: "pointer", fontSize: 10 }}>×</button>
                 </div>
               ))}
             </div>
@@ -476,9 +476,9 @@ function TaskCard({
                 onKeyDown={e => e.key === "Enter" && onSubCreate()}
                 placeholder="Sub-tarefa…"
                 autoFocus
-                style={{ flex: 1, padding: "5px 8px", background: "rgba(255,255,255,0.04)", border: "1px solid rgba(255,255,255,0.1)", borderRadius: 4, color: "#fff", fontSize: 11, fontFamily: "'Rajdhani', sans-serif", outline: "none" }} />
+                style={{ flex: 1, padding: "5px 8px", background: "rgba(243,233,220,0.04)", border: "1px solid rgba(243,233,220,0.1)", borderRadius: 4, color: "#F3E9DC", fontSize: 11, fontFamily: "'Manrope', sans-serif", outline: "none" }} />
               <button onClick={onSubCreate}
-                style={{ padding: "4px 8px", fontSize: 9, background: `${PURPLE}20`, border: `1px solid ${PURPLE}55`, color: PURPLE, borderRadius: 4, cursor: "pointer", fontFamily: "'Share Tech Mono', monospace" }}>+</button>
+                style={{ padding: "4px 8px", fontSize: 9, background: `${PURPLE}20`, border: `1px solid ${PURPLE}55`, color: PURPLE, borderRadius: 4, cursor: "pointer", fontFamily: "'Manrope', monospace" }}>+</button>
             </div>
           </motion.div>
         )}
@@ -489,16 +489,16 @@ function TaskCard({
         {(["todo","doing","done"] as const).filter(s => s !== task.status).map(s => (
           <motion.button key={s} whileHover={{ scale: 1.05 }} onClick={() => onMove(s)}
             className="hud-label"
-            style={{ padding: "2px 7px", fontSize: 8, background: s === "done" ? `${GREEN}10` : "transparent", border: `1px solid ${s === "done" ? `${GREEN}40` : "rgba(255,255,255,0.1)"}`, color: s === "done" ? GREEN : "rgba(255,255,255,0.4)", borderRadius: 3, cursor: "pointer" }}>
+            style={{ padding: "2px 7px", fontSize: 8, background: s === "done" ? `${GREEN}10` : "transparent", border: `1px solid ${s === "done" ? `${GREEN}40` : "rgba(243,233,220,0.1)"}`, color: s === "done" ? GREEN : "rgba(243,233,220,0.4)", borderRadius: 3, cursor: "pointer" }}>
             → {s.toUpperCase()}
           </motion.button>
         ))}
         <button onClick={onAddSub}
-          style={{ padding: "2px 7px", fontSize: 8, background: addingSubHere ? `${PURPLE}15` : "transparent", border: `1px solid ${addingSubHere ? PURPLE : "rgba(255,255,255,0.08)"}`, color: addingSubHere ? PURPLE : "rgba(255,255,255,0.3)", borderRadius: 3, cursor: "pointer", fontFamily: "'Share Tech Mono', monospace" }}>
+          style={{ padding: "2px 7px", fontSize: 8, background: addingSubHere ? `${PURPLE}15` : "transparent", border: `1px solid ${addingSubHere ? PURPLE : "rgba(243,233,220,0.08)"}`, color: addingSubHere ? PURPLE : "rgba(243,233,220,0.3)", borderRadius: 3, cursor: "pointer", fontFamily: "'Manrope', monospace" }}>
           + SUB
         </button>
         <button onClick={onDelete}
-          style={{ marginLeft: "auto", padding: "2px 7px", fontSize: 8, background: "transparent", border: "1px solid rgba(239,68,68,0.2)", color: "rgba(239,68,68,0.6)", borderRadius: 3, cursor: "pointer" }}>×</button>
+          style={{ marginLeft: "auto", padding: "2px 7px", fontSize: 8, background: "transparent", border: "1px solid rgba(200,104,92,0.2)", color: "rgba(200,104,92,0.6)", borderRadius: 3, cursor: "pointer" }}>×</button>
       </div>
     </motion.div>
   );
@@ -523,20 +523,20 @@ function DateTaskList({ tasks, loading, dateLabel, onMove, onDelete }: {
           const overdue = isOverdue(t);
           return (
             <motion.div key={t.id} layout
-              style={{ padding: "12px 14px", background: "rgba(255,255,255,0.02)", border: `1px solid ${overdue ? `${RED}30` : `${PURPLE}20`}`, borderLeft: `3px solid ${overdue ? RED : t.status === "done" ? GREEN : PURPLE}`, borderRadius: 8, display: "flex", alignItems: "flex-start", gap: 12 }}>
+              style={{ padding: "12px 14px", background: "rgba(243,233,220,0.02)", border: `1px solid ${overdue ? `${RED}30` : `${PURPLE}20`}`, borderLeft: `3px solid ${overdue ? RED : t.status === "done" ? GREEN : PURPLE}`, borderRadius: 8, display: "flex", alignItems: "flex-start", gap: 12 }}>
               <div style={{ flex: 1 }}>
-                <div style={{ fontSize: 13, color: t.status === "done" ? "rgba(255,255,255,0.35)" : "rgba(255,255,255,0.9)", textDecoration: t.status === "done" ? "line-through" : "none", fontFamily: "'Share Tech Mono', monospace", marginBottom: 4 }}>{t.title}</div>
-                <div style={{ display: "flex", gap: 8, fontSize: 9, color: "rgba(255,255,255,0.3)", fontFamily: "'Share Tech Mono', monospace", flexWrap: "wrap" }}>
+                <div style={{ fontSize: 13, color: t.status === "done" ? "rgba(243,233,220,0.35)" : "rgba(243,233,220,0.9)", textDecoration: t.status === "done" ? "line-through" : "none", fontFamily: "'Manrope', monospace", marginBottom: 4 }}>{t.title}</div>
+                <div style={{ display: "flex", gap: 8, fontSize: 9, color: "rgba(243,233,220,0.3)", fontFamily: "'Manrope', monospace", flexWrap: "wrap" }}>
                   {t.dueAt && <span style={{ color: overdue ? RED : YELLOW }}>◷ {fmtDate(t.dueAt)}</span>}
                   {t.scheduledFor && <span>📅 {fmtDate(t.scheduledFor)}</span>}
                   {t.isRecurring && <span style={{ color: GREEN }}>↻ {t.recurrenceRule}</span>}
-                  <span style={{ padding: "1px 6px", border: `1px solid ${t.status === "done" ? `${GREEN}40` : "rgba(255,255,255,0.1)"}`, borderRadius: 3, color: t.status === "done" ? GREEN : "rgba(255,255,255,0.4)" }}>{t.status.toUpperCase()}</span>
+                  <span style={{ padding: "1px 6px", border: `1px solid ${t.status === "done" ? `${GREEN}40` : "rgba(243,233,220,0.1)"}`, borderRadius: 3, color: t.status === "done" ? GREEN : "rgba(243,233,220,0.4)" }}>{t.status.toUpperCase()}</span>
                 </div>
               </div>
               <div style={{ display: "flex", gap: 5, flexShrink: 0 }}>
                 {(["todo","doing","done"] as const).filter(s => s !== t.status).map(s => (
                   <button key={s} onClick={() => onMove(t, s)}
-                    style={{ padding: "4px 8px", fontSize: 9, background: s === "done" ? `${GREEN}10` : "transparent", border: `1px solid ${s === "done" ? `${GREEN}33` : "rgba(255,255,255,0.1)"}`, color: s === "done" ? GREEN : "rgba(255,255,255,0.4)", borderRadius: 4, cursor: "pointer", fontFamily: "'Share Tech Mono', monospace" }}>
+                    style={{ padding: "4px 8px", fontSize: 9, background: s === "done" ? `${GREEN}10` : "transparent", border: `1px solid ${s === "done" ? `${GREEN}33` : "rgba(243,233,220,0.1)"}`, color: s === "done" ? GREEN : "rgba(243,233,220,0.4)", borderRadius: 4, cursor: "pointer", fontFamily: "'Manrope', monospace" }}>
                     {s.toUpperCase()}
                   </button>
                 ))}
@@ -556,9 +556,9 @@ function DateTaskList({ tasks, loading, dateLabel, onMove, onDelete }: {
 function Stat({ label, value, color, onClick }: { label: string; value: string; color: string; onClick?: () => void }): JSX.Element {
   return (
     <div onClick={onClick}
-      style={{ padding: 12, background: "rgba(255,255,255,0.02)", border: `1px solid ${color}18`, borderRadius: 8, textAlign: "center", cursor: onClick ? "pointer" : "default" }}>
-      <div className="hud-label" style={{ fontSize: 8, color: "rgba(255,255,255,0.3)", marginBottom: 4 }}>{label}</div>
-      <div style={{ fontSize: 20, fontFamily: "'Share Tech Mono', monospace", fontWeight: 700, color }}>{value}</div>
+      style={{ padding: 12, background: "rgba(243,233,220,0.02)", border: `1px solid ${color}18`, borderRadius: 8, textAlign: "center", cursor: onClick ? "pointer" : "default" }}>
+      <div className="hud-label" style={{ fontSize: 8, color: "rgba(243,233,220,0.3)", marginBottom: 4 }}>{label}</div>
+      <div style={{ fontSize: 20, fontFamily: "'Manrope', monospace", fontWeight: 700, color }}>{value}</div>
     </div>
   );
 }
@@ -566,10 +566,10 @@ function Stat({ label, value, color, onClick }: { label: string; value: string; 
 function EnergySelect({ label, value, onChange, color }: { label: string; value: 1|2|3; onChange: (v: 1|2|3) => void; color: string }): JSX.Element {
   return (
     <div style={{ display: "flex", alignItems: "center", gap: 3 }}>
-      <span className="hud-label" style={{ fontSize: 8, color: "rgba(255,255,255,0.3)" }}>{label}:</span>
+      <span className="hud-label" style={{ fontSize: 8, color: "rgba(243,233,220,0.3)" }}>{label}:</span>
       {([1,2,3] as const).map(n => (
         <button key={n} onClick={() => onChange(n)}
-          style={{ width: 22, height: 22, fontSize: 10, background: value === n ? `${color}22` : "transparent", border: `1px solid ${value === n ? color : "rgba(255,255,255,0.1)"}`, color: value === n ? color : "rgba(255,255,255,0.35)", borderRadius: 4, cursor: "pointer", fontFamily: "'Share Tech Mono', monospace" }}>{n}</button>
+          style={{ width: 22, height: 22, fontSize: 10, background: value === n ? `${color}22` : "transparent", border: `1px solid ${value === n ? color : "rgba(243,233,220,0.1)"}`, color: value === n ? color : "rgba(243,233,220,0.35)", borderRadius: 4, cursor: "pointer", fontFamily: "'Manrope', monospace" }}>{n}</button>
       ))}
     </div>
   );
@@ -580,15 +580,15 @@ function PrioritySelect({ label, value, onChange, color }: { label: string; valu
 }
 
 function LoadingMsg(): JSX.Element {
-  return <div className="hud-label" style={{ color: "rgba(255,255,255,0.3)", padding: 40, textAlign: "center" }}>◌ carregando...</div>;
+  return <div className="hud-label" style={{ color: "rgba(243,233,220,0.3)", padding: 40, textAlign: "center" }}>◌ carregando...</div>;
 }
 
 function EmptyState({ icon, title, sub, color }: { icon: string; title: string; sub: string; color: string }): JSX.Element {
   return (
-    <div style={{ padding: 40, textAlign: "center", background: "rgba(255,255,255,0.01)", border: `1px dashed ${color}20`, borderRadius: 12 }}>
+    <div style={{ padding: 40, textAlign: "center", background: "rgba(243,233,220,0.01)", border: `1px dashed ${color}20`, borderRadius: 12 }}>
       <div style={{ fontSize: 28, marginBottom: 10 }}>{icon}</div>
-      <div style={{ fontSize: 13, color: "rgba(255,255,255,0.5)", marginBottom: 6, fontFamily: "'Share Tech Mono', monospace" }}>{title}</div>
-      <div style={{ fontSize: 11, color: "rgba(255,255,255,0.25)" }}>{sub}</div>
+      <div style={{ fontSize: 13, color: "rgba(243,233,220,0.5)", marginBottom: 6, fontFamily: "'Manrope', monospace" }}>{title}</div>
+      <div style={{ fontSize: 11, color: "rgba(243,233,220,0.25)" }}>{sub}</div>
     </div>
   );
 }

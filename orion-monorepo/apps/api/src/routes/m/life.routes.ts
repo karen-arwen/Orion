@@ -13,6 +13,8 @@ import {
   updateTask,
   completeRecurring,
 } from "../../modules/life.service.js";
+import { prisma } from "../../db/prisma.js";
+import { onTaskStatusChanged, safeGame } from "../../game/game.service.js";
 
 export const lifeRouter: Router = Router();
 
@@ -99,8 +101,15 @@ lifeRouter.patch("/:id", async (req: Request, res: Response, next: NextFunction)
       energy: parsed.energy as EnergyLevel | undefined,
       priority: parsed.priority as Priority | undefined,
     };
-    const t = await updateTask(req.user.id, input);
-    res.json({ ok: true, data: t });
+    const userId = req.user.id;
+    const before = input.status !== undefined
+      ? await prisma.task.findFirst({ where: { id, userId }, select: { status: true } })
+      : null;
+    const t = await updateTask(userId, input);
+    const game = before && input.status
+      ? await safeGame(() => onTaskStatusChanged(userId, id, before.status === "done", input.status === "done"))
+      : null;
+    res.json({ ok: true, data: t, ...(game && { game }) });
   } catch (err) { next(err); }
 });
 
@@ -110,8 +119,13 @@ lifeRouter.post("/:id/complete-recurring", async (req: Request, res: Response, n
     if (!req.user) throw new ApiError(401, "UNAUTHENTICATED", "Sessão necessária.");
     const id = req.params.id;
     if (!id) throw new ApiError(400, "BAD_REQUEST", "ID obrigatório.");
-    const next = await completeRecurring(req.user.id, id);
-    res.json({ ok: true, data: next });
+    const userId = req.user.id;
+    const before = await prisma.task.findFirst({ where: { id, userId }, select: { status: true } });
+    const nextTask = await completeRecurring(userId, id);
+    const game = before
+      ? await safeGame(() => onTaskStatusChanged(userId, id, before.status === "done", true))
+      : null;
+    res.json({ ok: true, data: nextTask, ...(game && { game }) });
   } catch (err) { next(err); }
 });
 

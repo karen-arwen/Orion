@@ -12,15 +12,15 @@ import {
 import { TagPill } from "../../components/visual/TagPill.js";
 import { RingGauge } from "../../components/visual/RingGauge.js";
 
-const PRIMARY = "#A78BFA";
-const ACCENT = "#00D4FF";
+const PRIMARY = "#C99AA2";
+const ACCENT = "#D4AF6A";
 
 const STATUS_META: Record<MediaStatus, { label: string; color: string; icon: string }> = {
-  wishlist:  { label: "WISHLIST",  color: "#F59E0B", icon: "◯" },
-  watching:  { label: "ASSISTINDO", color: "#10B981", icon: "▷" },
+  wishlist:  { label: "WISHLIST",  color: "#E0A458", icon: "◯" },
+  watching:  { label: "ASSISTINDO", color: "#96B280", icon: "▷" },
   finished:  { label: "CONCLUIDO", color: ACCENT,    icon: "◉" },
-  paused:    { label: "PAUSADO",   color: "#64748B", icon: "‖" },
-  dropped:   { label: "DROPADO",   color: "#EF4444", icon: "×" },
+  paused:    { label: "PAUSADO",   color: "#8C7B6E", icon: "‖" },
+  dropped:   { label: "DROPADO",   color: "#C8685C", icon: "×" },
 };
 
 const KIND_META: Record<MediaKind, { label: string; icon: string }> = {
@@ -35,7 +35,7 @@ const KIND_META: Record<MediaKind, { label: string; icon: string }> = {
 
 const LAYER_META: Record<PreferenceLayer, { label: string; color: string; icon: string }> = {
   current:     { label: "ATUAL",       color: ACCENT,   icon: "◆" },
-  nostalgia:   { label: "NOSTALGIA",   color: "#F59E0B", icon: "♡" },
+  nostalgia:   { label: "NOSTALGIA",   color: "#E0A458", icon: "♡" },
   exploration: { label: "EXPLORACAO",  color: PRIMARY,  icon: "✦" },
 };
 
@@ -106,12 +106,12 @@ export function MediaPage(): JSX.Element {
         <section className="hud-hero">
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 18, flexWrap: "wrap" }}>
             <div>
-              <span className="hud-label" style={{ color: "rgba(255,255,255,0.4)", fontSize: 8 }}>
+              <span className="hud-label" style={{ color: "rgba(243,233,220,0.4)", fontSize: 8 }}>
                 TASTE ENGINE
               </span>
               <div style={{ display: "flex", alignItems: "center", gap: 10, marginTop: 6 }}>
                 <strong style={{
-                  fontFamily: "'Share Tech Mono', monospace",
+                  fontFamily: "'Manrope', monospace",
                   fontSize: 28,
                   color: PRIMARY,
                   letterSpacing: "0.1em",
@@ -119,11 +119,11 @@ export function MediaPage(): JSX.Element {
                 }}>
                   {totalCount}
                 </strong>
-                <span style={{ fontSize: 13, color: "rgba(255,255,255,0.55)", letterSpacing: "0.08em" }}>
+                <span style={{ fontSize: 13, color: "rgba(243,233,220,0.55)", letterSpacing: "0.08em" }}>
                   itens calibrando seu gosto
                 </span>
               </div>
-              <p style={{ fontSize: 12, color: "rgba(255,255,255,0.45)", marginTop: 8, maxWidth: 460, lineHeight: 1.5 }}>
+              <p style={{ fontSize: 12, color: "rgba(243,233,220,0.45)", marginTop: 8, maxWidth: 460, lineHeight: 1.5 }}>
                 Vault pessoal. Cada item registrado treina o motor de recomendacao com seu padrao real, nao tendencias genericas.
               </p>
             </div>
@@ -133,10 +133,10 @@ export function MediaPage(): JSX.Element {
           <div className="hud-divider" />
 
           <div className="hud-metric-row">
-            <MicroStat label="WATCHLIST" value={data?.taste.watchlist ?? 0} color="#F59E0B" />
+            <MicroStat label="WATCHLIST" value={data?.taste.watchlist ?? 0} color="#E0A458" />
             <MicroStat label="CONCLUIDOS" value={data?.taste.finished ?? 0} color={ACCENT} />
             <MicroStat label="NOTA MEDIA" value={data?.taste.avgRating ? data.taste.avgRating.toFixed(1) : "—"} color={PRIMARY} />
-            <MicroStat label="GENEROS UNICOS" value={data?.taste.topGenres.length ?? 0} color="#10B981" />
+            <MicroStat label="GENEROS UNICOS" value={data?.taste.topGenres.length ?? 0} color="#96B280" />
           </div>
         </section>
 
@@ -164,14 +164,14 @@ export function MediaPage(): JSX.Element {
                   <div style={{ flex: 1 }}>
                     <div className="hud-label" style={{ fontSize: 8, color: meta.color, marginBottom: 2 }}>{meta.label}</div>
                     <strong style={{
-                      fontFamily: "'Share Tech Mono', monospace",
+                      fontFamily: "'Manrope', monospace",
                       fontSize: 20,
                       color: meta.color,
                       textShadow: `0 0 6px ${meta.color}66`,
                     }}>
                       {count}
                     </strong>
-                    <span style={{ fontSize: 10, color: "rgba(255,255,255,0.4)", marginLeft: 6 }}>{pct}%</span>
+                    <span style={{ fontSize: 10, color: "rgba(243,233,220,0.4)", marginLeft: 6 }}>{pct}%</span>
                   </div>
                 </article>
               );
@@ -191,10 +191,10 @@ export function MediaPage(): JSX.Element {
               <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 6 }}>
                 <span style={{ fontSize: 16, color: PRIMARY, textShadow: `0 0 8px ${PRIMARY}` }}>◇</span>
                 <span className="hud-label" style={{ color: PRIMARY, fontSize: 10, letterSpacing: "0.22em" }}>
-                  RECOMENDADOR ORION
+                  RECOMENDADOR NEXUS
                 </span>
               </div>
-              <p style={{ fontSize: 12, color: "rgba(255,255,255,0.5)", lineHeight: 1.5, maxWidth: 420 }}>
+              <p style={{ fontSize: 12, color: "rgba(243,233,220,0.5)", lineHeight: 1.5, maxWidth: 420 }}>
                 70% atual · 20% nostalgia · 10% exploracao. Nao finge disponibilidade — sugere com base no seu padrao real.
               </p>
             </div>
@@ -246,7 +246,7 @@ export function MediaPage(): JSX.Element {
                     right: 0,
                     padding: "4px 10px",
                     background: `${layer.color}22`,
-                    fontFamily: "'Share Tech Mono', monospace",
+                    fontFamily: "'Manrope', monospace",
                     fontSize: 10,
                     color: layer.color,
                     fontWeight: 700,
@@ -257,11 +257,11 @@ export function MediaPage(): JSX.Element {
                   </div>
                   <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
                     <TagPill icon={layer.icon} label={layer.label} color={layer.color} size="xs" />
-                    <TagPill icon={kindMeta.icon} label={kindMeta.label} color="rgba(255,255,255,0.5)" size="xs" />
+                    <TagPill icon={kindMeta.icon} label={kindMeta.label} color="rgba(243,233,220,0.5)" size="xs" />
                   </div>
                   <strong style={{
                     fontSize: 16,
-                    color: "rgba(255,255,255,0.92)",
+                    color: "rgba(243,233,220,0.92)",
                     fontWeight: 600,
                     lineHeight: 1.3,
                   }}>
@@ -269,7 +269,7 @@ export function MediaPage(): JSX.Element {
                   </strong>
                   <p style={{
                     fontSize: 12,
-                    color: "rgba(255,255,255,0.6)",
+                    color: "rgba(243,233,220,0.6)",
                     lineHeight: 1.55,
                     margin: 0,
                     flex: 1,
@@ -280,7 +280,7 @@ export function MediaPage(): JSX.Element {
                     {item.genres.slice(0, 3).map((g) => (
                       <TagPill key={g} label={g} color={layer.color} size="xs" />
                     ))}
-                    <TagPill label={item.mood} color="rgba(255,255,255,0.4)" size="xs" />
+                    <TagPill label={item.mood} color="rgba(243,233,220,0.4)" size="xs" />
                   </div>
                   <button
                     onClick={() => createItem.mutate({
@@ -311,8 +311,8 @@ export function MediaPage(): JSX.Element {
                 padding: 28,
                 textAlign: "center",
                 fontSize: 12,
-                color: "rgba(255,255,255,0.35)",
-                border: "1px dashed rgba(255,255,255,0.08)",
+                color: "rgba(243,233,220,0.35)",
+                border: "1px dashed rgba(243,233,220,0.08)",
                 borderRadius: 8,
               }}>
                 Clique GERAR 3 OPCOES pra receber recomendacoes calibradas pro seu gosto.
@@ -334,7 +334,7 @@ export function MediaPage(): JSX.Element {
           </div>
           <div style={{ display: "flex", gap: 14, alignItems: "flex-end", flexWrap: "wrap", justifyContent: "space-between" }}>
             <div>
-              <div className="hud-label" style={{ color: "rgba(255,255,255,0.4)", fontSize: 8, marginBottom: 6 }}>TIPO</div>
+              <div className="hud-label" style={{ color: "rgba(243,233,220,0.4)", fontSize: 8, marginBottom: 6 }}>TIPO</div>
               <div style={{ display: "flex", gap: 4, flexWrap: "wrap" }}>
                 {KINDS.map((k) => {
                   const meta = KIND_META[k];
@@ -354,7 +354,7 @@ export function MediaPage(): JSX.Element {
               </div>
             </div>
             <div>
-              <div className="hud-label" style={{ color: "rgba(255,255,255,0.4)", fontSize: 8, marginBottom: 6 }}>CAMADA</div>
+              <div className="hud-label" style={{ color: "rgba(243,233,220,0.4)", fontSize: 8, marginBottom: 6 }}>CAMADA</div>
               <div style={{ display: "flex", gap: 4, flexWrap: "wrap" }}>
                 {LAYERS.map((l) => {
                   const meta = LAYER_META[l];
@@ -421,8 +421,8 @@ export function MediaPage(): JSX.Element {
               padding: 30,
               textAlign: "center",
               fontSize: 12,
-              color: "rgba(255,255,255,0.35)",
-              border: "1px dashed rgba(255,255,255,0.08)",
+              color: "rgba(243,233,220,0.35)",
+              border: "1px dashed rgba(243,233,220,0.08)",
               borderRadius: 8,
             }}>
               {(data?.items.length ?? 0) === 0 ? "Vault vazio. Adicione um filme/serie acima pra comecar a calibrar seu gosto." : "Nenhum item neste filtro."}
@@ -437,7 +437,7 @@ export function MediaPage(): JSX.Element {
                   <article key={item.id} style={{
                     borderRadius: 9,
                     border: `1px solid ${statusMeta.color}33`,
-                    background: "linear-gradient(135deg, rgba(255,255,255,0.012), transparent)",
+                    background: "linear-gradient(135deg, rgba(243,233,220,0.012), transparent)",
                     overflow: "hidden",
                     display: "flex",
                     flexDirection: "column",
@@ -456,7 +456,7 @@ export function MediaPage(): JSX.Element {
                       borderBottom: `1px solid ${statusMeta.color}22`,
                     }}>
                       <span style={{
-                        fontFamily: "'Share Tech Mono', monospace",
+                        fontFamily: "'Manrope', monospace",
                         fontSize: 42,
                         color: `${layerMeta.color}DD`,
                         textShadow: `0 0 16px ${layerMeta.color}`,
@@ -477,12 +477,12 @@ export function MediaPage(): JSX.Element {
                           bottom: 8,
                           right: 8,
                           padding: "3px 7px",
-                          background: "#030509CC",
+                          background: "#1B1310CC",
                           border: `1px solid ${PRIMARY}55`,
                           borderRadius: 4,
                           fontSize: 11,
                           color: PRIMARY,
-                          fontFamily: "'Share Tech Mono', monospace",
+                          fontFamily: "'Manrope', monospace",
                           fontWeight: 700,
                         }}>
                           ★ {item.rating}/5
@@ -490,10 +490,10 @@ export function MediaPage(): JSX.Element {
                       )}
                     </div>
                     <div style={{ padding: "10px 12px", display: "flex", flexDirection: "column", gap: 6, flex: 1 }}>
-                      <strong style={{ fontSize: 13, color: "rgba(255,255,255,0.9)", lineHeight: 1.3 }}>
+                      <strong style={{ fontSize: 13, color: "rgba(243,233,220,0.9)", lineHeight: 1.3 }}>
                         {item.title}
                       </strong>
-                      <span style={{ fontSize: 10.5, color: "rgba(255,255,255,0.5)" }}>
+                      <span style={{ fontSize: 10.5, color: "rgba(243,233,220,0.5)" }}>
                         {item.genres.slice(0, 3).join(" · ") || "sem genero"}
                       </span>
                       {item.platform && (
@@ -529,8 +529,8 @@ export function MediaPage(): JSX.Element {
                             padding: "4px 8px",
                             fontSize: 10,
                             background: "transparent",
-                            border: `1px solid ${"#EF4444"}33`,
-                            color: "#EF4444",
+                            border: `1px solid ${"#C8685C"}33`,
+                            color: "#C8685C",
                             borderRadius: 4,
                             cursor: "pointer",
                           }}
@@ -575,17 +575,17 @@ function TasteBlock({ title, values, color }: { title: string; values: Array<{ n
         {title}
       </div>
       {values.length === 0 ? (
-        <div style={{ fontSize: 11, color: "rgba(255,255,255,0.3)", fontStyle: "italic" }}>calibrando...</div>
+        <div style={{ fontSize: 11, color: "rgba(243,233,220,0.3)", fontStyle: "italic" }}>calibrando...</div>
       ) : (
         <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
           {values.slice(0, 6).map((v) => {
             const pct = (v.count / max) * 100;
             return (
               <div key={v.name} style={{ display: "flex", alignItems: "center", gap: 8 }}>
-                <span style={{ fontSize: 11, color: "rgba(255,255,255,0.7)", minWidth: 80, textTransform: "capitalize" }}>
+                <span style={{ fontSize: 11, color: "rgba(243,233,220,0.7)", minWidth: 80, textTransform: "capitalize" }}>
                   {v.name}
                 </span>
-                <div style={{ flex: 1, height: 4, borderRadius: 2, background: "rgba(255,255,255,0.04)", position: "relative", overflow: "hidden" }}>
+                <div style={{ flex: 1, height: 4, borderRadius: 2, background: "rgba(243,233,220,0.04)", position: "relative", overflow: "hidden" }}>
                   <div style={{
                     position: "absolute",
                     left: 0,
@@ -597,7 +597,7 @@ function TasteBlock({ title, values, color }: { title: string; values: Array<{ n
                     borderRadius: 2,
                   }} />
                 </div>
-                <span style={{ fontSize: 11, color, fontFamily: "'Share Tech Mono', monospace", minWidth: 18, textAlign: "right" }}>
+                <span style={{ fontSize: 11, color, fontFamily: "'Manrope', monospace", minWidth: 18, textAlign: "right" }}>
                   {v.count}
                 </span>
               </div>

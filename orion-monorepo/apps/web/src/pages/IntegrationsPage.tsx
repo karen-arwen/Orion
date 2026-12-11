@@ -3,7 +3,7 @@ import { Link, useSearchParams } from "react-router-dom";
 import type { CapabilityConnector, Integration } from "@orion/types";
 import { NeuralRing } from "../components/visual/NeuralRing.js";
 import { StatusDot } from "../components/visual/StatusDot.js";
-import { api, ApiClientError } from "../lib/api.js";
+import { api, ApiClientError, BASE_URL } from "../lib/api.js";
 
 /* ═══════════════════════════════════════════════════════════════════
    Página de Integrações.
@@ -42,7 +42,7 @@ const OAUTH_CONNECTORS: OAuthConnector[] = [
   // Tier 1
   { id: "microsoft", label: "MICROSOFT", sub: "Outlook · Teams · OneDrive", color: "#00A4EF", icon: "⊞", tier: 1, category: "Produtividade" },
   { id: "github", label: "GITHUB", sub: "Repos · Issues · PRs · Actions", color: "#6E5494", icon: "◈", tier: 1, category: "Dev" },
-  { id: "notion", label: "NOTION", sub: "Segundo cérebro · Wikis · Docs", color: "#FFFFFF", icon: "◻", tier: 1, category: "Produtividade" },
+  { id: "notion", label: "NOTION", sub: "Segundo cérebro · Wikis · Docs", color: "#F3E9DC", icon: "◻", tier: 1, category: "Produtividade" },
   { id: "slack", label: "SLACK", sub: "Canais · DMs · Histórico", color: "#4A154B", icon: "◇", tier: 1, category: "Comunicação" },
   { id: "atlassian", label: "ATLASSIAN", sub: "Jira · Confluence · Trello", color: "#0052CC", icon: "◆", tier: 1, category: "Dev / Projetos" },
   // Tier 2
@@ -55,7 +55,7 @@ const OAUTH_CONNECTORS: OAuthConnector[] = [
   { id: "spotify", label: "SPOTIFY", sub: "Busca · Playlists · Recomendações", color: "#1DB954", icon: "◖", tier: 2, category: "Mídia" },
 ];
 
-const PRIMARY = "#00D4FF";
+const PRIMARY = "#D4AF6A";
 
 export function IntegrationsPage(): JSX.Element {
   const [integrations, setIntegrations] = useState<Integration[]>([]);
@@ -178,13 +178,12 @@ export function IntegrationsPage(): JSX.Element {
 
 
   const connectOAuth = (provider: string): void => {
-    const apiUrl = import.meta.env.VITE_API_URL ?? "http://localhost:3001";
-    window.location.href = `${apiUrl}/v1/integrations/oauth/${provider}/connect?returnTo=/integrations`;
+    window.location.href = `${BASE_URL}/v1/integrations/oauth/${provider}/connect?returnTo=/integrations`;
   };
 
   const disconnectOAuth = async (provider: string): Promise<void> => {
     try {
-      await fetch(`${import.meta.env.VITE_API_URL ?? "http://localhost:3001"}/v1/integrations/oauth/${provider}`, {
+      await fetch(`${BASE_URL}/v1/integrations/oauth/${provider}`, {
         method: "DELETE",
         credentials: "include",
       });
@@ -196,7 +195,7 @@ export function IntegrationsPage(): JSX.Element {
     <div
       className="min-h-screen w-full"
       style={{
-        background: "linear-gradient(135deg, #030509 0%, #050810 50%, #030509 100%)",
+        background: "linear-gradient(135deg, #1B1310 0%, #1F1612 50%, #1B1310 100%)",
       }}
     >
       <div style={{ maxWidth: 760, margin: "0 auto", padding: "40px 24px" }}>
@@ -210,8 +209,8 @@ export function IntegrationsPage(): JSX.Element {
             >
               INTEGRAÇÕES
             </div>
-            <div style={{ fontSize: 11, color: "rgba(255,255,255,0.35)", marginTop: 2 }}>
-              Conecte suas contas — o O.R.I.O.N. renova tokens sozinho.
+            <div style={{ fontSize: 11, color: "rgba(243,233,220,0.35)", marginTop: 2 }}>
+              Conecte suas contas — o NEXUS renova tokens sozinho.
             </div>
           </div>
           <Link
@@ -220,8 +219,8 @@ export function IntegrationsPage(): JSX.Element {
             style={{
               padding: "8px 14px",
               fontSize: 10,
-              border: "1px solid rgba(0,212,255,0.25)",
-              color: "rgba(0,212,255,0.7)",
+              border: "1px solid rgba(212,175,106,0.25)",
+              color: "rgba(212,175,106,0.7)",
               borderRadius: 6,
               textDecoration: "none",
             }}
@@ -236,10 +235,10 @@ export function IntegrationsPage(): JSX.Element {
             style={{
               padding: "12px 16px",
               marginBottom: 20,
-              background: "linear-gradient(135deg, rgba(16,185,129,0.12), transparent)",
-              border: "1px solid rgba(16,185,129,0.35)",
+              background: "linear-gradient(135deg, rgba(150,178,128,0.12), transparent)",
+              border: "1px solid rgba(150,178,128,0.35)",
               borderRadius: 8,
-              color: "#10B981",
+              color: "#96B280",
               fontSize: 12,
             }}
           >
@@ -251,10 +250,10 @@ export function IntegrationsPage(): JSX.Element {
             style={{
               padding: "12px 16px",
               marginBottom: 20,
-              background: "linear-gradient(135deg, rgba(239,68,68,0.12), transparent)",
-              border: "1px solid rgba(239,68,68,0.35)",
+              background: "linear-gradient(135deg, rgba(200,104,92,0.12), transparent)",
+              border: "1px solid rgba(200,104,92,0.35)",
               borderRadius: 8,
-              color: "#EF4444",
+              color: "#C8685C",
               fontSize: 12,
             }}
           >
@@ -268,10 +267,10 @@ export function IntegrationsPage(): JSX.Element {
             style={{
               padding: "12px 16px",
               marginBottom: 20,
-              background: "linear-gradient(135deg, rgba(16,185,129,0.12), transparent)",
-              border: "1px solid rgba(16,185,129,0.35)",
+              background: "linear-gradient(135deg, rgba(150,178,128,0.12), transparent)",
+              border: "1px solid rgba(150,178,128,0.35)",
               borderRadius: 8,
-              color: "#10B981",
+              color: "#96B280",
               fontSize: 12,
             }}
           >
@@ -283,10 +282,10 @@ export function IntegrationsPage(): JSX.Element {
             style={{
               padding: "12px 16px",
               marginBottom: 20,
-              background: "rgba(255,255,255,0.03)",
-              border: "1px solid rgba(255,255,255,0.1)",
+              background: "rgba(243,233,220,0.03)",
+              border: "1px solid rgba(243,233,220,0.1)",
               borderRadius: 8,
-              color: "rgba(255,255,255,0.6)",
+              color: "rgba(243,233,220,0.6)",
               fontSize: 12,
             }}
           >
@@ -298,10 +297,10 @@ export function IntegrationsPage(): JSX.Element {
             style={{
               padding: "12px 16px",
               marginBottom: 20,
-              background: "linear-gradient(135deg, rgba(239,68,68,0.12), transparent)",
-              border: "1px solid rgba(239,68,68,0.35)",
+              background: "linear-gradient(135deg, rgba(200,104,92,0.12), transparent)",
+              border: "1px solid rgba(200,104,92,0.35)",
               borderRadius: 8,
-              color: "#EF4444",
+              color: "#C8685C",
               fontSize: 12,
             }}
           >
@@ -313,8 +312,8 @@ export function IntegrationsPage(): JSX.Element {
         <div
           style={{
             padding: 24,
-            background: "rgba(255,255,255,0.02)",
-            border: `1px solid ${anyConnected ? "rgba(16,185,129,0.25)" : "rgba(0,212,255,0.2)"}`,
+            background: "rgba(243,233,220,0.02)",
+            border: `1px solid ${anyConnected ? "rgba(150,178,128,0.25)" : "rgba(212,175,106,0.2)"}`,
             borderRadius: 12,
             marginBottom: 20,
           }}
@@ -325,8 +324,8 @@ export function IntegrationsPage(): JSX.Element {
                 width: 36,
                 height: 36,
                 borderRadius: 8,
-                background: "rgba(255,255,255,0.04)",
-                border: "1px solid rgba(255,255,255,0.08)",
+                background: "rgba(243,233,220,0.04)",
+                border: "1px solid rgba(243,233,220,0.08)",
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
@@ -336,10 +335,10 @@ export function IntegrationsPage(): JSX.Element {
               G
             </div>
             <div style={{ flex: 1 }}>
-              <div style={{ fontSize: 14, fontWeight: 600, color: "rgba(255,255,255,0.85)" }}>
+              <div style={{ fontSize: 14, fontWeight: 600, color: "rgba(243,233,220,0.85)" }}>
                 Google Workspace
               </div>
-              <div style={{ fontSize: 11, color: "rgba(255,255,255,0.35)", marginTop: 2 }}>
+              <div style={{ fontSize: 11, color: "rgba(243,233,220,0.35)", marginTop: 2 }}>
                 Um consent → Gmail, Calendar e Drive de uma vez
               </div>
             </div>
@@ -354,10 +353,10 @@ export function IntegrationsPage(): JSX.Element {
                     fontSize: 10,
                     background:
                       status.kind === "loading"
-                        ? "rgba(255,255,255,0.05)"
-                        : `linear-gradient(135deg, ${PRIMARY}25, rgba(124,58,237,0.15))`,
-                    border: `1px solid ${status.kind === "loading" ? "rgba(255,255,255,0.1)" : PRIMARY + "55"}`,
-                    color: status.kind === "loading" ? "rgba(255,255,255,0.3)" : PRIMARY,
+                        ? "rgba(243,233,220,0.05)"
+                        : `linear-gradient(135deg, ${PRIMARY}25, rgba(168,99,110,0.15))`,
+                    border: `1px solid ${status.kind === "loading" ? "rgba(243,233,220,0.1)" : PRIMARY + "55"}`,
+                    color: status.kind === "loading" ? "rgba(243,233,220,0.3)" : PRIMARY,
                     borderRadius: 6,
                     cursor: status.kind === "loading" ? "not-allowed" : "pointer",
                     boxShadow: status.kind === "loading" ? "none" : `0 0 12px ${PRIMARY}20`,
@@ -382,8 +381,8 @@ export function IntegrationsPage(): JSX.Element {
                     padding: "8px 14px",
                     fontSize: 9,
                     background: "transparent",
-                    border: "1px solid rgba(255,255,255,0.1)",
-                    color: "rgba(255,255,255,0.4)",
+                    border: "1px solid rgba(243,233,220,0.1)",
+                    color: "rgba(243,233,220,0.4)",
                     borderRadius: 6,
                     cursor: "pointer",
                   }}
@@ -398,10 +397,10 @@ export function IntegrationsPage(): JSX.Element {
             <div
               style={{
                 fontSize: 11,
-                color: "#EF4444",
+                color: "#C8685C",
                 padding: "8px 12px",
-                background: "rgba(239,68,68,0.05)",
-                border: "1px solid rgba(239,68,68,0.2)",
+                background: "rgba(200,104,92,0.05)",
+                border: "1px solid rgba(200,104,92,0.2)",
                 borderRadius: 6,
                 marginBottom: 12,
               }}
@@ -423,24 +422,24 @@ export function IntegrationsPage(): JSX.Element {
                     alignItems: "center",
                     gap: 12,
                     padding: "10px 12px",
-                    background: "rgba(255,255,255,0.015)",
-                    border: "1px solid rgba(255,255,255,0.04)",
+                    background: "rgba(243,233,220,0.015)",
+                    border: "1px solid rgba(243,233,220,0.04)",
                     borderRadius: 8,
                   }}
                 >
                   <StatusDot
                     active={connected}
-                    color={connected ? "#10B981" : stale ? "#F59E0B" : "#64748B"}
+                    color={connected ? "#96B280" : stale ? "#E0A458" : "#8C7B6E"}
                     pulse={connected}
                   />
                   <div style={{ flex: 1, minWidth: 0 }}>
                     <div
                       className="hud-label"
-                      style={{ fontSize: 10, color: connected ? "#10B981" : "rgba(255,255,255,0.4)" }}
+                      style={{ fontSize: 10, color: connected ? "#96B280" : "rgba(243,233,220,0.4)" }}
                     >
                       {p.label}
                     </div>
-                    <div style={{ fontSize: 10, color: "rgba(255,255,255,0.25)", marginTop: 1 }}>
+                    <div style={{ fontSize: 10, color: "rgba(243,233,220,0.25)", marginTop: 1 }}>
                       {p.sub}
                     </div>
                   </div>
@@ -448,7 +447,7 @@ export function IntegrationsPage(): JSX.Element {
                     className="hud-label"
                     style={{
                       fontSize: 9,
-                      color: connected ? "#10B981" : stale ? "#F59E0B" : "rgba(255,255,255,0.2)",
+                      color: connected ? "#96B280" : stale ? "#E0A458" : "rgba(243,233,220,0.2)",
                     }}
                   >
                     {connected ? "CONECTADO" : stale ? "RECONECTAR" : "OFF"}
@@ -462,15 +461,15 @@ export function IntegrationsPage(): JSX.Element {
         <div
           style={{
             fontSize: 10,
-            color: "rgba(255,255,255,0.25)",
+            color: "rgba(243,233,220,0.25)",
             textAlign: "center",
             lineHeight: 1.8,
-            fontFamily: "'Share Tech Mono', monospace",
+            fontFamily: "'Manrope', monospace",
           }}
         >
           OAuth 2.0 · Refresh automático · Tokens criptografados em repouso
           <br />
-          Você autoriza uma vez. O O.R.I.O.N. cuida do resto.
+          Você autoriza uma vez. O NEXUS cuida do resto.
         </div>
         <section className="integration-capabilities">
           <div style={{ marginBottom: 12 }}>
@@ -483,12 +482,12 @@ export function IntegrationsPage(): JSX.Element {
             {capabilities.map((cap) => {
               const statusColor =
                 cap.status === "connected"
-                  ? "#10B981"
+                  ? "#96B280"
                   : cap.status === "configured"
-                  ? "#F59E0B"
+                  ? "#E0A458"
                   : cap.status === "planned"
-                  ? "#64748B"
-                  : "#EF4444";
+                  ? "#8C7B6E"
+                  : "#C8685C";
               return (
                 <article key={cap.provider} className="capability-card" style={{ borderColor: `${statusColor}35` }}>
                   <div className="capability-card-head">
@@ -541,7 +540,7 @@ export function IntegrationsPage(): JSX.Element {
         </section>
         {/* ── Novos Conectores OAuth ──────────────────────────────── */}
         <section style={{ marginTop: "32px" }}>
-          <h2 style={{ fontFamily: "'Share Tech Mono', monospace", fontSize: "11px", color: "#4B5563", letterSpacing: "0.15em", marginBottom: "16px" }}>
+          <h2 style={{ fontFamily: "'Manrope', monospace", fontSize: "11px", color: "#6E5E54", letterSpacing: "0.15em", marginBottom: "16px" }}>
             CONECTORES OAUTH · {OAUTH_CONNECTORS.length} DISPONÍVEIS
           </h2>
           {(["Produtividade", "Dev", "Dev / Projetos", "Comunicação", "Design", "Saúde / Fitness", "E-commerce", "Mídia"] as const).map((category) => {
@@ -549,7 +548,7 @@ export function IntegrationsPage(): JSX.Element {
             if (group.length === 0) return null;
             return (
               <div key={category} style={{ marginBottom: "20px" }}>
-                <div style={{ fontFamily: "'Share Tech Mono', monospace", fontSize: "9px", color: "#374151", letterSpacing: "0.12em", marginBottom: "8px" }}>
+                <div style={{ fontFamily: "'Manrope', monospace", fontSize: "9px", color: "#4A3B33", letterSpacing: "0.12em", marginBottom: "8px" }}>
                   {category.toUpperCase()}
                 </div>
                 <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(220px, 1fr))", gap: "8px" }}>
@@ -558,9 +557,9 @@ export function IntegrationsPage(): JSX.Element {
                     const isConnected = integration?.status === "connected";
                     return (
                       <div key={conn.id} style={{
-                        background: "#0a0f1a",
-                        border: `1px solid ${isConnected ? conn.color + "40" : "#1F2937"}`,
-                        borderLeft: `3px solid ${isConnected ? conn.color : "#1F2937"}`,
+                        background: "#241A15",
+                        border: `1px solid ${isConnected ? conn.color + "40" : "#2C201A"}`,
+                        borderLeft: `3px solid ${isConnected ? conn.color : "#2C201A"}`,
                         borderRadius: "4px",
                         padding: "12px 14px",
                         display: "flex",
@@ -570,15 +569,15 @@ export function IntegrationsPage(): JSX.Element {
                         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
                           <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
                             <span style={{ fontSize: "14px", color: conn.color }}>{conn.icon}</span>
-                            <span style={{ fontFamily: "'Share Tech Mono', monospace", fontSize: "11px", color: "#E2E8F0", letterSpacing: "0.06em" }}>
+                            <span style={{ fontFamily: "'Manrope', monospace", fontSize: "11px", color: "#F3E9DC", letterSpacing: "0.06em" }}>
                               {conn.label}
                             </span>
                           </div>
                           {isConnected && (
-                            <span style={{ fontFamily: "'Share Tech Mono', monospace", fontSize: "9px", color: "#10B981" }}>●</span>
+                            <span style={{ fontFamily: "'Manrope', monospace", fontSize: "9px", color: "#96B280" }}>●</span>
                           )}
                         </div>
-                        <div style={{ fontFamily: "'Share Tech Mono', monospace", fontSize: "9px", color: "#4B5563", letterSpacing: "0.04em" }}>
+                        <div style={{ fontFamily: "'Manrope', monospace", fontSize: "9px", color: "#6E5E54", letterSpacing: "0.04em" }}>
                           {conn.sub}
                         </div>
                         <button
@@ -586,11 +585,11 @@ export function IntegrationsPage(): JSX.Element {
                           style={{
                             marginTop: "4px",
                             padding: "4px 10px",
-                            border: `1px solid ${isConnected ? "#EF444440" : conn.color + "40"}`,
+                            border: `1px solid ${isConnected ? "#C8685C40" : conn.color + "40"}`,
                             borderRadius: "2px",
-                            background: isConnected ? "#EF444408" : `${conn.color}08`,
-                            color: isConnected ? "#EF4444" : conn.color,
-                            fontFamily: "'Share Tech Mono', monospace",
+                            background: isConnected ? "#C8685C08" : `${conn.color}08`,
+                            color: isConnected ? "#C8685C" : conn.color,
+                            fontFamily: "'Manrope', monospace",
                             fontSize: "9px",
                             letterSpacing: "0.08em",
                             cursor: "pointer",

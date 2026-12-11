@@ -37,7 +37,7 @@ function parseDiff(raw: string): DiffLine[] {
       continue;
     }
 
-    // Search/Replace format (ORION's workspace patches)
+    // Search/Replace format (NEXUS's workspace patches)
     if (line.includes("<<<< SEARCH")) { inSearch = true; continue; }
     if (line.includes("====")) { inSearch = false; inReplace = true; continue; }
     if (line.includes(">>>> REPLACE")) { inReplace = false; continue; }
@@ -55,10 +55,10 @@ function parseDiff(raw: string): DiffLine[] {
 }
 
 const lineColors = {
-  add: { bg: "rgba(16, 185, 129, 0.1)", border: "#10B981", color: "#6EE7B7" },
-  remove: { bg: "rgba(239, 68, 68, 0.1)", border: "#EF4444", color: "#FCA5A5" },
-  context: { bg: "transparent", border: "transparent", color: "rgba(255,255,255,0.4)" },
-  header: { bg: "rgba(0, 212, 255, 0.05)", border: "#00D4FF", color: "#00D4FF" },
+  add: { bg: "rgba(150,178,128, 0.1)", border: "#96B280", color: "#6EE7B7" },
+  remove: { bg: "rgba(200,104,92, 0.1)", border: "#C8685C", color: "#FCA5A5" },
+  context: { bg: "transparent", border: "transparent", color: "rgba(243,233,220,0.4)" },
+  header: { bg: "rgba(212,175,106, 0.05)", border: "#D4AF6A", color: "#D4AF6A" },
 };
 
 export function DiffViewer({ content, maxLines = 40 }: DiffViewerProps): JSX.Element {
@@ -68,24 +68,24 @@ export function DiffViewer({ content, maxLines = 40 }: DiffViewerProps): JSX.Ele
 
   return (
     <div style={{
-      fontFamily: "'Share Tech Mono', monospace",
+      fontFamily: "'Manrope', monospace",
       fontSize: 11,
       borderRadius: 6,
       overflow: "hidden",
-      border: "1px solid rgba(255,255,255,0.06)",
+      border: "1px solid rgba(243,233,220,0.06)",
     }}>
       {/* Stats bar */}
       <div style={{
         display: "flex",
         gap: 12,
         padding: "6px 10px",
-        background: "rgba(255,255,255,0.02)",
-        borderBottom: "1px solid rgba(255,255,255,0.06)",
+        background: "rgba(243,233,220,0.02)",
+        borderBottom: "1px solid rgba(243,233,220,0.06)",
         fontSize: 9,
       }}>
-        <span style={{ color: "#10B981" }}>+{addCount}</span>
-        <span style={{ color: "#EF4444" }}>-{removeCount}</span>
-        <span style={{ color: "rgba(255,255,255,0.25)" }}>{lines.length} linhas</span>
+        <span style={{ color: "#96B280" }}>+{addCount}</span>
+        <span style={{ color: "#C8685C" }}>-{removeCount}</span>
+        <span style={{ color: "rgba(243,233,220,0.25)" }}>{lines.length} linhas</span>
       </div>
 
       {/* Diff lines */}

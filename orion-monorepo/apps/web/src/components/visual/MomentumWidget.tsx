@@ -13,20 +13,20 @@ interface Props {
   color: string;
 }
 
-const mono: CSSProperties = { fontFamily: "'Share Tech Mono', monospace" };
+const mono: CSSProperties = { fontFamily: "'Manrope', monospace" };
 const label: CSSProperties = {
   fontSize: 8,
-  fontFamily: "'Share Tech Mono', monospace",
+  fontFamily: "'Manrope', monospace",
   letterSpacing: "0.08em",
-  color: "rgba(255,255,255,0.3)",
+  color: "rgba(243,233,220,0.3)",
   textTransform: "uppercase" as const,
 };
 
 function scoreColor(score: number): string {
-  if (score >= 75) return "#10B981";
-  if (score >= 50) return "#00D4FF";
-  if (score >= 30) return "#F59E0B";
-  return "#EF4444";
+  if (score >= 75) return "#96B280";
+  if (score >= 50) return "#D4AF6A";
+  if (score >= 30) return "#E0A458";
+  return "#C8685C";
 }
 
 const trendIcon: Record<string, string> = {
@@ -36,19 +36,19 @@ const trendIcon: Record<string, string> = {
 };
 
 const trendColor: Record<string, string> = {
-  rising: "#10B981",
-  stable: "rgba(255,255,255,0.3)",
-  falling: "#EF4444",
+  rising: "#96B280",
+  stable: "rgba(243,233,220,0.3)",
+  falling: "#C8685C",
 };
 
 export function MomentumWidget({ data, color }: Props): JSX.Element {
   const sc = scoreColor(data.score);
   const dimensions = [
-    { key: "SONO", val: data.sleep, max: 20, col: "#7C3AED" },
+    { key: "SONO", val: data.sleep, max: 20, col: "#A8636E" },
     { key: "FOCO", val: data.focus, max: 20, col: color },
-    { key: "HABITOS", val: data.habits, max: 20, col: "#10B981" },
-    { key: "HUMOR", val: data.mood, max: 20, col: "#F59E0B" },
-    { key: "PROD", val: data.productivity, max: 20, col: "#EF4444" },
+    { key: "HABITOS", val: data.habits, max: 20, col: "#96B280" },
+    { key: "HUMOR", val: data.mood, max: 20, col: "#E0A458" },
+    { key: "PROD", val: data.productivity, max: 20, col: "#C8685C" },
   ];
 
   return (
@@ -58,7 +58,7 @@ export function MomentumWidget({ data, color }: Props): JSX.Element {
       transition={{ duration: 0.4, ease: [0.25, 0.46, 0.45, 0.94] }}
       style={{
         padding: "18px 20px",
-        background: "rgba(255,255,255,0.018)",
+        background: "rgba(243,233,220,0.018)",
         border: `1px solid ${sc}20`,
         borderRadius: 12,
         marginBottom: 16,
@@ -94,9 +94,9 @@ export function MomentumWidget({ data, color }: Props): JSX.Element {
           </div>
           <div style={{
             fontSize: 12,
-            color: "rgba(255,255,255,0.6)",
+            color: "rgba(243,233,220,0.6)",
             lineHeight: 1.5,
-            fontFamily: "'Share Tech Mono', monospace",
+            fontFamily: "'Manrope', monospace",
           }}>
             {data.insight}
           </div>
@@ -116,7 +116,7 @@ export function MomentumWidget({ data, color }: Props): JSX.Element {
             <div style={{ ...label, fontSize: 7, marginBottom: 4 }}>{d.key}</div>
             <div style={{
               height: 4,
-              background: "rgba(255,255,255,0.06)",
+              background: "rgba(243,233,220,0.06)",
               borderRadius: 2,
               overflow: "hidden",
             }}>

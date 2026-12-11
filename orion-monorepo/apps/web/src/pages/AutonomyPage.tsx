@@ -3,7 +3,7 @@ import type { AutonomyLevel, AutonomyPolicy } from "@orion/types";
 import { useAutonomyCore, useUpdateAutonomyPolicy } from "../hooks/useAutomations.js";
 
 /* ═══════════════════════════════════════════════════════════════════
-   AUTONOMY PAGE — painel de controle da autonomia do ORION.
+   AUTONOMY PAGE — painel de controle da autonomia do NEXUS.
 
    O usuario vê e edita, por módulo:
    - Nivel atual (observe → execute)
@@ -12,22 +12,22 @@ import { useAutonomyCore, useUpdateAutonomyPolicy } from "../hooks/useAutomation
    - Streak de aprovacoes (do Redis, se disponível)
    - Historico de acoes recentes do modulo
 
-   Design HUD sci-fi — paleta #00D4FF + #030509.
+   Design HUD sci-fi — paleta #D4AF6A + #1B1310.
 ═══════════════════════════════════════════════════════════════════ */
 
-const PRIMARY = "#00D4FF";
-const BG = "#030509";
-const SURFACE = "#0a0f1a";
-const BORDER = "#00D4FF18";
+const PRIMARY = "#D4AF6A";
+const BG = "#1B1310";
+const SURFACE = "#241A15";
+const BORDER = "#D4AF6A18";
 
 const LEVEL_ORDER: AutonomyLevel[] = ["observe", "suggest", "draft", "confirm", "execute"];
 
 const LEVEL_META: Record<AutonomyLevel, { label: string; desc: string; color: string }> = {
-  observe:  { label: "OBSERVAR",   desc: "Só monitora, nunca age",            color: "#6B7280" },
-  suggest:  { label: "SUGERIR",    desc: "Cria alerta para você aprovar",     color: "#818CF8" },
-  draft:    { label: "RASCUNHAR",  desc: "Prepara ação para revisão",         color: "#F59E0B" },
-  confirm:  { label: "CONFIRMAR",  desc: "Cria decisão na fila (padrão)",     color: "#00D4FF" },
-  execute:  { label: "EXECUTAR",   desc: "Age diretamente sem interromper",   color: "#10B981" },
+  observe:  { label: "OBSERVAR",   desc: "Só monitora, nunca age",            color: "#857468" },
+  suggest:  { label: "SUGERIR",    desc: "Cria alerta para você aprovar",     color: "#C4A484" },
+  draft:    { label: "RASCUNHAR",  desc: "Prepara ação para revisão",         color: "#E0A458" },
+  confirm:  { label: "CONFIRMAR",  desc: "Cria decisão na fila (padrão)",     color: "#D4AF6A" },
+  execute:  { label: "EXECUTAR",   desc: "Age diretamente sem interromper",   color: "#96B280" },
 };
 
 const MODULE_META: Record<string, { icon: string; label: string }> = {
@@ -89,7 +89,7 @@ function PolicyCard({ moduleId, policy, onUpdate, updating }: PolicyCardProps): 
       >
         <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
           <span style={{ color: levelColor, fontSize: "16px", fontFamily: "monospace" }}>{meta.icon}</span>
-          <span style={{ color: "#E2E8F0", fontFamily: "'Share Tech Mono', monospace", fontSize: "12px", letterSpacing: "0.1em" }}>
+          <span style={{ color: "#F3E9DC", fontFamily: "'Manrope', monospace", fontSize: "12px", letterSpacing: "0.1em" }}>
             {meta.label}
           </span>
         </div>
@@ -99,7 +99,7 @@ function PolicyCard({ moduleId, policy, onUpdate, updating }: PolicyCardProps): 
           <LevelBar level={currentLevel} />
 
           <span style={{
-            fontFamily: "'Share Tech Mono', monospace",
+            fontFamily: "'Manrope', monospace",
             fontSize: "10px",
             color: levelColor,
             letterSpacing: "0.08em",
@@ -109,20 +109,20 @@ function PolicyCard({ moduleId, policy, onUpdate, updating }: PolicyCardProps): 
             {LEVEL_META[currentLevel].label}
           </span>
 
-          <span style={{ color: "#4B5563", fontSize: "10px" }}>{expanded ? "▲" : "▼"}</span>
+          <span style={{ color: "#6E5E54", fontSize: "10px" }}>{expanded ? "▲" : "▼"}</span>
         </div>
       </button>
 
       {/* Expanded content */}
       {expanded && (
         <div style={{ padding: "0 16px 16px", borderTop: `1px solid ${BORDER}` }}>
-          <p style={{ color: "#6B7280", fontSize: "11px", fontFamily: "'Share Tech Mono', monospace", margin: "10px 0 14px", letterSpacing: "0.05em" }}>
+          <p style={{ color: "#857468", fontSize: "11px", fontFamily: "'Manrope', monospace", margin: "10px 0 14px", letterSpacing: "0.05em" }}>
             {LEVEL_META[currentLevel].desc}
           </p>
 
           {/* Level selector */}
           <div style={{ marginBottom: "14px" }}>
-            <span style={{ color: "#4B5563", fontSize: "10px", fontFamily: "'Share Tech Mono', monospace", letterSpacing: "0.08em", display: "block", marginBottom: "8px" }}>
+            <span style={{ color: "#6E5E54", fontSize: "10px", fontFamily: "'Manrope', monospace", letterSpacing: "0.08em", display: "block", marginBottom: "8px" }}>
               NÍVEL DE AUTONOMIA
             </span>
             <div style={{ display: "flex", gap: "6px", flexWrap: "wrap" }}>
@@ -137,10 +137,10 @@ function PolicyCard({ moduleId, policy, onUpdate, updating }: PolicyCardProps): 
                     style={{
                       padding: "4px 10px",
                       borderRadius: "2px",
-                      border: `1px solid ${isActive ? lm.color : "#1F2937"}`,
+                      border: `1px solid ${isActive ? lm.color : "#2C201A"}`,
                       background: isActive ? `${lm.color}18` : "transparent",
-                      color: isActive ? lm.color : "#4B5563",
-                      fontFamily: "'Share Tech Mono', monospace",
+                      color: isActive ? lm.color : "#6E5E54",
+                      fontFamily: "'Manrope', monospace",
                       fontSize: "10px",
                       letterSpacing: "0.06em",
                       cursor: updating ? "not-allowed" : "pointer",
@@ -156,7 +156,7 @@ function PolicyCard({ moduleId, policy, onUpdate, updating }: PolicyCardProps): 
 
           {/* Max daily actions */}
           <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
-            <span style={{ color: "#4B5563", fontSize: "10px", fontFamily: "'Share Tech Mono', monospace", letterSpacing: "0.06em" }}>
+            <span style={{ color: "#6E5E54", fontSize: "10px", fontFamily: "'Manrope', monospace", letterSpacing: "0.06em" }}>
               MAX/DIA
             </span>
             <input
@@ -172,13 +172,13 @@ function PolicyCard({ moduleId, policy, onUpdate, updating }: PolicyCardProps): 
                 border: `1px solid ${BORDER}`,
                 borderRadius: "2px",
                 color: PRIMARY,
-                fontFamily: "'Share Tech Mono', monospace",
+                fontFamily: "'Manrope', monospace",
                 fontSize: "12px",
                 padding: "3px 6px",
                 textAlign: "center",
               }}
             />
-            <span style={{ color: "#374151", fontSize: "10px", fontFamily: "'Share Tech Mono', monospace" }}>
+            <span style={{ color: "#4A3B33", fontSize: "10px", fontFamily: "'Manrope', monospace" }}>
               ações
             </span>
 
@@ -189,11 +189,11 @@ function PolicyCard({ moduleId, policy, onUpdate, updating }: PolicyCardProps): 
                 style={{
                   marginLeft: "auto",
                   padding: "3px 10px",
-                  border: `1px solid ${policy.enabled ? "#10B981" : "#374151"}`,
+                  border: `1px solid ${policy.enabled ? "#96B280" : "#4A3B33"}`,
                   borderRadius: "2px",
-                  background: policy.enabled ? "#10B98118" : "transparent",
-                  color: policy.enabled ? "#10B981" : "#4B5563",
-                  fontFamily: "'Share Tech Mono', monospace",
+                  background: policy.enabled ? "#96B28018" : "transparent",
+                  color: policy.enabled ? "#96B280" : "#6E5E54",
+                  fontFamily: "'Manrope', monospace",
                   fontSize: "10px",
                   cursor: "pointer",
                 }}
@@ -220,7 +220,7 @@ function LevelBar({ level }: { level: AutonomyLevel }): JSX.Element {
             width: "14px",
             height: "4px",
             borderRadius: "1px",
-            background: i <= idx ? color : "#1F2937",
+            background: i <= idx ? color : "#2C201A",
             transition: "background 0.2s",
           }}
         />
@@ -259,33 +259,33 @@ export function AutonomyPage(): JSX.Element {
   const pendingDecisions = recentActions.filter((a) => a.status === "decision").length;
 
   return (
-    <div style={{ background: BG, minHeight: "100%", padding: "28px 32px", color: "#E2E8F0" }}>
+    <div style={{ background: BG, minHeight: "100%", padding: "28px 32px", color: "#F3E9DC" }}>
       {/* Header */}
       <div style={{ marginBottom: "28px" }}>
         <div style={{ display: "flex", alignItems: "baseline", gap: "12px", marginBottom: "6px" }}>
-          <h1 style={{ fontFamily: "'Share Tech Mono', monospace", fontSize: "18px", letterSpacing: "0.15em", color: PRIMARY, margin: 0 }}>
+          <h1 style={{ fontFamily: "'Manrope', monospace", fontSize: "18px", letterSpacing: "0.15em", color: PRIMARY, margin: 0 }}>
             AUTONOMY CORE
           </h1>
-          <span style={{ fontFamily: "'Share Tech Mono', monospace", fontSize: "10px", color: "#374151", letterSpacing: "0.1em" }}>
+          <span style={{ fontFamily: "'Manrope', monospace", fontSize: "10px", color: "#4A3B33", letterSpacing: "0.1em" }}>
             CONTROLE DE AUTONOMIA POR MÓDULO
           </span>
         </div>
-        <p style={{ color: "#4B5563", fontSize: "11px", fontFamily: "'Share Tech Mono', monospace", margin: 0, letterSpacing: "0.04em" }}>
-          Configure o que o ORION pode fazer sem perguntar. Quanto maior o nível, mais ele age por conta própria.
+        <p style={{ color: "#6E5E54", fontSize: "11px", fontFamily: "'Manrope', monospace", margin: 0, letterSpacing: "0.04em" }}>
+          Configure o que o NEXUS pode fazer sem perguntar. Quanto maior o nível, mais ele age por conta própria.
         </p>
       </div>
 
       {/* Stats row */}
       <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: "12px", marginBottom: "28px" }}>
         {[
-          { label: "EXECUTANDO DIRETO", value: executableCount, color: "#10B981" },
-          { label: "REQUER CONFIRMAÇÃO", value: confirmCount, color: "#F59E0B" },
+          { label: "EXECUTANDO DIRETO", value: executableCount, color: "#96B280" },
+          { label: "REQUER CONFIRMAÇÃO", value: confirmCount, color: "#E0A458" },
           { label: "AÇÕES HOJE", value: executedToday, color: PRIMARY },
-          { label: "AGUARDANDO APROVAÇÃO", value: pendingDecisions, color: "#EF4444" },
+          { label: "AGUARDANDO APROVAÇÃO", value: pendingDecisions, color: "#C8685C" },
         ].map(({ label, value, color }) => (
           <div key={label} style={{ background: SURFACE, border: `1px solid ${BORDER}`, borderRadius: "4px", padding: "14px 16px" }}>
-            <div style={{ fontFamily: "'Share Tech Mono', monospace", fontSize: "22px", color, marginBottom: "4px" }}>{value}</div>
-            <div style={{ fontFamily: "'Share Tech Mono', monospace", fontSize: "9px", color: "#374151", letterSpacing: "0.1em" }}>{label}</div>
+            <div style={{ fontFamily: "'Manrope', monospace", fontSize: "22px", color, marginBottom: "4px" }}>{value}</div>
+            <div style={{ fontFamily: "'Manrope', monospace", fontSize: "9px", color: "#4A3B33", letterSpacing: "0.1em" }}>{label}</div>
           </div>
         ))}
       </div>
@@ -293,7 +293,7 @@ export function AutonomyPage(): JSX.Element {
       <div style={{ display: "grid", gridTemplateColumns: "1fr 340px", gap: "20px" }}>
         {/* Policy cards */}
         <div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
-          <div style={{ fontFamily: "'Share Tech Mono', monospace", fontSize: "10px", color: "#4B5563", letterSpacing: "0.12em", marginBottom: "4px" }}>
+          <div style={{ fontFamily: "'Manrope', monospace", fontSize: "10px", color: "#6E5E54", letterSpacing: "0.12em", marginBottom: "4px" }}>
             MÓDULOS · {allModules.length} CONFIGURADOS
           </div>
           {allModules.map((moduleId) => (
@@ -309,17 +309,17 @@ export function AutonomyPage(): JSX.Element {
 
         {/* Recent actions sidebar */}
         <div>
-          <div style={{ fontFamily: "'Share Tech Mono', monospace", fontSize: "10px", color: "#4B5563", letterSpacing: "0.12em", marginBottom: "12px" }}>
+          <div style={{ fontFamily: "'Manrope', monospace", fontSize: "10px", color: "#6E5E54", letterSpacing: "0.12em", marginBottom: "12px" }}>
             AÇÕES RECENTES
           </div>
           <div style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
             {recentActions.length === 0 && (
-              <div style={{ color: "#374151", fontFamily: "'Share Tech Mono', monospace", fontSize: "11px", textAlign: "center", padding: "20px 0" }}>
+              <div style={{ color: "#4A3B33", fontFamily: "'Manrope', monospace", fontSize: "11px", textAlign: "center", padding: "20px 0" }}>
                 Nenhuma ação registrada
               </div>
             )}
             {recentActions.slice(0, 20).map((action) => {
-              const statusColor = action.status === "executed" ? "#10B981" : action.status === "decision" ? "#F59E0B" : "#EF4444";
+              const statusColor = action.status === "executed" ? "#96B280" : action.status === "decision" ? "#E0A458" : "#C8685C";
               const modMeta = MODULE_META[action.moduleId] ?? { icon: "◈", label: action.moduleId.toUpperCase() };
               return (
                 <div
@@ -333,17 +333,17 @@ export function AutonomyPage(): JSX.Element {
                   }}
                 >
                   <div style={{ display: "flex", justifyContent: "space-between", marginBottom: "3px" }}>
-                    <span style={{ fontFamily: "'Share Tech Mono', monospace", fontSize: "9px", color: statusColor, letterSpacing: "0.08em" }}>
+                    <span style={{ fontFamily: "'Manrope', monospace", fontSize: "9px", color: statusColor, letterSpacing: "0.08em" }}>
                       {modMeta.icon} {modMeta.label}
                     </span>
-                    <span style={{ fontFamily: "'Share Tech Mono', monospace", fontSize: "9px", color: "#374151" }}>
+                    <span style={{ fontFamily: "'Manrope', monospace", fontSize: "9px", color: "#4A3B33" }}>
                       {action.status.toUpperCase()}
                     </span>
                   </div>
-                  <div style={{ fontFamily: "'Share Tech Mono', monospace", fontSize: "10px", color: "#9CA3AF", lineHeight: 1.4 }}>
+                  <div style={{ fontFamily: "'Manrope', monospace", fontSize: "10px", color: "#9CA3AF", lineHeight: 1.4 }}>
                     {action.title.slice(0, 60)}{action.title.length > 60 ? "…" : ""}
                   </div>
-                  <div style={{ fontFamily: "'Share Tech Mono', monospace", fontSize: "9px", color: "#374151", marginTop: "3px" }}>
+                  <div style={{ fontFamily: "'Manrope', monospace", fontSize: "9px", color: "#4A3B33", marginTop: "3px" }}>
                     {new Date(action.createdAt).toLocaleString("pt-BR", { hour: "2-digit", minute: "2-digit", day: "2-digit", month: "2-digit" })}
                   </div>
                 </div>
@@ -354,8 +354,8 @@ export function AutonomyPage(): JSX.Element {
           {/* Recommended adjustments */}
           {(core?.recommended?.length ?? 0) > 0 && (
             <div style={{ marginTop: "20px" }}>
-              <div style={{ fontFamily: "'Share Tech Mono', monospace", fontSize: "10px", color: "#4B5563", letterSpacing: "0.12em", marginBottom: "10px" }}>
-                SUGESTÕES DO ORION
+              <div style={{ fontFamily: "'Manrope', monospace", fontSize: "10px", color: "#6E5E54", letterSpacing: "0.12em", marginBottom: "10px" }}>
+                SUGESTÕES DO NEXUS
               </div>
               {core!.recommended.map((rec) => (
                 <div
@@ -368,10 +368,10 @@ export function AutonomyPage(): JSX.Element {
                     marginBottom: "6px",
                   }}
                 >
-                  <div style={{ fontFamily: "'Share Tech Mono', monospace", fontSize: "10px", color: PRIMARY, marginBottom: "4px" }}>
+                  <div style={{ fontFamily: "'Manrope', monospace", fontSize: "10px", color: PRIMARY, marginBottom: "4px" }}>
                     {MODULE_META[rec.moduleId]?.label ?? rec.moduleId.toUpperCase()} → {LEVEL_META[rec.level].label}
                   </div>
-                  <div style={{ fontFamily: "'Share Tech Mono', monospace", fontSize: "10px", color: "#6B7280", lineHeight: 1.4 }}>
+                  <div style={{ fontFamily: "'Manrope', monospace", fontSize: "10px", color: "#857468", lineHeight: 1.4 }}>
                     {rec.reason}
                   </div>
                   <button
@@ -383,7 +383,7 @@ export function AutonomyPage(): JSX.Element {
                       borderRadius: "2px",
                       background: `${PRIMARY}10`,
                       color: PRIMARY,
-                      fontFamily: "'Share Tech Mono', monospace",
+                      fontFamily: "'Manrope', monospace",
                       fontSize: "9px",
                       letterSpacing: "0.08em",
                       cursor: "pointer",

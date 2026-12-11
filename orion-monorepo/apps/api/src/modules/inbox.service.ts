@@ -123,7 +123,7 @@ export async function createInboxItem(data: InboxCreateInput) {
       urgency: data.urgency ?? "normal",
       category: data.category ?? "uncategorized",
       actionable: data.actionable ?? false,
-      metadata: data.metadata ?? undefined,
+      metadata: (data.metadata ?? undefined) as Prisma.InputJsonValue | undefined,
     },
   });
 }
@@ -141,7 +141,7 @@ export async function batchIngest(userId: string, items: Omit<InboxCreateInput, 
     urgency: item.urgency ?? "normal",
     category: item.category ?? "uncategorized",
     actionable: item.actionable ?? false,
-    metadata: item.metadata ?? undefined,
+    metadata: (item.metadata ?? undefined) as Prisma.InputJsonValue | undefined,
   }));
 
   // Deduplica por sourceId se fornecido
@@ -208,8 +208,8 @@ export async function archiveRead(userId: string) {
 export async function syncFromIntegrations(userId: string) {
   // Buscar integrações ativas do usuário
   const integrations = await prisma.integration.findMany({
-    where: { userId, status: "active" },
-    select: { provider: true, metadata: true },
+    where: { userId, status: "connected" },
+    select: { provider: true },
   });
 
   const results: Record<string, number> = {};
@@ -217,10 +217,10 @@ export async function syncFromIntegrations(userId: string) {
   for (const integration of integrations) {
     try {
       switch (integration.provider) {
-        case "google": {
+        case "gmail": {
           // Puxar alertas proativos recentes e transformar em inbox items
           const alerts = await prisma.proactiveAlert.findMany({
-            where: { userId, status: "pending" },
+            where: { userId, dismissed: false, approved: false },
             take: 20,
             orderBy: { createdAt: "desc" },
           });
@@ -229,8 +229,8 @@ export async function syncFromIntegrations(userId: string) {
             sourceId: `alert_${a.id}`,
             type: "notification" as const,
             title: a.title,
-            preview: a.body ?? undefined,
-            urgency: a.priority === "HIGH" ? "urgent" : "normal",
+            preview: a.text || undefined,
+            urgency: a.priority === "high" || a.priority === "critical" ? "urgent" : "normal",
             category: a.module ?? "system",
             actionable: true,
             metadata: { alertId: a.id, module: a.module },
@@ -249,7 +249,7 @@ export async function syncFromIntegrations(userId: string) {
 
   // Sempre sync decisions pendentes
   const decisions = await prisma.decisionItem.findMany({
-    where: { userId, status: "PENDING" },
+    where: { userId, status: "pending" },
     take: 20,
     orderBy: { createdAt: "desc" },
   });
@@ -258,8 +258,8 @@ export async function syncFromIntegrations(userId: string) {
     sourceId: `decision_${d.id}`,
     type: "notification" as const,
     title: `Decisão: ${d.title}`,
-    preview: d.description ?? undefined,
-    urgency: d.riskLevel === "HIGH" ? "urgent" : "normal",
+    preview: d.summary || undefined,
+    urgency: d.priority === "high" || d.priority === "critical" ? "urgent" : "normal",
     category: "decisions",
     actionable: true,
     metadata: { decisionId: d.id },

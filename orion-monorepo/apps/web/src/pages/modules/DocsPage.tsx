@@ -12,11 +12,11 @@ import {
   useDeleteDocAnalysis,
 } from "../../hooks/modules/useDocs.js";
 
-const PURPLE = "#7C3AED";
-const CYAN   = "#00D4FF";
-const GREEN  = "#10B981";
-const GOLD   = "#F59E0B";
-const RED    = "#EF4444";
+const PURPLE = "#A8636E";
+const CYAN   = "#D4AF6A";
+const GREEN  = "#96B280";
+const GOLD   = "#E0A458";
+const RED    = "#C8685C";
 
 const LEVEL_COLOR: Record<string, string> = { baixo: GREEN, medio: GOLD, alto: RED };
 
@@ -30,7 +30,7 @@ function AnalysisResult({ analysis, fileName, onClose }: {
 }): JSX.Element {
   const handleExport = (): void => {
     const content = [
-      `# Análise ORION${fileName ? ` — ${fileName}` : ""}`,
+      `# Análise NEXUS${fileName ? ` — ${fileName}` : ""}`,
       `**Categoria:** ${analysis.category}`,
       "",
       "## Resumo",
@@ -63,19 +63,19 @@ function AnalysisResult({ analysis, fileName, onClose }: {
       {/* Header */}
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
         <div>
-          {fileName && <div style={{ fontSize: 11, color: "rgba(255,255,255,0.4)", fontFamily: "'Share Tech Mono', monospace", marginBottom: 3 }}>{fileName}</div>}
-          <span style={{ fontSize: 9, padding: "3px 9px", background: `${PURPLE}15`, border: `1px solid ${PURPLE}40`, borderRadius: 20, color: PURPLE, fontFamily: "'Share Tech Mono', monospace" }}>
+          {fileName && <div style={{ fontSize: 11, color: "rgba(243,233,220,0.4)", fontFamily: "'Manrope', monospace", marginBottom: 3 }}>{fileName}</div>}
+          <span style={{ fontSize: 9, padding: "3px 9px", background: `${PURPLE}15`, border: `1px solid ${PURPLE}40`, borderRadius: 20, color: PURPLE, fontFamily: "'Manrope', monospace" }}>
             {analysis.category?.toUpperCase() ?? "DOCUMENTO"}
           </span>
         </div>
         <div style={{ display: "flex", gap: 8 }}>
           <button onClick={handleExport}
-            style={{ padding: "6px 12px", fontSize: 9, background: `${CYAN}10`, border: `1px solid ${CYAN}30`, color: CYAN, borderRadius: 6, cursor: "pointer", fontFamily: "'Share Tech Mono', monospace" }}>
+            style={{ padding: "6px 12px", fontSize: 9, background: `${CYAN}10`, border: `1px solid ${CYAN}30`, color: CYAN, borderRadius: 6, cursor: "pointer", fontFamily: "'Manrope', monospace" }}>
             ↓ EXPORTAR .MD
           </button>
           {onClose && (
             <button onClick={onClose}
-              style={{ padding: "6px 10px", fontSize: 9, background: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.08)", color: "rgba(255,255,255,0.3)", borderRadius: 6, cursor: "pointer" }}>
+              style={{ padding: "6px 10px", fontSize: 9, background: "rgba(243,233,220,0.03)", border: "1px solid rgba(243,233,220,0.08)", color: "rgba(243,233,220,0.3)", borderRadius: 6, cursor: "pointer" }}>
               ×
             </button>
           )}
@@ -85,20 +85,20 @@ function AnalysisResult({ analysis, fileName, onClose }: {
       {/* Summary */}
       <section style={{ padding: 16, background: `${PURPLE}06`, border: `1px solid ${PURPLE}20`, borderLeft: `3px solid ${PURPLE}`, borderRadius: 10 }}>
         <div className="hud-label" style={{ fontSize: 8, color: PURPLE, marginBottom: 8 }}>◎ RESUMO EXECUTIVO</div>
-        <p style={{ fontSize: 13, color: "rgba(255,255,255,0.82)", lineHeight: 1.7, margin: 0 }}>{analysis.summary}</p>
+        <p style={{ fontSize: 13, color: "rgba(243,233,220,0.82)", lineHeight: 1.7, margin: 0 }}>{analysis.summary}</p>
       </section>
 
       {/* Risks */}
       {analysis.risks.length > 0 && (
-        <section style={{ padding: 16, background: "rgba(255,255,255,0.02)", border: "1px solid rgba(255,255,255,0.06)", borderRadius: 10 }}>
-          <div className="hud-label" style={{ fontSize: 8, color: "rgba(255,255,255,0.4)", marginBottom: 10 }}>⚠ RISCOS</div>
+        <section style={{ padding: 16, background: "rgba(243,233,220,0.02)", border: "1px solid rgba(243,233,220,0.06)", borderRadius: 10 }}>
+          <div className="hud-label" style={{ fontSize: 8, color: "rgba(243,233,220,0.4)", marginBottom: 10 }}>⚠ RISCOS</div>
           <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
             {analysis.risks.map((r, i) => {
               const c = LEVEL_COLOR[r.level ?? "medio"] ?? GOLD;
               return (
                 <div key={i} style={{ display: "flex", gap: 10, alignItems: "flex-start", padding: "8px 12px", background: `${c}06`, borderLeft: `3px solid ${c}`, borderRadius: 6 }}>
-                  <span style={{ fontSize: 8, color: c, fontFamily: "'Share Tech Mono', monospace", marginTop: 3, flexShrink: 0 }}>{(r.level ?? "medio").toUpperCase()}</span>
-                  <span style={{ fontSize: 12, color: "rgba(255,255,255,0.75)", lineHeight: 1.6 }}>{r.detail}</span>
+                  <span style={{ fontSize: 8, color: c, fontFamily: "'Manrope', monospace", marginTop: 3, flexShrink: 0 }}>{(r.level ?? "medio").toUpperCase()}</span>
+                  <span style={{ fontSize: 12, color: "rgba(243,233,220,0.75)", lineHeight: 1.6 }}>{r.detail}</span>
                 </div>
               );
             })}
@@ -114,7 +114,7 @@ function AnalysisResult({ analysis, fileName, onClose }: {
             {analysis.actions.map((a, i) => (
               <div key={i} style={{ display: "flex", gap: 8, marginBottom: 6 }}>
                 <span style={{ color: GREEN, fontSize: 10, flexShrink: 0 }}>→</span>
-                <span style={{ fontSize: 11, color: "rgba(255,255,255,0.72)", lineHeight: 1.5 }}>{a.title}</span>
+                <span style={{ fontSize: 11, color: "rgba(243,233,220,0.72)", lineHeight: 1.5 }}>{a.title}</span>
               </div>
             ))}
           </section>
@@ -125,7 +125,7 @@ function AnalysisResult({ analysis, fileName, onClose }: {
             {analysis.questions.map((q, i) => (
               <div key={i} style={{ display: "flex", gap: 8, marginBottom: 6 }}>
                 <span style={{ color: CYAN, fontSize: 10, flexShrink: 0 }}>?</span>
-                <span style={{ fontSize: 11, color: "rgba(255,255,255,0.72)", lineHeight: 1.5 }}>{q}</span>
+                <span style={{ fontSize: 11, color: "rgba(243,233,220,0.72)", lineHeight: 1.5 }}>{q}</span>
               </div>
             ))}
           </section>
@@ -154,20 +154,20 @@ function UploadZone({ onFile }: { onFile: (f: File) => void }): JSX.Element {
       onDrop={handleDrop}
       onClick={() => inputRef.current?.click()}
       style={{
-        border: `2px dashed ${dragging ? PURPLE : "rgba(255,255,255,0.1)"}`,
+        border: `2px dashed ${dragging ? PURPLE : "rgba(243,233,220,0.1)"}`,
         borderRadius: 14,
         padding: "48px 32px",
         textAlign: "center",
         cursor: "pointer",
-        background: dragging ? `${PURPLE}06` : "rgba(255,255,255,0.015)",
+        background: dragging ? `${PURPLE}06` : "rgba(243,233,220,0.015)",
         transition: "all 0.2s",
       }}>
       <input ref={inputRef} type="file" accept=".pdf,.txt" style={{ display: "none" }} onChange={e => { const f = e.target.files?.[0]; if (f) onFile(f); }} />
-      <div style={{ fontSize: 32, marginBottom: 12, color: dragging ? PURPLE : "rgba(255,255,255,0.2)" }}>◧</div>
-      <div style={{ fontSize: 14, color: dragging ? PURPLE : "rgba(255,255,255,0.55)", fontFamily: "'Rajdhani', sans-serif", marginBottom: 6 }}>
+      <div style={{ fontSize: 32, marginBottom: 12, color: dragging ? PURPLE : "rgba(243,233,220,0.2)" }}>◧</div>
+      <div style={{ fontSize: 14, color: dragging ? PURPLE : "rgba(243,233,220,0.55)", fontFamily: "'Manrope', sans-serif", marginBottom: 6 }}>
         {dragging ? "Solte o arquivo aqui" : "Arraste um PDF ou TXT"}
       </div>
-      <div style={{ fontSize: 10, color: "rgba(255,255,255,0.25)", fontFamily: "'Share Tech Mono', monospace" }}>
+      <div style={{ fontSize: 10, color: "rgba(243,233,220,0.25)", fontFamily: "'Manrope', monospace" }}>
         OU CLIQUE PARA SELECIONAR · ATÉ 20MB
       </div>
     </div>
@@ -213,7 +213,7 @@ export function DocsPage(): JSX.Element {
         <div style={{ display: "flex", gap: 3, marginBottom: 18, borderBottom: `1px solid ${PURPLE}15`, paddingBottom: 2, flexWrap: "wrap" }}>
           {TABS.map(t => (
             <button key={t.id} onClick={() => { setTab(t.id); setResult(null); }} className="hud-label"
-              style={{ padding: "8px 14px", fontSize: 9, background: tab === t.id ? `${PURPLE}15` : "transparent", border: "none", borderBottom: tab === t.id ? `2px solid ${PURPLE}` : "2px solid transparent", color: tab === t.id ? PURPLE : "rgba(255,255,255,0.35)", cursor: "pointer" }}>
+              style={{ padding: "8px 14px", fontSize: 9, background: tab === t.id ? `${PURPLE}15` : "transparent", border: "none", borderBottom: tab === t.id ? `2px solid ${PURPLE}` : "2px solid transparent", color: tab === t.id ? PURPLE : "rgba(243,233,220,0.35)", cursor: "pointer" }}>
               {t.label}
             </button>
           ))}
@@ -226,14 +226,14 @@ export function DocsPage(): JSX.Element {
               <UploadZone onFile={handleFile} />
             )}
             {uploadPdf.isPending && (
-              <div style={{ padding: "40px", textAlign: "center", fontSize: 13, color: PURPLE, fontFamily: "'Share Tech Mono', monospace" }}>
+              <div style={{ padding: "40px", textAlign: "center", fontSize: 13, color: PURPLE, fontFamily: "'Manrope', monospace" }}>
                 <div style={{ fontSize: 24, marginBottom: 12 }}>◌</div>
                 EXTRAINDO TEXTO E ANALISANDO...
               </div>
             )}
             {result && <AnalysisResult analysis={result.analysis} fileName={result.fileName} onClose={() => { setResult(null); }} />}
             {uploadPdf.isError && (
-              <div style={{ padding: 14, background: `${RED}08`, border: `1px solid ${RED}30`, borderRadius: 8, color: RED, fontSize: 12, fontFamily: "'Share Tech Mono', monospace" }}>
+              <div style={{ padding: 14, background: `${RED}08`, border: `1px solid ${RED}30`, borderRadius: 8, color: RED, fontSize: 12, fontFamily: "'Manrope', monospace" }}>
                 ✕ {uploadPdf.error?.message ?? "Erro ao processar arquivo"}
               </div>
             )}
@@ -244,24 +244,24 @@ export function DocsPage(): JSX.Element {
         {tab === "paste" && (
           <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
             <div>
-              <div className="hud-label" style={{ fontSize: 8, color: "rgba(255,255,255,0.3)", marginBottom: 6 }}>TEXTO DO DOCUMENTO</div>
+              <div className="hud-label" style={{ fontSize: 8, color: "rgba(243,233,220,0.3)", marginBottom: 6 }}>TEXTO DO DOCUMENTO</div>
               <textarea
                 value={text} onChange={e => setText(e.target.value)}
                 placeholder="Cole aqui o texto do contrato, relatório, email, proposta..."
                 rows={10}
-                style={{ width: "100%", padding: "12px 14px", background: "rgba(255,255,255,0.02)", border: `1px solid ${PURPLE}20`, borderRadius: 8, color: "rgba(255,255,255,0.8)", fontSize: 12, fontFamily: "'Share Tech Mono', monospace", outline: "none", resize: "vertical", boxSizing: "border-box", lineHeight: 1.6 }}
+                style={{ width: "100%", padding: "12px 14px", background: "rgba(243,233,220,0.02)", border: `1px solid ${PURPLE}20`, borderRadius: 8, color: "rgba(243,233,220,0.8)", fontSize: 12, fontFamily: "'Manrope', monospace", outline: "none", resize: "vertical", boxSizing: "border-box", lineHeight: 1.6 }}
               />
-              <div style={{ fontSize: 9, color: "rgba(255,255,255,0.2)", fontFamily: "'Share Tech Mono', monospace", marginTop: 4 }}>{text.length} / 60.000 chars</div>
+              <div style={{ fontSize: 9, color: "rgba(243,233,220,0.2)", fontFamily: "'Manrope', monospace", marginTop: 4 }}>{text.length} / 60.000 chars</div>
             </div>
             <div>
-              <div className="hud-label" style={{ fontSize: 8, color: "rgba(255,255,255,0.3)", marginBottom: 6 }}>INSTRUÇÃO EXTRA (OPCIONAL)</div>
+              <div className="hud-label" style={{ fontSize: 8, color: "rgba(243,233,220,0.3)", marginBottom: 6 }}>INSTRUÇÃO EXTRA (OPCIONAL)</div>
               <input value={hint} onChange={e => setHint(e.target.value)} placeholder="Ex: foque nos prazos e penalidades..." className="orion-input" />
             </div>
             <motion.button
               whileHover={{ scale: 1.01 }} onClick={() => analyzeDoc.mutate({ text, hint: hint || undefined }, { onSuccess: a => setResult({ analysis: a }) })}
               disabled={text.length < 50 || isLoading}
-              style={{ padding: "11px 24px", fontSize: 11, background: `${PURPLE}15`, border: `1px solid ${PURPLE}`, color: PURPLE, borderRadius: 7, cursor: text.length >= 50 ? "pointer" : "not-allowed", opacity: text.length >= 50 ? 1 : 0.4, fontFamily: "'Share Tech Mono', monospace", boxShadow: `0 0 12px ${PURPLE}18` }}>
-              {isLoading ? "◌ ANALISANDO..." : "◎ ANALISAR COM ORION"}
+              style={{ padding: "11px 24px", fontSize: 11, background: `${PURPLE}15`, border: `1px solid ${PURPLE}`, color: PURPLE, borderRadius: 7, cursor: text.length >= 50 ? "pointer" : "not-allowed", opacity: text.length >= 50 ? 1 : 0.4, fontFamily: "'Manrope', monospace", boxShadow: `0 0 12px ${PURPLE}18` }}>
+              {isLoading ? "◌ ANALISANDO..." : "◎ ANALISAR COM NEXUS"}
             </motion.button>
             {result && <AnalysisResult analysis={result.analysis} onClose={() => setResult(null)} />}
           </div>
@@ -274,24 +274,24 @@ export function DocsPage(): JSX.Element {
               <input value={driveQ} onChange={e => setDriveQ(e.target.value)} placeholder="Buscar arquivos no Drive..." className="orion-input" style={{ flex: 1 }} />
             </div>
             {recentDrive.isLoading && (
-              <div style={{ textAlign: "center", padding: 20, color: PURPLE, fontFamily: "'Share Tech Mono', monospace", fontSize: 11 }}>◌ CARREGANDO DRIVE...</div>
+              <div style={{ textAlign: "center", padding: 20, color: PURPLE, fontFamily: "'Manrope', monospace", fontSize: 11 }}>◌ CARREGANDO DRIVE...</div>
             )}
             {recentDrive.isError && (
-              <div style={{ padding: 12, background: `${RED}08`, border: `1px solid ${RED}30`, borderRadius: 8, color: RED, fontSize: 11, fontFamily: "'Share Tech Mono', monospace" }}>
+              <div style={{ padding: 12, background: `${RED}08`, border: `1px solid ${RED}30`, borderRadius: 8, color: RED, fontSize: 11, fontFamily: "'Manrope', monospace" }}>
                 Drive não conectado. Conecte em Integrações.
               </div>
             )}
             <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
               {(recentDrive.data ?? []).map(f => (
-                <div key={f.id} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "12px 16px", background: "rgba(255,255,255,0.02)", border: "1px solid rgba(255,255,255,0.06)", borderRadius: 8 }}>
+                <div key={f.id} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "12px 16px", background: "rgba(243,233,220,0.02)", border: "1px solid rgba(243,233,220,0.06)", borderRadius: 8 }}>
                   <div>
-                    <div style={{ fontSize: 13, color: "rgba(255,255,255,0.8)" }}>{f.name}</div>
-                    <div style={{ fontSize: 10, color: "rgba(255,255,255,0.3)", fontFamily: "'Share Tech Mono', monospace" }}>{f.mimeType}</div>
+                    <div style={{ fontSize: 13, color: "rgba(243,233,220,0.8)" }}>{f.name}</div>
+                    <div style={{ fontSize: 10, color: "rgba(243,233,220,0.3)", fontFamily: "'Manrope', monospace" }}>{f.mimeType}</div>
                   </div>
                   <button
                     onClick={() => analyzeDrive.mutate(f.id, { onSuccess: a => setResult({ analysis: a, fileName: f.name }) })}
                     disabled={analyzeDrive.isPending}
-                    style={{ padding: "6px 14px", fontSize: 9, background: `${PURPLE}10`, border: `1px solid ${PURPLE}40`, color: PURPLE, borderRadius: 5, cursor: "pointer", fontFamily: "'Share Tech Mono', monospace" }}>
+                    style={{ padding: "6px 14px", fontSize: 9, background: `${PURPLE}10`, border: `1px solid ${PURPLE}40`, color: PURPLE, borderRadius: 5, cursor: "pointer", fontFamily: "'Manrope', monospace" }}>
                     ANALISAR
                   </button>
                 </div>
@@ -305,21 +305,21 @@ export function DocsPage(): JSX.Element {
         {tab === "history" && (
           <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
             {history.isLoading && (
-              <div style={{ textAlign: "center", padding: 24, color: PURPLE, fontFamily: "'Share Tech Mono', monospace", fontSize: 11 }}>◌ CARREGANDO...</div>
+              <div style={{ textAlign: "center", padding: 24, color: PURPLE, fontFamily: "'Manrope', monospace", fontSize: 11 }}>◌ CARREGANDO...</div>
             )}
             {(history.data ?? []).length === 0 && !history.isLoading && (
-              <div style={{ padding: 40, textAlign: "center", border: `1px dashed ${PURPLE}20`, borderRadius: 10, color: "rgba(255,255,255,0.2)", fontSize: 12 }}>
+              <div style={{ padding: 40, textAlign: "center", border: `1px dashed ${PURPLE}20`, borderRadius: 10, color: "rgba(243,233,220,0.2)", fontSize: 12 }}>
                 Nenhuma análise salva ainda.<br/>Faça upload de um PDF ou analise um texto.
               </div>
             )}
             {(history.data ?? []).map(entry => (
               <div key={entry.id} style={{ border: `1px solid ${PURPLE}20`, borderRadius: 10, overflow: "hidden" }}>
                 <div
-                  style={{ padding: "12px 16px", display: "flex", justifyContent: "space-between", alignItems: "center", cursor: "pointer", background: expandedId === entry.id ? `${PURPLE}08` : "rgba(255,255,255,0.02)" }}
+                  style={{ padding: "12px 16px", display: "flex", justifyContent: "space-between", alignItems: "center", cursor: "pointer", background: expandedId === entry.id ? `${PURPLE}08` : "rgba(243,233,220,0.02)" }}
                   onClick={() => setExpandedId(expandedId === entry.id ? null : entry.id)}>
                   <div>
-                    <div style={{ fontSize: 13, color: "rgba(255,255,255,0.85)", fontFamily: "'Rajdhani', sans-serif" }}>{entry.fileName}</div>
-                    <div style={{ fontSize: 9, color: "rgba(255,255,255,0.3)", fontFamily: "'Share Tech Mono', monospace", marginTop: 2 }}>
+                    <div style={{ fontSize: 13, color: "rgba(243,233,220,0.85)", fontFamily: "'Manrope', sans-serif" }}>{entry.fileName}</div>
+                    <div style={{ fontSize: 9, color: "rgba(243,233,220,0.3)", fontFamily: "'Manrope', monospace", marginTop: 2 }}>
                       {entry.analysis.category?.toUpperCase()} · {new Date(entry.createdAt).toLocaleDateString("pt-BR")} {new Date(entry.createdAt).toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" })}
                     </div>
                   </div>

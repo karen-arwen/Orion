@@ -1,4 +1,7 @@
+import type { Prisma } from "@prisma/client";
 import { prisma } from "../db/prisma.js";
+
+const json = (v: unknown): Prisma.InputJsonValue => (v ?? {}) as Prisma.InputJsonValue;
 
 /**
  * Package & Flight Tracking — rastreio real-time de encomendas e voos.
@@ -30,9 +33,9 @@ export async function trackPackage(input: PackageInput) {
       carrier: input.carrier,
       description: input.description,
       status: "pending",
-      estimatedDelivery: input.estimatedDelivery,
-      metadata: input.metadata ?? {},
-      events: [],
+      estimatedAt: input.estimatedDelivery,
+      // eventos do rastreio ficam em metadata.events
+      metadata: json({ ...(input.metadata ?? {}), events: [] }),
     },
   });
 }
@@ -53,14 +56,16 @@ export async function updatePackageStatus(
   event?: { date: Date; location: string; description: string },
 ) {
   const pkg = await prisma.packageTracking.findUniqueOrThrow({ where: { id, userId } });
-  const events = (pkg.events as Array<Record<string, unknown>>) ?? [];
-  if (event) events.push(event);
+  const meta = (pkg.metadata ?? {}) as Record<string, unknown>;
+  const events = Array.isArray(meta.events) ? [...(meta.events as unknown[])] : [];
+  if (event) events.push({ ...event, date: event.date.toISOString() });
 
   return prisma.packageTracking.update({
     where: { id },
     data: {
       status,
-      events,
+      ...(event && { lastUpdate: event.description }),
+      metadata: json({ ...meta, events }),
       ...(status === "delivered" && { deliveredAt: new Date() }),
     },
   });
@@ -91,12 +96,12 @@ export async function trackFlight(input: FlightInput) {
       userId: input.userId,
       flightNumber: input.flightNumber,
       airline: input.airline,
-      origin: input.origin,
-      destination: input.destination,
-      departureDate: input.departureDate,
-      arrivalDate: input.arrivalDate,
+      departure: input.origin,
+      arrival: input.destination,
+      departureAt: input.departureDate,
+      arrivalAt: input.arrivalDate,
       status: "scheduled",
-      metadata: input.metadata ?? {},
+      metadata: json(input.metadata),
     },
   });
 }
@@ -106,9 +111,9 @@ export async function listFlights(userId: string, upcoming = true) {
   return prisma.flightTracking.findMany({
     where: {
       userId,
-      ...(upcoming && { departureDate: { gte: new Date() } }),
+      ...(upcoming && { departureAt: { gte: new Date() } }),
     },
-    orderBy: { departureDate: "asc" },
+    orderBy: { departureAt: "asc" },
   });
 }
 
@@ -118,7 +123,7 @@ export async function updateFlightStatus(userId: string, id: string, status: str
     where: { id, userId },
     data: {
       status,
-      ...(metadata && { metadata }),
+      ...(metadata && { metadata: json(metadata) }),
     },
   });
 }
@@ -140,26 +145,22 @@ interface PriceEntry {
   url?: string;
 }
 
-/** Registrar preço */
+/** Registrar preço (o item precisa ser da wishlist do usuário) */
 export async function recordPrice(input: PriceEntry) {
-  return prisma.priceHistory.create({
-    data: {
-      userId: input.userId,
-      itemId: input.itemId,
-      itemName: input.itemName,
-      store: input.store,
-      price: input.price,
-      currency: input.currency ?? "BRL",
-      url: input.url,
-    },
-  });
+  const item = await prisma.wishlistItem.findFirst({ where: { id: input.itemId, userId: input.userId } });
+  if (!item) throw new Error("Item da wishlist não encontrado.");
+  const [row] = await prisma.$transaction([
+    prisma.priceHistory.create({ data: { itemId: item.id, store: input.store, price: input.price } }),
+    prisma.wishlistItem.update({ where: { id: item.id }, data: { currentPrice: input.price } }),
+  ]);
+  return row;
 }
 
 /** Histórico de preços de um item */
 export async function getPriceHistory(userId: string, itemId: string, limit = 100) {
   return prisma.priceHistory.findMany({
-    where: { userId, itemId },
-    orderBy: { recordedAt: "desc" },
+    where: { itemId, item: { userId } },
+    orderBy: { createdAt: "desc" },
     take: limit,
   });
 }
@@ -167,8 +168,9 @@ export async function getPriceHistory(userId: string, itemId: string, limit = 10
 /** Listar todos os items com tracking de preço */
 export async function listTrackedPrices(userId: string) {
   const items = await prisma.priceHistory.findMany({
-    where: { userId },
-    orderBy: { recordedAt: "desc" },
+    where: { item: { userId } },
+    orderBy: { createdAt: "desc" },
+    include: { item: { select: { name: true } } },
   });
 
   // Agrupar por itemId com último preço e variação
@@ -178,13 +180,13 @@ export async function listTrackedPrices(userId: string) {
     const existing = byItem.get(entry.itemId);
     if (!existing) {
       byItem.set(entry.itemId, {
-        itemName: entry.itemName,
-        store: entry.store,
+        itemName: entry.item.name,
+        store: entry.store ?? "",
         current: Number(entry.price),
         min: Number(entry.price),
         max: Number(entry.price),
         history: [Number(entry.price)],
-        lastCheck: entry.recordedAt,
+        lastCheck: entry.createdAt,
       });
     } else {
       const p = Number(entry.price);

@@ -81,7 +81,7 @@ export function ConversationThreads({ color, onSelectConversation, activeConvers
       <div style={{
         padding: "12px 14px",
         borderBottom: `1px solid ${color}10`,
-        fontFamily: "'Share Tech Mono', monospace",
+        fontFamily: "'Manrope', monospace",
         fontSize: 10,
         color,
         letterSpacing: "0.08em",
@@ -113,9 +113,9 @@ export function ConversationThreads({ color, onSelectConversation, activeConvers
       {/* List */}
       <div style={{ flex: 1, overflowY: "auto", padding: "4px 0" }}>
         {loading ? (
-          <div style={{ padding: 14, color: "rgba(255,255,255,0.2)", fontSize: 11 }}>Carregando...</div>
+          <div style={{ padding: 14, color: "rgba(243,233,220,0.2)", fontSize: 11 }}>Carregando...</div>
         ) : filtered.length === 0 ? (
-          <div style={{ padding: 14, color: "rgba(255,255,255,0.2)", fontSize: 11 }}>Nenhuma conversa.</div>
+          <div style={{ padding: 14, color: "rgba(243,233,220,0.2)", fontSize: 11 }}>Nenhuma conversa.</div>
         ) : (
           filtered.map((conv) => {
             const isActive = conv.id === activeConversationId;
@@ -134,12 +134,12 @@ export function ConversationThreads({ color, onSelectConversation, activeConvers
                   textAlign: "left",
                   transition: "background 0.1s",
                 }}
-                onMouseEnter={(e) => { if (!isActive) e.currentTarget.style.background = "rgba(255,255,255,0.03)"; }}
+                onMouseEnter={(e) => { if (!isActive) e.currentTarget.style.background = "rgba(243,233,220,0.03)"; }}
                 onMouseLeave={(e) => { if (!isActive) e.currentTarget.style.background = "transparent"; }}
               >
                 <div style={{
                   fontSize: 12,
-                  color: isActive ? color : "rgba(255,255,255,0.6)",
+                  color: isActive ? color : "rgba(243,233,220,0.6)",
                   fontWeight: isActive ? 600 : 400,
                   overflow: "hidden",
                   textOverflow: "ellipsis",
@@ -152,8 +152,8 @@ export function ConversationThreads({ color, onSelectConversation, activeConvers
                   display: "flex",
                   gap: 8,
                   fontSize: 9,
-                  fontFamily: "'Share Tech Mono', monospace",
-                  color: "rgba(255,255,255,0.2)",
+                  fontFamily: "'Manrope', monospace",
+                  color: "rgba(243,233,220,0.2)",
                 }}>
                   <span>{timeAgo(conv.updatedAt)}</span>
                   {conv.moduleId && <span>{MODULE_LABELS[conv.moduleId] ?? conv.moduleId}</span>}
@@ -176,7 +176,7 @@ export function ConversationThreads({ color, onSelectConversation, activeConvers
             background: `${color}08`,
             color,
             fontSize: 10,
-            fontFamily: "'Share Tech Mono', monospace",
+            fontFamily: "'Manrope', monospace",
             cursor: "pointer",
           }}
         >
@@ -196,11 +196,11 @@ function FilterChip({ label, active, color, onClick }: {
       style={{
         padding: "3px 8px",
         borderRadius: 10,
-        border: `1px solid ${active ? color : "rgba(255,255,255,0.08)"}`,
+        border: `1px solid ${active ? color : "rgba(243,233,220,0.08)"}`,
         background: active ? `${color}15` : "transparent",
-        color: active ? color : "rgba(255,255,255,0.3)",
+        color: active ? color : "rgba(243,233,220,0.3)",
         fontSize: 8,
-        fontFamily: "'Share Tech Mono', monospace",
+        fontFamily: "'Manrope', monospace",
         cursor: "pointer",
         whiteSpace: "nowrap",
       }}

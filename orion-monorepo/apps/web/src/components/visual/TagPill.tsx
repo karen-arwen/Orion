@@ -20,7 +20,7 @@ interface TagPillProps {
 
 export function TagPill({
   label,
-  color = "#00D4FF",
+  color = "#D4AF6A",
   variant = "outline",
   size = "sm",
   icon,
@@ -38,7 +38,7 @@ export function TagPill({
     padding: `${padY}px ${padX}px`,
     fontSize,
     letterSpacing: "0.18em",
-    fontFamily: "'Share Tech Mono', monospace",
+    fontFamily: "'Manrope', monospace",
     textTransform: "uppercase",
     borderRadius: 3,
     border: `1px solid ${color}${active ? "AA" : "55"}`,

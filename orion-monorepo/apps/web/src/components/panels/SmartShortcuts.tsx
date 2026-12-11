@@ -24,52 +24,52 @@ interface SmartShortcutsProps {
 
 const TIME_SHORTCUTS: Record<string, Shortcut[]> = {
   morning: [
-    { id: "brief", label: "Morning Brief", icon: "☀", prompt: "Gere meu briefing do dia com agenda, tarefas e prioridades.", color: "#F59E0B" },
-    { id: "plan", label: "Planejar dia", icon: "▶", prompt: "Monte meu plano de acao para hoje baseado em energia, tarefas e agenda.", color: "#00D4FF" },
+    { id: "brief", label: "Morning Brief", icon: "☀", prompt: "Gere meu briefing do dia com agenda, tarefas e prioridades.", color: "#E0A458" },
+    { id: "plan", label: "Planejar dia", icon: "▶", prompt: "Monte meu plano de acao para hoje baseado em energia, tarefas e agenda.", color: "#D4AF6A" },
   ],
   afternoon: [
-    { id: "check", label: "Check do dia", icon: "◈", prompt: "Como estou indo hoje? Analise progresso, foco e habitos.", color: "#00D4FF" },
-    { id: "focus", label: "Iniciar foco", icon: "⚡", prompt: "Sugira uma sessao de foco de 25min baseada na minha tarefa mais prioritaria.", color: "#818CF8" },
+    { id: "check", label: "Check do dia", icon: "◈", prompt: "Como estou indo hoje? Analise progresso, foco e habitos.", color: "#D4AF6A" },
+    { id: "focus", label: "Iniciar foco", icon: "⚡", prompt: "Sugira uma sessao de foco de 25min baseada na minha tarefa mais prioritaria.", color: "#C4A484" },
   ],
   night: [
-    { id: "review", label: "Resumo do dia", icon: "◉", prompt: "Faca um resumo do meu dia e prepare o amanha.", color: "#7C3AED" },
-    { id: "sleep", label: "Registrar sono", icon: "☾", prompt: "Vou dormir agora. Registre meu sono e sugira melhorias.", color: "#6366F1" },
+    { id: "review", label: "Resumo do dia", icon: "◉", prompt: "Faca um resumo do meu dia e prepare o amanha.", color: "#A8636E" },
+    { id: "sleep", label: "Registrar sono", icon: "☾", prompt: "Vou dormir agora. Registre meu sono e sugira melhorias.", color: "#9C7B5B" },
   ],
 };
 
 const MODULE_SHORTCUTS: Record<string, Shortcut[]> = {
   finance: [
-    { id: "categorize", label: "Categorizar gastos", icon: "$", prompt: "Categorize minhas transacoes recentes sem categoria.", color: "#10B981" },
-    { id: "budget", label: "Status orcamento", icon: "◎", prompt: "Como esta meu orcamento este mes? Estou dentro dos limites?", color: "#F59E0B" },
-    { id: "subs", label: "Revisar assinaturas", icon: "↻", prompt: "Analise minhas assinaturas ativas. Tem alguma que nao estou usando?", color: "#EF4444" },
+    { id: "categorize", label: "Categorizar gastos", icon: "$", prompt: "Categorize minhas transacoes recentes sem categoria.", color: "#96B280" },
+    { id: "budget", label: "Status orcamento", icon: "◎", prompt: "Como esta meu orcamento este mes? Estou dentro dos limites?", color: "#E0A458" },
+    { id: "subs", label: "Revisar assinaturas", icon: "↻", prompt: "Analise minhas assinaturas ativas. Tem alguma que nao estou usando?", color: "#C8685C" },
   ],
   habits: [
-    { id: "streak", label: "Meus streaks", icon: "🔥", prompt: "Como estao meus streaks de habitos? Algum precisa de atencao?", color: "#F59E0B" },
-    { id: "adjust", label: "Ajustar metas", icon: "⚙", prompt: "Analise meus habitos e sugira ajustes de frequencia baseado no meu padrao real.", color: "#7C3AED" },
+    { id: "streak", label: "Meus streaks", icon: "🔥", prompt: "Como estao meus streaks de habitos? Algum precisa de atencao?", color: "#E0A458" },
+    { id: "adjust", label: "Ajustar metas", icon: "⚙", prompt: "Analise meus habitos e sugira ajustes de frequencia baseado no meu padrao real.", color: "#A8636E" },
   ],
   sleep: [
-    { id: "log", label: "Registrar sono", icon: "☾", prompt: "Registre meu sono de ontem e me diga como estou dormindo.", color: "#6366F1" },
-    { id: "tips", label: "Dicas de sono", icon: "✦", prompt: "Baseado nos meus dados de sono, me de 3 dicas praticas e personalizadas.", color: "#818CF8" },
+    { id: "log", label: "Registrar sono", icon: "☾", prompt: "Registre meu sono de ontem e me diga como estou dormindo.", color: "#9C7B5B" },
+    { id: "tips", label: "Dicas de sono", icon: "✦", prompt: "Baseado nos meus dados de sono, me de 3 dicas praticas e personalizadas.", color: "#C4A484" },
   ],
   social: [
-    { id: "nudges", label: "Quem falar", icon: "◇", prompt: "Quais contatos importantes eu nao falo ha muito tempo? Sugira mensagens.", color: "#7C3AED" },
-    { id: "birthdays", label: "Aniversarios", icon: "★", prompt: "Tem algum aniversario proximo nos meus contatos?", color: "#F59E0B" },
+    { id: "nudges", label: "Quem falar", icon: "◇", prompt: "Quais contatos importantes eu nao falo ha muito tempo? Sugira mensagens.", color: "#A8636E" },
+    { id: "birthdays", label: "Aniversarios", icon: "★", prompt: "Tem algum aniversario proximo nos meus contatos?", color: "#E0A458" },
   ],
   life: [
-    { id: "next", label: "Proxima acao", icon: "▸", prompt: "Qual a proxima acao mais inteligente baseada na minha energia e prioridades?", color: "#00D4FF" },
-    { id: "overdue", label: "Atrasadas", icon: "!", prompt: "Quais tarefas estao atrasadas? Me ajude a priorizar.", color: "#EF4444" },
+    { id: "next", label: "Proxima acao", icon: "▸", prompt: "Qual a proxima acao mais inteligente baseada na minha energia e prioridades?", color: "#D4AF6A" },
+    { id: "overdue", label: "Atrasadas", icon: "!", prompt: "Quais tarefas estao atrasadas? Me ajude a priorizar.", color: "#C8685C" },
   ],
   media: [
-    { id: "recs", label: "Recomendacoes", icon: "♦", prompt: "Me recomende algo pra assistir ou jogar baseado no meu gosto.", color: "#F59E0B" },
-    { id: "backlog", label: "Meu backlog", icon: "◻", prompt: "O que tenho pendente na minha lista de midia? Priorize por nota.", color: "#818CF8" },
+    { id: "recs", label: "Recomendacoes", icon: "♦", prompt: "Me recomende algo pra assistir ou jogar baseado no meu gosto.", color: "#E0A458" },
+    { id: "backlog", label: "Meu backlog", icon: "◻", prompt: "O que tenho pendente na minha lista de midia? Priorize por nota.", color: "#C4A484" },
   ],
   focus: [
-    { id: "start25", label: "Pomodoro 25min", icon: "⏱", prompt: "Inicie uma sessao de foco de 25 minutos na minha tarefa mais prioritaria.", color: "#10B981" },
-    { id: "deep90", label: "Deep Work 90min", icon: "◈", prompt: "Configure uma sessao de deep work de 90 minutos. Sugira o que focar.", color: "#00D4FF" },
+    { id: "start25", label: "Pomodoro 25min", icon: "⏱", prompt: "Inicie uma sessao de foco de 25 minutos na minha tarefa mais prioritaria.", color: "#96B280" },
+    { id: "deep90", label: "Deep Work 90min", icon: "◈", prompt: "Configure uma sessao de deep work de 90 minutos. Sugira o que focar.", color: "#D4AF6A" },
   ],
   dev: [
-    { id: "scan", label: "Scan workspace", icon: "⊡", prompt: "Escaneie meu workspace e me de um resumo do estado atual do codigo.", color: "#00D4FF" },
-    { id: "debug", label: "Auto debug", icon: "⚠", prompt: "Rode um diagnostico no ultimo build/typecheck e sugira fixes.", color: "#EF4444" },
+    { id: "scan", label: "Scan workspace", icon: "⊡", prompt: "Escaneie meu workspace e me de um resumo do estado atual do codigo.", color: "#D4AF6A" },
+    { id: "debug", label: "Auto debug", icon: "⚠", prompt: "Rode um diagnostico no ultimo build/typecheck e sugira fixes.", color: "#C8685C" },
   ],
 };
 
@@ -122,7 +122,7 @@ export function SmartShortcuts({ activeModule, onSend, color }: SmartShortcutsPr
             background: `${s.color}08`,
             color: s.color,
             fontSize: 11,
-            fontFamily: "'Share Tech Mono', monospace",
+            fontFamily: "'Manrope', monospace",
             cursor: "pointer",
             whiteSpace: "nowrap",
             transition: "all 0.15s ease",

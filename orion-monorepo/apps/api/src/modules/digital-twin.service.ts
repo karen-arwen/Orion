@@ -1,3 +1,4 @@
+import type { Prisma } from "@prisma/client";
 import { prisma } from "../db/prisma.js";
 
 /**
@@ -60,27 +61,27 @@ export async function updateTwinProfile(userId: string, data: Partial<Record<str
       values: (data.values as string[]) ?? [],
       limitations: (data.limitations as string[]) ?? [],
       strengths: (data.strengths as string[]) ?? [],
-      ...(data.peakHours && { peakHours: data.peakHours }),
-      ...(data.lowHours && { lowHours: data.lowHours }),
-      ...(data.procrastinationMap && { procrastinationMap: data.procrastinationMap }),
-      ...(data.spendingPatterns && { spendingPatterns: data.spendingPatterns }),
-      ...(data.sleepPatterns && { sleepPatterns: data.sleepPatterns }),
-      ...(data.studyPatterns && { studyPatterns: data.studyPatterns }),
-      ...(data.emotionalPatterns && { emotionalPatterns: data.emotionalPatterns }),
-      ...(data.communicationStyle && { communicationStyle: data.communicationStyle }),
+      ...(data.peakHours ? { peakHours: data.peakHours as Prisma.InputJsonValue } : {}),
+      ...(data.lowHours ? { lowHours: data.lowHours as Prisma.InputJsonValue } : {}),
+      ...(data.procrastinationMap ? { procrastinationMap: data.procrastinationMap as Prisma.InputJsonValue } : {}),
+      ...(data.spendingPatterns ? { spendingPatterns: data.spendingPatterns as Prisma.InputJsonValue } : {}),
+      ...(data.sleepPatterns ? { sleepPatterns: data.sleepPatterns as Prisma.InputJsonValue } : {}),
+      ...(data.studyPatterns ? { studyPatterns: data.studyPatterns as Prisma.InputJsonValue } : {}),
+      ...(data.emotionalPatterns ? { emotionalPatterns: data.emotionalPatterns as Prisma.InputJsonValue } : {}),
+      ...(data.communicationStyle ? { communicationStyle: data.communicationStyle as Prisma.InputJsonValue } : {}),
     },
     update: {
-      ...(data.values && { values: data.values as string[] }),
-      ...(data.limitations && { limitations: data.limitations as string[] }),
-      ...(data.strengths && { strengths: data.strengths as string[] }),
-      ...(data.peakHours && { peakHours: data.peakHours }),
-      ...(data.lowHours && { lowHours: data.lowHours }),
-      ...(data.procrastinationMap && { procrastinationMap: data.procrastinationMap }),
-      ...(data.spendingPatterns && { spendingPatterns: data.spendingPatterns }),
-      ...(data.sleepPatterns && { sleepPatterns: data.sleepPatterns }),
-      ...(data.studyPatterns && { studyPatterns: data.studyPatterns }),
-      ...(data.emotionalPatterns && { emotionalPatterns: data.emotionalPatterns }),
-      ...(data.communicationStyle && { communicationStyle: data.communicationStyle }),
+      ...(data.values ? { values: data.values as string[] } : {}),
+      ...(data.limitations ? { limitations: data.limitations as string[] } : {}),
+      ...(data.strengths ? { strengths: data.strengths as string[] } : {}),
+      ...(data.peakHours ? { peakHours: data.peakHours as Prisma.InputJsonValue } : {}),
+      ...(data.lowHours ? { lowHours: data.lowHours as Prisma.InputJsonValue } : {}),
+      ...(data.procrastinationMap ? { procrastinationMap: data.procrastinationMap as Prisma.InputJsonValue } : {}),
+      ...(data.spendingPatterns ? { spendingPatterns: data.spendingPatterns as Prisma.InputJsonValue } : {}),
+      ...(data.sleepPatterns ? { sleepPatterns: data.sleepPatterns as Prisma.InputJsonValue } : {}),
+      ...(data.studyPatterns ? { studyPatterns: data.studyPatterns as Prisma.InputJsonValue } : {}),
+      ...(data.emotionalPatterns ? { emotionalPatterns: data.emotionalPatterns as Prisma.InputJsonValue } : {}),
+      ...(data.communicationStyle ? { communicationStyle: data.communicationStyle as Prisma.InputJsonValue } : {}),
     },
   });
 }
@@ -95,7 +96,7 @@ export async function analyzeTwinPatterns(userId: string) {
     where: { userId },
     orderBy: { startedAt: "desc" },
     take: 100,
-    select: { startedAt: true, duration: true, mode: true },
+    select: { startedAt: true, duration: true, actualMinutes: true },
   });
 
   const hourCounts: Record<number, { total: number; productive: number }> = {};
@@ -103,7 +104,7 @@ export async function analyzeTwinPatterns(userId: string) {
     const hour = new Date(s.startedAt).getHours();
     if (!hourCounts[hour]) hourCounts[hour] = { total: 0, productive: 0 };
     hourCounts[hour].total++;
-    if (s.duration > 25) hourCounts[hour].productive++;
+    if ((s.actualMinutes ?? s.duration) > 25) hourCounts[hour].productive++;
   }
 
   const peakHours = Object.entries(hourCounts)
@@ -119,25 +120,27 @@ export async function analyzeTwinPatterns(userId: string) {
   // Analisar sono
   const sleepLogs = await prisma.sleepLog.findMany({
     where: { userId },
-    orderBy: { date: "desc" },
+    orderBy: { bedTime: "desc" },
     take: 30,
-    select: { bedtime: true, wakeTime: true, duration: true },
+    select: { bedTime: true, wakeTime: true },
   });
 
   let sleepPatterns: TwinProfile["sleepPatterns"] = null;
   if (sleepLogs.length >= 7) {
-    const avgDuration = sleepLogs.reduce((s, l) => s + (l.duration ?? 0), 0) / sleepLogs.length;
+    const hours = (l: { bedTime: Date; wakeTime: Date }) => (l.wakeTime.getTime() - l.bedTime.getTime()) / 3_600_000;
+    const avgDuration = sleepLogs.reduce((s, l) => s + Math.max(0, hours(l)), 0) / sleepLogs.length;
+    const hhmm = (d: Date) => `${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`;
     sleepPatterns = {
-      avgBed: sleepLogs[0]?.bedtime ?? "23:00",
-      avgWake: sleepLogs[0]?.wakeTime ?? "07:00",
+      avgBed: sleepLogs[0] ? hhmm(sleepLogs[0].bedTime) : "23:00",
+      avgWake: sleepLogs[0] ? hhmm(sleepLogs[0].wakeTime) : "07:00",
       avgDuration: Math.round(avgDuration * 10) / 10,
     };
   }
 
   // Analisar gastos
   const transactions = await prisma.financeTransaction.findMany({
-    where: { userId, type: "EXPENSE" },
-    orderBy: { date: "desc" },
+    where: { userId, type: "expense" },
+    orderBy: { occurredAt: "desc" },
     take: 200,
     select: { category: true, amount: true },
   });
@@ -151,15 +154,15 @@ export async function analyzeTwinPatterns(userId: string) {
   // Analisar hábitos para strengths/limitations
   const habits = await prisma.habit.findMany({
     where: { userId },
-    select: { name: true, currentStreak: true, bestStreak: true },
+    select: { name: true, streak: true, bestStreak: true },
   });
 
   const strengths = habits
-    .filter((h) => (h.currentStreak ?? 0) >= 7)
+    .filter((h) => h.streak >= 7)
     .map((h) => h.name);
 
   const limitations = habits
-    .filter((h) => (h.bestStreak ?? 0) > 7 && (h.currentStreak ?? 0) < 3)
+    .filter((h) => h.bestStreak > 7 && h.streak < 3)
     .map((h) => `Dificuldade com: ${h.name}`);
 
   // Salvar tudo
