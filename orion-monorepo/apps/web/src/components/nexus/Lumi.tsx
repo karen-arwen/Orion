@@ -29,20 +29,30 @@ interface LumiProps {
   mood?: LumiMood;
   /** mostra os olhinhos (deixa ela mais "companheira") */
   face?: boolean;
+  /** aura da temporada (ambar, rubi, jade, eclipse) */
+  aura?: string | null;
+  /** chamado quando alguém toca nela (n = quantos toques seguidos) */
+  onPoke?: (n: number) => void;
   className?: string;
   style?: CSSProperties;
 }
 
 const c = (v: string, a = 1): string => `rgb(var(${v}) / ${a})`;
 
-export function Lumi({ rank = "E", size = 140, mood: moodProp = "idle", face = true, className, style }: LumiProps): JSX.Element {
+/** Cor da aura por recompensa de temporada (triplets RGB). */
+const AURAS: Record<string, string> = { ambar: "255 168 64", rubi: "214 70 92", jade: "92 196 150", eclipse: "150 112 255" };
+
+export function Lumi({ rank = "E", size = 140, mood: moodProp = "idle", face = true, aura, onPoke, className, style }: LumiProps): JSX.Element {
   const uid = useId().replace(/:/g, "");
   // Toque na Lumi: ela pula e solta faíscas por um instante.
   const [poked, setPoked] = useState(0);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   useEffect(() => () => { if (timer.current) clearTimeout(timer.current); }, []);
   const poke = (): void => {
-    setPoked((n) => n + 1);
+    setPoked((n) => {
+      onPoke?.(n + 1);
+      return n + 1;
+    });
     navigator.vibrate?.(10);
     if (timer.current) clearTimeout(timer.current);
     timer.current = setTimeout(() => setPoked(0), 1300);
@@ -52,6 +62,8 @@ export function Lumi({ rank = "E", size = 140, mood: moodProp = "idle", face = t
   const V = 200; // viewBox
   const C = V / 2;
   const R = 26; // raio do orbe
+  const auraRgb = aura ? AURAS[aura] : undefined;
+  const haloColor = (a: number): string => (auraRgb ? `rgb(${auraRgb} / ${a})` : c("--nx-gold", a));
 
   return (
     <motion.div
@@ -74,10 +86,14 @@ export function Lumi({ rank = "E", size = 140, mood: moodProp = "idle", face = t
             <stop offset="100%" style={{ stopColor: c("--nx-gold-lo") }} />
           </radialGradient>
           <radialGradient id={`halo-${uid}`} cx="50%" cy="50%" r="50%">
-            <stop offset="0%" style={{ stopColor: c("--nx-gold", 0.55) }} />
-            <stop offset="45%" style={{ stopColor: c("--nx-gold", 0.16) }} />
-            <stop offset="100%" style={{ stopColor: c("--nx-gold", 0) }} />
+            <stop offset="0%" style={{ stopColor: haloColor(0.55) }} />
+            <stop offset="45%" style={{ stopColor: haloColor(0.16) }} />
+            <stop offset="100%" style={{ stopColor: haloColor(0) }} />
           </radialGradient>
+          <linearGradient id={`wing-${uid}`} x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" style={{ stopColor: c("--nx-gold-hi", 0) }} />
+            <stop offset="100%" style={{ stopColor: c("--nx-gold-hi", 0.55) }} />
+          </linearGradient>
           <filter id={`soft-${uid}`} x="-50%" y="-50%" width="200%" height="200%">
             <feGaussianBlur stdDeviation="1.2" />
           </filter>
@@ -89,6 +105,32 @@ export function Lumi({ rank = "E", size = 140, mood: moodProp = "idle", face = t
           fill={`url(#halo-${uid})`}
           style={{ transformOrigin: "50% 50%", transformBox: "view-box", animation: "nx-breathe 4.8s ease-in-out infinite" }}
         />
+
+        {/* S+: asas de luz atrás de tudo */}
+        {rings >= 5 && (
+          <g style={{ transformOrigin: "50% 50%", transformBox: "view-box", animation: "nx-breathe 4.8s ease-in-out infinite" }} opacity={0.85}>
+            {[-1, 1].map((side) => (
+              <g key={side} transform={`translate(${C} ${C}) scale(${side} 1)`}>
+                {[0, 1, 2].map((f) => (
+                  <path
+                    key={f}
+                    d={`M ${-R * 0.7} ${-4 + f * 6} Q ${-R * (2 + f * 0.25)} ${-R * (1.3 - f * 0.35)} ${-R * (2.7 - f * 0.3)} ${-R * (0.2 - f * 0.25)} Q ${-R * (1.8 - f * 0.1)} ${2 + f * 5} ${-R * 0.7} ${6 + f * 5} Z`}
+                    fill={`url(#wing-${uid})`}
+                    opacity={0.75 - f * 0.18}
+                  />
+                ))}
+              </g>
+            ))}
+          </g>
+        )}
+
+        {/* SS+: orbe gêmeo em órbita */}
+        {rings >= 6 && (
+          <g style={{ transformOrigin: "50% 50%", transformBox: "view-box", animation: "nx-spin 9s linear infinite" }}>
+            <circle cx={C + R * 2.35} cy={C} r={5.5} fill={`url(#core-${uid})`} />
+            <circle cx={C + R * 2.35} cy={C} r={9} fill={`url(#halo-${uid})`} />
+          </g>
+        )}
 
         {/* anéis conquistados + o próximo, fantasma */}
         <g style={{ transformOrigin: "50% 50%", transformBox: "view-box", animation: "nx-spin 140s linear infinite" }}>
@@ -121,11 +163,49 @@ export function Lumi({ rank = "E", size = 140, mood: moodProp = "idle", face = t
 
         {/* orbe */}
         <g style={{ transformOrigin: "50% 50%", transformBox: "view-box", animation: "nx-breathe 4.8s ease-in-out infinite" }}>
+          {/* C+: barbatanas laterais */}
+          {rings >= 2 && [-1, 1].map((side) => (
+            <path
+              key={side}
+              d={`M ${C + side * (R - 4)} ${C - 12} Q ${C + side * (R + 22)} ${C - 16} ${C + side * (R + 14)} ${C + 12} Q ${C + side * (R + 6)} ${C + 2} ${C + side * (R - 2)} ${C + 8} Z`}
+              fill={c("--nx-gold-hi", 0.85)}
+              stroke={c("--nx-gold-lo", 0.7)}
+              strokeWidth={0.6}
+            />
+          ))}
+          {/* D+: chama no topo, que tremula */}
+          {rings >= 1 && (
+            <path
+              d={`M ${C - 6} ${C - R + 3} Q ${C - 7} ${C - R - 8} ${C} ${C - R - 15} Q ${C + 1} ${C - R - 6} ${C + 6} ${C - R - 9} Q ${C + 7} ${C - R - 1} ${C + 5} ${C - R + 3} Z`}
+              fill={c("--nx-gold-hi", 0.95)}
+              style={{ transformOrigin: `${C}px ${C - R}px`, animation: "nx-flicker 1.6s ease-in-out infinite" }}
+            />
+          )}
           <circle cx={C} cy={C} r={R} fill={`url(#core-${uid})`} />
           {/* brilho especular */}
           <ellipse cx={C - 8} cy={C - 10} rx={8} ry={5} fill="#FFFDF5" opacity={0.55} transform={`rotate(-30 ${C - 8} ${C - 10})`} />
           {/* aro interno */}
           <circle cx={C} cy={C} r={R - 0.6} fill="none" stroke={c("--nx-gold-lo", 0.6)} strokeWidth={0.8} />
+          {/* B+: três centelhas girando rente ao orbe */}
+          {rings >= 3 && (
+            <g style={{ transformOrigin: "50% 50%", transformBox: "view-box", animation: "nx-spin 6s linear infinite" }}>
+              {[0, 120, 240].map((deg) => (
+                <circle key={deg} cx={C + Math.cos((deg * Math.PI) / 180) * (R + 7)} cy={C + Math.sin((deg * Math.PI) / 180) * (R + 7)} r={1.6} fill="#FFF8E8" filter={`url(#soft-${uid})`} />
+              ))}
+            </g>
+          )}
+          {/* A+: auréola; SSS: coroa */}
+          {rings >= 4 && (
+            <ellipse cx={C} cy={C - R - 13} rx={15} ry={3.6} fill="none" stroke={c("--nx-gold-hi", 0.9)} strokeWidth={1.4} />
+          )}
+          {rings >= 7 && (
+            <path
+              d={`M ${C - 12} ${C - R - 4} L ${C - 13} ${C - R - 16} L ${C - 6} ${C - R - 9} L ${C} ${C - R - 21} L ${C + 6} ${C - R - 9} L ${C + 13} ${C - R - 16} L ${C + 12} ${C - R - 4} Z`}
+              fill={c("--nx-gold-hi")}
+              stroke={c("--nx-gold-lo", 0.8)}
+              strokeWidth={0.6}
+            />
+          )}
           {face && (
             <g fill={c("--nx-bg", 0.72)}>
               <ellipse cx={C - 7} cy={C + 2} rx={2.2} ry={mood === "idle" ? 3.4 : 2.6} style={{ transformOrigin: `${C - 7}px ${C + 2}px`, animation: "nx-blink 5.5s infinite" }} />

@@ -1,3 +1,4 @@
+import type { StatKey } from "@orion/types";
 import { useGameStore } from "../stores/game.store.js";
 import type {
   ApiResponse,
@@ -781,6 +782,24 @@ export const api = {
     nudges: () => request<{ on: boolean }>("/m/quest/nudges"),
     setNudges: (on: boolean) => request<{ on: boolean }>("/m/quest/nudges", { method: "POST", body: JSON.stringify({ on }) }),
     weekly: () => request<import("@orion/types").WeeklyRecap>("/m/quest/weekly"),
+    claimGate: (id: string) => request<{ cleared: boolean }>(`/m/quest/gates/${encodeURIComponent(id)}/claim`, { method: "POST" }),
+    awakening: () => request<import("@orion/types").Awakening>("/m/quest/awakening"),
+    army: () => request<import("@orion/types").ShadowArmy>("/m/quest/army"),
+    renameShadow: (habitId: string, name: string) => request<{ renamed: boolean }>(`/m/quest/army/${encodeURIComponent(habitId)}`, { method: "PATCH", body: JSON.stringify({ name }) }),
+    bosses: () => request<import("@orion/types").LifeBoss[]>("/m/quest/bosses"),
+    createBoss: (input: { name: string; steps: string[]; deadline?: string | null; allyId?: string | null }) =>
+      request<import("@orion/types").LifeBoss>("/m/quest/bosses", { method: "POST", body: JSON.stringify(input) }),
+    hitBoss: (id: string, stepId: string, done: boolean) =>
+      request<import("@orion/types").LifeBoss>(`/m/quest/bosses/${encodeURIComponent(id)}/hit`, { method: "POST", body: JSON.stringify({ stepId, done }) }),
+    deleteBoss: (id: string) => request<{ deleted: boolean }>(`/m/quest/bosses/${encodeURIComponent(id)}`, { method: "DELETE" }),
+    duels: () => request<import("@orion/types").Duel[]>("/m/quest/duels"),
+    challenge: (opponentId: string, stat: StatKey | null) => request<{ sent: boolean }>("/m/quest/duels", { method: "POST", body: JSON.stringify({ opponentId, stat }) }),
+    answerDuel: (id: string, accept: boolean) => request<{ accepted: boolean }>(`/m/quest/duels/${encodeURIComponent(id)}/answer`, { method: "POST", body: JSON.stringify({ accept }) }),
+    season: () => request<import("@orion/types").Season>("/m/quest/season"),
+    pet: () => request<import("@orion/types").LumiPet>("/m/quest/pet"),
+    renamePet: (name: string) => request<import("@orion/types").LumiPet>("/m/quest/pet", { method: "POST", body: JSON.stringify({ name }) }),
+    finance: () => request<import("@orion/types").FinanceGame>("/m/quest/finance"),
+    replay: (month?: string) => request<import("@orion/types").MonthReplay>("/m/quest/replay", { params: { month } }),
   },
   push: {
     vapidKey: () => request<{ publicKey: string | null }>("/user/push/vapid-key"),

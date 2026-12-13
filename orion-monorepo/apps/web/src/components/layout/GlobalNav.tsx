@@ -13,7 +13,7 @@ import { ALL_MODULES, MODULE_CATS, MODULE_ROUTES } from "../../lib/constants.js"
    "Módulos" abre um painel com todos os módulos, com busca.
 ═══════════════════════════════════════════════════════════════════ */
 
-const HIDDEN = [/^\/$/, /^\/sign-in/, /^\/onboarding/];
+const HIDDEN = [/^\/$/, /^\/sign-in/, /^\/onboarding/, /^\/m\/foco/, /^\/w$/];
 
 interface NavItem { label: string; to: string; icon: LucideIcon; match?: RegExp }
 
@@ -30,6 +30,12 @@ const RAIL: NavItem[] = [
 /** Entradas que não estão no ALL_MODULES mas têm tela própria. */
 const EXTRAS: Array<{ id: string; icon: string; label: string; sub: string; cat: string; route: string }> = [
   { id: "quest", icon: "⚔", label: "MISSÕES", sub: "XP · Rank · Dungeon · Amigos", cat: "core", route: "/m/quest" },
+  { id: "mapa", icon: "✥", label: "MAPA DA VIDA", sub: "Regiões que ganham cor", cat: "core", route: "/m/mapa" },
+  { id: "sombras", icon: "☗", label: "EXÉRCITO", sub: "Hábitos viram sombras", cat: "core", route: "/m/sombras" },
+  { id: "chefes", icon: "☠", label: "CHEFES REAIS", sub: "Problemas em golpes · Duelos", cat: "core", route: "/m/chefes" },
+  { id: "replay", icon: "❡", label: "REPLAY DO MÊS", sub: "Capa do seu capítulo", cat: "core", route: "/m/replay" },
+  { id: "foco", icon: "◎", label: "MODO FOCO", sub: "Silêncio, trilha e XP", cat: "core", route: "/m/foco" },
+  { id: "cofre", icon: "⛁", label: "COFRE", sub: "Finanças que dão XP", cat: "core", route: "/m/cofre" },
   { id: "dashboard", icon: "◐", label: "PAINEL", sub: "Resumo inteligente do dia", cat: "core", route: "/dashboard" },
   { id: "routines", icon: "↻", label: "ROTINAS", sub: "Manhã · Noite · Sequências", cat: "core", route: "/m/routines" },
   { id: "journal", icon: "✎", label: "DIÁRIO", sub: "Reflexões · Notas do dia", cat: "wellness", route: "/m/journal" },

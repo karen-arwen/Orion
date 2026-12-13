@@ -58,6 +58,13 @@ const ListsPage = lazyNamed(() => import("./pages/modules/ListsPage.js"), "Lists
 const RoutinePage = lazyNamed(() => import("./pages/modules/RoutinePage.js"), "RoutinePage");
 const JournalPage = lazyNamed(() => import("./pages/modules/JournalPage.js"), "JournalPage");
 const ProjectsPage = lazyNamed(() => import("./pages/modules/ProjectsPage.js"), "ProjectsPage");
+const MapPage = lazyNamed(() => import("./pages/modules/MapPage.js"), "MapPage");
+const ArmyPage = lazyNamed(() => import("./pages/modules/ArmyPage.js"), "ArmyPage");
+const BossesPage = lazyNamed(() => import("./pages/modules/BossesPage.js"), "BossesPage");
+const ReplayPage = lazyNamed(() => import("./pages/modules/ReplayPage.js"), "ReplayPage");
+const FocusModePage = lazyNamed(() => import("./pages/modules/FocusModePage.js"), "FocusModePage");
+const VaultPage = lazyNamed(() => import("./pages/modules/VaultPage.js"), "VaultPage");
+const WidgetPage = lazyNamed(() => import("./pages/WidgetPage.js"), "WidgetPage");
 const DashboardPage = lazyNamed(() => import("./pages/DashboardPage.js"), "DashboardPage");
 
 /** Wrapper de rotas autenticadas + redirect pro onboarding se faltar. */
@@ -187,6 +194,13 @@ export function App(): JSX.Element {
         <Route path="/timeline" element={<Authed><TimelinePage /></Authed>} />
         <Route path="/autonomy" element={<Authed><AutonomyPage /></Authed>} />
         <Route path="/m/quest" element={<Authed><QuestPage /></Authed>} />
+        <Route path="/m/mapa" element={<Authed><MapPage /></Authed>} />
+        <Route path="/m/sombras" element={<Authed><ArmyPage /></Authed>} />
+        <Route path="/m/chefes" element={<Authed><BossesPage /></Authed>} />
+        <Route path="/m/replay" element={<Authed><ReplayPage /></Authed>} />
+        <Route path="/m/foco" element={<Authed><FocusModePage /></Authed>} />
+        <Route path="/m/cofre" element={<Authed><VaultPage /></Authed>} />
+        <Route path="/w" element={<Authed><WidgetPage /></Authed>} />
         <Route path="/m/gostos" element={<Authed><TastePage /></Authed>} />
         <Route path="/m/listas" element={<Authed><ListsPage /></Authed>} />
         <Route path="/m/listas/:id" element={<Authed><ListsPage /></Authed>} />

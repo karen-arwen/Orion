@@ -51,19 +51,25 @@
       "name": "Missões",
       "short_name": "Missões",
       "url": "/m/quest",
-      "description": "Missões de hoje, XP e rank"
+      "description": "Missões de hoje, portão, XP e rank"
     },
     {
-      "name": "Chat",
-      "short_name": "Chat",
-      "url": "/?tab=chat",
-      "description": "Conversar com o assistente"
+      "name": "Modo foco",
+      "short_name": "Foco",
+      "url": "/m/foco",
+      "description": "Sessão de foco com a Lumi"
     },
     {
-      "name": "Hábitos",
-      "short_name": "Hábitos",
-      "url": "/m/habits",
-      "description": "Registrar e acompanhar hábitos"
+      "name": "Mini painel",
+      "short_name": "Widget",
+      "url": "/w",
+      "description": "Nível, streak e próximas missões"
+    },
+    {
+      "name": "Chefes",
+      "short_name": "Chefes",
+      "url": "/m/chefes",
+      "description": "Chefes da vida real e duelos"
     }
   ],
   "launch_handler": {

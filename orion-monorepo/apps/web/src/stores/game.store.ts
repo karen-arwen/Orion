@@ -35,7 +35,8 @@ let toastSeq = 0;
 
 /** Ordem de exibição: rank > level > chefe > raid > conquista > streak. */
 const PRIORITY: Record<SystemEvent["kind"], number> = {
-  rank_up: 0, level_up: 1, boss_defeated: 2, raid_cleared: 3, achievement: 4, streak: 5,
+  awakening: 0, rank_up: 1, level_up: 2, gate_cleared: 3, life_boss_defeated: 4, boss_defeated: 5, raid_cleared: 6,
+  duel_result: 7, shadow_risen: 8, gate_open: 9, achievement: 10, streak: 11,
 };
 
 export const useGameStore = create<GameStore>((set) => ({

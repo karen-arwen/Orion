@@ -255,6 +255,7 @@ html {
 @keyframes nx-sheen { 0% { transform: translateX(-100%); } 60%, 100% { transform: translateX(100%); } }
 @keyframes nx-spin { to { transform: rotate(360deg); } }
 @keyframes nx-spin-r { to { transform: rotate(-360deg); } }
+@keyframes nx-flicker { 0%,100% { transform: scale(1, 1); } 30% { transform: scale(0.92, 1.12); } 60% { transform: scale(1.06, 0.94); } }
 @keyframes nx-breathe {
   0%, 100% { transform: scale(1); filter: brightness(1); }
   50% { transform: scale(1.04); filter: brightness(1.12); }

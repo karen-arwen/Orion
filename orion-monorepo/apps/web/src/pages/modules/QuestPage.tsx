@@ -5,8 +5,10 @@ import { ArrowLeft, Check, Flame, Lock, Palette as PaletteIcon, Sparkles } from 
 import type { GameProfile, GameQuest, StatKey } from "@orion/types";
 import { useQuestBoard, useToggleQuest } from "../../hooks/modules/useQuest.js";
 import { Lumi, LumiSays } from "../../components/nexus/Lumi.js";
-import { Medallion } from "../../components/nexus/SystemLayer.js";
-import { RARITY_LABEL, STAT_META, STAT_ORDER, lumiLine } from "../../lib/game.js";
+import { Medallion, SoundButton } from "../../components/nexus/SystemLayer.js";
+import { RARITY_LABEL, STAT_META, STAT_ORDER } from "../../lib/game.js";
+import { lumiPoke, lumiSay } from "../../lib/lumiVoice.js";
+import { AwakeningCard, GateCard, Sanctuary, Worlds, useLumiAura } from "../../components/nexus/JarvisCards.js";
 import { PALETTES, useThemeStore } from "../../stores/theme.store.js";
 import { CompanionCard } from "../../components/nexus/CompanionCard.js";
 import { LumiAsks } from "../../components/nexus/LumiAsks.js";
@@ -42,14 +44,19 @@ export function QuestPage(): JSX.Element {
         {data && (
           <>
             <Hero profile={data.profile} quests={data.quests} />
+            {data.gate && <GateCard gate={data.gate} />}
             <JumpNav />
             <Quests quests={data.quests} profile={data.profile} />
+            <Worlds />
             <LumiAsks />
             <CompanionCard />
             <WeeklyCard />
             {data.dungeon && <DungeonCard dungeon={data.dungeon} />}
             <Stats stats={data.profile.stats} />
-            {data.profile.hunterClass && <HunterAvatar profile={data.profile} />}
+            {data.awakening
+              ? <AwakeningCard awakening={data.awakening} profile={data.profile} />
+              : data.profile.hunterClass && <HunterAvatar profile={data.profile} />}
+            <Sanctuary />
             {data.profile.skills && <SkillTree skills={data.profile.skills} />}
             <Achievements profile={data.profile} />
             <SocialPanel />
@@ -70,15 +77,20 @@ function TopBar(): JSX.Element {
         <ArrowLeft size={18} />
       </Link>
       <span className="nx-eyebrow" style={{ letterSpacing: "0.5em" }}>NEXUS</span>
-      <a href="#aparencia" className="nx-btn" style={{ width: 44, padding: 0 }} aria-label="Aparência">
-        <PaletteIcon size={17} />
-      </a>
+      <span style={{ display: "flex", gap: 8 }}>
+        <SoundButton />
+        <a href="#aparencia" className="nx-btn" style={{ width: 44, padding: 0 }} aria-label="Aparência">
+          <PaletteIcon size={17} />
+        </a>
+      </span>
     </header>
   );
 }
 
 function Hero({ profile, quests }: { profile: GameProfile; quests: GameQuest[] }): JSX.Element {
   const pct = Math.round(profile.progress * 100);
+  const aura = useLumiAura();
+  const [poke, setPoke] = useState<string | null>(null);
   return (
     <motion.section
       initial={{ opacity: 0, y: 10 }}
@@ -86,7 +98,8 @@ function Hero({ profile, quests }: { profile: GameProfile; quests: GameQuest[] }
       transition={{ duration: 0.7, ease: EASE }}
       style={{ textAlign: "center", padding: "8px 0 4px" }}
     >
-      <Lumi rank={profile.rank} size={176} mood={profile.today.completed > 0 ? "happy" : "idle"} style={{ margin: "0 auto" }} />
+      <Lumi rank={profile.rank} size={176} aura={aura} mood={profile.today.completed > 0 ? "happy" : "idle"} style={{ margin: "0 auto" }}
+        onPoke={(n) => setPoke(lumiPoke(profile.rank, n + Math.floor(Date.now() / 60_000)))} />
 
       <div style={{ display: "inline-flex", alignItems: "center", gap: 10, marginTop: 4 }}>
         <RankBadge rank={profile.rank} />
@@ -129,7 +142,8 @@ function Hero({ profile, quests }: { profile: GameProfile; quests: GameQuest[] }
 
       <div style={{ maxWidth: 460, margin: "18px auto 0", textAlign: "left" }}>
         <LumiSays>
-          {lumiLine({
+          {poke ?? lumiSay({
+            rank: profile.rank,
             hour: new Date().getHours(),
             done: profile.today.completed,
             total: profile.today.total,
@@ -160,8 +174,8 @@ function RankBadge({ rank }: { rank: string }): JSX.Element {
 /** Atalhos para as seções da página. */
 function JumpNav(): JSX.Element {
   const items: Array<[string, string]> = [
-    ["#missoes", "Missões"], ["#semana", "Semana"], ["#dungeon", "Dungeon"], ["#avatar", "Avatar"],
-    ["#arvore", "Árvore"], ["#conquistas", "Conquistas"], ["#amigos", "Amigos"],
+    ["#missoes", "Missões"], ["#mundos", "Mundos"], ["#semana", "Semana"], ["#dungeon", "Dungeon"], ["#avatar", "Despertar"],
+    ["#santuario", "Santuário"], ["#arvore", "Árvore"], ["#conquistas", "Conquistas"], ["#amigos", "Amigos"],
   ];
   return (
     <nav aria-label="Seções" style={{ display: "flex", gap: 6, overflowX: "auto", margin: "22px -18px 0", padding: "2px 18px", scrollbarWidth: "none" }}>

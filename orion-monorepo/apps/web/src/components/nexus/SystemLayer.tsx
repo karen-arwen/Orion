@@ -5,6 +5,10 @@ import { useGameStore, type SystemEvent, type XpToast } from "../../stores/game.
 import { QUEST_BOARD_KEY } from "../../hooks/modules/useQuest.js";
 import { RARITY_LABEL, STAT_META } from "../../lib/game.js";
 import { Lumi } from "./Lumi.js";
+import { lumiOn } from "../../lib/lumiVoice.js";
+import { useSoundtrack, wantsSoundtrack } from "../../lib/soundtrack.js";
+import { Music2 } from "lucide-react";
+import type { HunterRank } from "@orion/types";
 
 /* ═══════════════════════════════════════════════════════════════════
    Camada global do jogo: janela "[ Sistema ]", toasts de XP e sync.
@@ -17,6 +21,7 @@ export function SystemLayer(): JSX.Element {
   return (
     <>
       <GameSync />
+      <SoundtrackSync />
       <SystemWindow />
       <XpToasts />
     </>
@@ -31,6 +36,48 @@ function GameSync(): null {
     if (version > 0) void qc.invalidateQueries({ queryKey: QUEST_BOARD_KEY });
   }, [version, qc]);
   return null;
+}
+
+/** Trilha: humor pelo perfil, vinhetas nos eventos, religa no 1º toque. */
+function SoundtrackSync(): null {
+  const profile = useGameStore((s) => s.profile);
+  const head = useGameStore((s) => s.queue[0]);
+  const toasts = useGameStore((s) => s.toasts.length);
+  const { on, setMood, stinger, toggle } = useSoundtrack();
+
+  useEffect(() => {
+    if (on || !wantsSoundtrack()) return;
+    const resume = (): void => { if (!useSoundtrack.getState().on) toggle(); };
+    window.addEventListener("pointerdown", resume, { once: true });
+    return () => window.removeEventListener("pointerdown", resume);
+  }, [on, toggle]);
+
+  useEffect(() => {
+    if (!profile) return;
+    const total = Math.max(1, profile.today.total);
+    setMood({ rank: profile.rank, hour: new Date().getHours(), progress: Math.min(1, profile.today.completed / total), focus: location.pathname === "/m/foco" });
+  }, [profile, setMood, on]);
+
+  useEffect(() => {
+    if (!head) return;
+    if (head.kind === "rank_up" || head.kind === "awakening") stinger("rank");
+    else if (head.kind === "gate_open" || head.kind === "gate_cleared") stinger("gate");
+    else stinger("level");
+  }, [head, stinger]);
+
+  useEffect(() => { if (toasts > 0) stinger("quest"); }, [toasts, stinger]);
+  return null;
+}
+
+/** Botão de ligar/desligar a trilha. */
+export function SoundButton({ style }: { style?: React.CSSProperties }): JSX.Element {
+  const { on, toggle } = useSoundtrack();
+  return (
+    <button type="button" className={`nx-btn ${on ? "nx-btn-gold" : ""}`} style={{ width: 44, padding: 0, ...style }} onClick={toggle}
+      aria-pressed={on} aria-label={on ? "Desligar trilha sonora" : "Ligar trilha sonora"} title="Trilha sonora viva">
+      <Music2 size={17} />
+    </button>
+  );
 }
 
 // ── Janela do Sistema ────────────────────────────────────────────
@@ -185,6 +232,103 @@ function SystemBody({ event, rank, title }: { event: SystemEvent; rank: string; 
           </Stagger>
         </>
       );
+    case "gate_open": {
+      const g = event.gate;
+      return (
+        <>
+          <Stagger i={1}><p className="nx-muted" style={{ fontSize: 13, margin: "12px 0 14px" }}>{g.red ? "Alerta: um portão vermelho se abriu" : "Um portão se abriu perto de você"}</p></Stagger>
+          <Stagger i={2}><GateArch rank={g.rank} red={g.red} size={120} /></Stagger>
+          <Stagger i={3}>
+            <div className="nx-display" style={{ fontSize: 30, margin: "14px 0 2px" }}>{g.name}</div>
+            <p className="nx-serif" style={{ fontStyle: "italic", fontSize: 16, margin: "0 0 12px", color: "rgb(var(--nx-muted))" }}>{g.flavor}</p>
+          </Stagger>
+          <Stagger i={4}>
+            <p style={{ fontSize: 14, margin: "0 0 10px" }}>{g.objective.text}</p>
+            <div style={{ display: "flex", gap: 6, justifyContent: "center", flexWrap: "wrap" }}>
+              <span className="nx-chip">Fecha às {hhmm(g.closesAt)}</span>
+              <span className="nx-chip nx-chip-gold">+{g.xp} XP</span>
+            </div>
+            <p className="nx-faint" style={{ fontSize: 12.5, margin: "12px 0 0" }}>Lumi: {lumiOn(g.red ? "redGate" : "gate", rank as HunterRank)}</p>
+          </Stagger>
+        </>
+      );
+    }
+    case "gate_cleared":
+      return (
+        <>
+          <Stagger i={1}><p className="nx-muted" style={{ fontSize: 13, margin: "12px 0 14px" }}>Portão selado</p></Stagger>
+          <Stagger i={2}><GateArch rank={event.gate.rank} red={event.gate.red} size={110} sealed /></Stagger>
+          <Stagger i={3}><div className="nx-display" style={{ fontSize: 30, margin: "14px 0 6px" }}>{event.gate.name}</div></Stagger>
+          <Stagger i={4}>
+            <span className="nx-chip nx-chip-gold">+{event.gate.xp} XP</span>
+            <p className="nx-faint" style={{ fontSize: 12.5, margin: "12px 0 0" }}>Lumi: {lumiOn("gateCleared", rank as HunterRank)}</p>
+          </Stagger>
+        </>
+      );
+    case "awakening": {
+      const a = event.awakening;
+      return (
+        <>
+          <Stagger i={1}><p className="nx-muted" style={{ fontSize: 13, margin: "14px 0 12px" }}>{event.first ? "O Sistema observou como você age. Você despertou." : "Seu jeito de agir mudou. A classe acompanhou."}</p></Stagger>
+          <Stagger i={2}><FlipIn><Medallion icon={a.sigil} size={92} glow /></FlipIn></Stagger>
+          <Stagger i={3}>
+            <div className="nx-display nx-gold-text" style={{ fontSize: 34, margin: "14px 0 2px", lineHeight: 1.05 }}>{a.name}</div>
+            <p className="nx-serif" style={{ fontStyle: "italic", fontSize: 17, margin: "0 0 12px" }}>{a.motto}</p>
+          </Stagger>
+          <Stagger i={4}>
+            <ul style={{ listStyle: "none", padding: 0, margin: 0, display: "grid", gap: 6, textAlign: "left" }}>
+              {a.traits.map((t) => (
+                <li key={t.label} style={{ fontSize: 13, padding: "6px 10px", borderRadius: 10, background: "rgb(var(--nx-raised) / 0.4)" }}>
+                  <b style={{ fontWeight: 700 }}>{t.label}</b> <span className="nx-muted">· {t.evidence}</span>
+                </li>
+              ))}
+            </ul>
+          </Stagger>
+        </>
+      );
+    }
+    case "shadow_risen": {
+      const sh = event.shadow;
+      return (
+        <>
+          <Stagger i={1}><ShadowRise sigil={sh.sigil} /></Stagger>
+          <Stagger i={2}><div className="nx-display" style={{ fontSize: 46, margin: "6px 0 0", letterSpacing: "0.04em" }}>Erga-se.</div></Stagger>
+          <Stagger i={3}>
+            <div className="nx-serif nx-gold-text" style={{ fontSize: 26, margin: "4px 0 0" }}>{sh.name}, {sh.epithet}</div>
+            <p className="nx-muted" style={{ fontSize: 13.5, margin: "4px 0 10px" }}>{sh.gradeLabel} · nascido(a) de “{sh.habitName}” · {sh.logs} check-ins</p>
+          </Stagger>
+          <Stagger i={4}>
+            {sh.bonus > 0 && <span className="nx-chip nx-chip-gold">+{Math.round(sh.bonus * 100)}% XP neste ritual</span>}
+            <p className="nx-faint" style={{ fontSize: 12.5, margin: "12px 0 0" }}>Lumi: {lumiOn("shadow", rank as HunterRank)}</p>
+          </Stagger>
+        </>
+      );
+    }
+    case "life_boss_defeated":
+      return (
+        <>
+          <Stagger i={1}><p className="nx-muted" style={{ fontSize: 13, margin: "14px 0 12px" }}>Chefe da vida real derrotado</p></Stagger>
+          <Stagger i={2}><FlipIn><Medallion icon="☠" size={88} glow /></FlipIn></Stagger>
+          <Stagger i={3}><div className="nx-display" style={{ fontSize: 30, margin: "14px 0 4px" }}>{event.boss}</div></Stagger>
+          <Stagger i={4}>
+            <span className="nx-chip nx-chip-gold">+{event.reward} XP</span>
+            <p className="nx-faint" style={{ fontSize: 12.5, margin: "12px 0 0" }}>Lumi: {lumiOn("boss", rank as HunterRank)}</p>
+          </Stagger>
+        </>
+      );
+    case "duel_result":
+      return (
+        <>
+          <Stagger i={1}><p className="nx-muted" style={{ fontSize: 13, margin: "14px 0 12px" }}>Duelo encerrado contra {event.opponent}</p></Stagger>
+          <Stagger i={3}>
+            <div className="nx-display nx-gold-text" style={{ fontSize: 52, margin: "2px 0" }}>{event.won === null ? "Empate" : event.won ? "Vitória" : "Derrota"}</div>
+          </Stagger>
+          <Stagger i={4}>
+            {event.reward > 0 && <span className="nx-chip nx-chip-gold">+{event.reward} XP</span>}
+            <p className="nx-faint" style={{ fontSize: 12.5, margin: "12px 0 0" }}>Lumi: {lumiOn(event.won === false ? "duelLost" : "duelWon", rank as HunterRank)}</p>
+          </Stagger>
+        </>
+      );
     case "raid_cleared":
       return (
         <>
@@ -203,7 +347,73 @@ function SystemBody({ event, rank, title }: { event: SystemEvent; rank: string; 
 
 // ── Efeitos de comemoração ───────────────────────────────────────
 
-const BIG: ReadonlySet<SystemEvent["kind"]> = new Set(["level_up", "rank_up", "boss_defeated", "raid_cleared"]);
+const BIG: ReadonlySet<SystemEvent["kind"]> = new Set(["level_up", "rank_up", "boss_defeated", "raid_cleared", "awakening", "gate_cleared", "life_boss_defeated"]);
+
+const hhmm = (m: number): string => `${String(Math.floor(m / 60)).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`;
+
+/**
+ * Portão: arco de pedra com o rank no meio e um vórtice girando atrás.
+ * Vermelho usa o tom de perigo da paleta. Selado: vórtice some, arco fica ouro.
+ */
+export function GateArch({ rank, red = false, size = 110, sealed = false }: { rank: string; red?: boolean; size?: number; sealed?: boolean }): JSX.Element {
+  const tone = red ? "var(--nx-danger)" : "var(--nx-gold)";
+  const w = size;
+  const h = size * 1.18;
+  return (
+    <div aria-hidden style={{ position: "relative", width: w, height: h, margin: "0 auto" }}>
+      <svg viewBox="0 0 100 118" width={w} height={h} style={{ overflow: "visible" }}>
+        <defs>
+          <clipPath id={`arch-${rank}-${red}-${sealed}`}><path d="M14 116 V48 A36 36 0 0 1 86 48 V116 Z" /></clipPath>
+          <radialGradient id={`vortex-${rank}-${red}`} cx="50%" cy="58%" r="60%">
+            <stop offset="0%" style={{ stopColor: `rgb(${tone} / 0.95)` }} />
+            <stop offset="35%" style={{ stopColor: `rgb(${tone} / 0.35)` }} />
+            <stop offset="100%" style={{ stopColor: "rgb(var(--nx-bg) / 0.95)" }} />
+          </radialGradient>
+        </defs>
+        <g clipPath={`url(#arch-${rank}-${red}-${sealed})`}>
+          <rect x="0" y="0" width="100" height="118" fill={sealed ? "rgb(var(--nx-gold) / 0.14)" : `url(#vortex-${rank}-${red})`} />
+          {!sealed && (
+            <g style={{ transformOrigin: "50px 70px", animation: "nx-spin 7s linear infinite" }}>
+              {[0, 45, 90, 135].map((d) => (
+                <ellipse key={d} cx="50" cy="70" rx="44" ry="10" fill="none" stroke={`rgb(${tone} / 0.35)`} strokeWidth="0.8" transform={`rotate(${d} 50 70)`} />
+              ))}
+            </g>
+          )}
+        </g>
+        {/* pedras do arco */}
+        <path d="M14 116 V48 A36 36 0 0 1 86 48 V116" fill="none" stroke={`rgb(${sealed ? "var(--nx-gold-hi)" : tone})`} strokeWidth="2.4" />
+        <path d="M8 116 V47 A42 42 0 0 1 92 47 V116" fill="none" stroke={`rgb(${tone} / 0.35)`} strokeWidth="1" strokeDasharray="7 3" />
+        <text x="50" y="80" textAnchor="middle" style={{ fontFamily: "var(--nx-serif)", fontWeight: 700, fontSize: rank.length > 1 ? 26 : 34, fill: sealed ? "rgb(var(--nx-gold-hi))" : "#FFF8EC" }}>{rank}</text>
+      </svg>
+    </div>
+  );
+}
+
+/** Sombra subindo do chão: silhueta escura com olhos de luz. */
+function ShadowRise({ sigil }: { sigil: string }): JSX.Element {
+  return (
+    <div aria-hidden style={{ position: "relative", width: 120, height: 120, margin: "10px auto 0" }}>
+      <motion.div
+        initial={{ scaleX: 0.2, opacity: 0 }}
+        animate={{ scaleX: 1, opacity: 1 }}
+        transition={{ duration: 0.8, ease: EASE }}
+        style={{ position: "absolute", left: 6, right: 6, bottom: 8, height: 16, borderRadius: "50%", background: "radial-gradient(ellipse, rgb(0 0 0 / 0.85), transparent 70%)" }}
+      />
+      <motion.svg
+        viewBox="0 0 100 100" width={120} height={120}
+        initial={{ y: 60, opacity: 0 }}
+        animate={{ y: 0, opacity: 1 }}
+        transition={{ duration: 1.1, delay: 0.3, ease: EASE }}
+        style={{ position: "absolute", inset: 0 }}
+      >
+        <path d="M50 8 C62 8 68 18 67 30 C78 34 86 46 88 66 L92 96 L8 96 L12 66 C14 46 22 34 33 30 C32 18 38 8 50 8 Z" fill="rgb(8 6 10 / 0.92)" stroke="rgb(var(--nx-gold) / 0.35)" strokeWidth="0.8" />
+        <ellipse cx="43" cy="25" rx="3.4" ry="1.6" fill="rgb(var(--nx-gold-hi))" />
+        <ellipse cx="57" cy="25" rx="3.4" ry="1.6" fill="rgb(var(--nx-gold-hi))" />
+        <text x="50" y="70" textAnchor="middle" style={{ fontSize: 20, fill: "rgb(var(--nx-gold) / 0.8)" }}>{sigil}</text>
+      </motion.svg>
+    </div>
+  );
+}
 
 /** Raios, onda de choque e faíscas douradas atrás da janela do Sistema. */
 function Celebration({ kind, front = false }: { kind: SystemEvent["kind"]; front?: boolean }): JSX.Element | null {
