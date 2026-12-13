@@ -38,6 +38,9 @@ import {
   titleFor,
 } from "./rules.js";
 import { getUserTz } from "./tz.js";
+import { GATE_SOURCE, checkGateProgress, ensureGate } from "./gates.js";
+import { awakeningEvents, computeAwakening } from "./awakening.js";
+import { gradeFor, habitLogCounts, shadowPromotion } from "./shadows.js";
 
 /* ═══════════════════════════════════════════════════════════════════
    NEXUS · motor do jogo
@@ -89,7 +92,7 @@ export async function computeProfile(userId: string, tz?: string): Promise<GameP
     prisma.xPEvent.aggregate({ where: { userId }, _sum: { amount: true } }),
     prisma.xPEvent.groupBy({ by: ["stat"], where: { userId, stat: { not: null } }, _sum: { amount: true } }),
     prisma.quest.findMany({ where: { userId, completed: true }, select: { day: true, completedAt: true } }),
-    prisma.quest.findMany({ where: { userId, day: today }, select: { completed: true } }),
+    prisma.quest.findMany({ where: { userId, day: today, type: { not: "gate" } }, select: { completed: true } }),
     prisma.xPEvent.findMany({ where: { userId, createdAt: { gte: since } }, select: { amount: true, createdAt: true } }),
     prisma.achievement.findMany({ where: { userId }, select: { slug: true, unlockedAt: true } }),
   ]);
@@ -227,6 +230,8 @@ async function desiredQuests(userId: string, today: string, tz: string): Promise
     }),
   ]);
   const checked = new Set(todayLogs.map((l) => l.habitId));
+  // sombras com patente rendem mais XP no próprio ritual
+  const logCounts = habits.length ? await habitLogCounts(userId, habits.map((h) => h.id)) : new Map<string, number>();
 
   const out: DesiredQuest[] = habits.map((h) => {
     const stat = inferStat(h.name);
@@ -236,7 +241,7 @@ async function desiredQuests(userId: string, today: string, tz: string): Promise
       title: h.name,
       description: h.streak > 0 ? `Ritual diário · ${h.streak} dia(s) seguidos` : "Ritual diário",
       stat,
-      xpReward: HABIT_XP,
+      xpReward: Math.round(HABIT_XP * (1 + gradeFor(logCounts.get(h.id) ?? 0).bonus)),
       type: "daily",
       alreadyDone: checked.has(h.id),
     };
@@ -319,7 +324,7 @@ async function ensureDailyQuests(userId: string, tz: string): Promise<{ quests: 
 
   let changed = false;
   for (const q of quests) {
-    if (q.completed || q.sourceType === "system") continue;
+    if (q.completed || q.sourceType === "system" || q.sourceType === GATE_SOURCE) continue;
     const key = `${q.sourceType}:${q.sourceId}`;
     if (doneSet.has(key)) {
       const r = await completeQuestCore(userId, q, tz);
@@ -355,7 +360,7 @@ function diffEvents(before: Snap, after: GameProfile): GameEvent[] {
 async function unlockAchievements(userId: string, profile: GameProfile, tz: string): Promise<GameEvent[]> {
   const [questsCompleted, todayQuests, bosses] = await Promise.all([
     prisma.quest.count({ where: { userId, completed: true } }),
-    prisma.quest.findMany({ where: { userId, day: dayKey(new Date(), tz) }, select: { completed: true } }),
+    prisma.quest.findMany({ where: { userId, day: dayKey(new Date(), tz), type: { not: "gate" } }, select: { completed: true } }),
     prisma.xPEvent.count({ where: { userId, source: DUNGEON_SOURCE } }),
   ]);
   const snapshot = {
@@ -435,6 +440,13 @@ async function completeQuestCore(userId: string, quest: Quest, tz: string): Prom
     }
   }
 
+  // Portão aberto de atributo: esta missão pode ter fechado o objetivo
+  if (quest.type !== "gate") {
+    const gateEvents = await checkGateProgress(userId, tz).catch(() => [] as GameEvent[]);
+    events.push(...gateEvents);
+    xpGained += gateEvents.reduce((s, e) => s + (e.kind === "xp" ? e.amount : 0), 0);
+  }
+
   let after = await computeProfile(userId, tz);
   const bossEvents = await checkBoss(userId, after.totalXp, tz);
   if (bossEvents.length) {
@@ -478,8 +490,23 @@ export async function getBoard(userId: string): Promise<GameBoard & { events: Ga
   const tz = await getUserTz(userId);
   const { quests, events } = await ensureDailyQuests(userId, tz);
   const profile = await computeProfile(userId, tz);
-  const dungeon = await computeDungeon(userId, profile.totalXp, tz);
-  return { profile, quests: quests.map(toGameQuest), dungeon, events };
+  const [dungeon, gateRes, awakening] = await Promise.all([
+    computeDungeon(userId, profile.totalXp, tz),
+    ensureGate(userId, tz, profile.rank).catch((e) => {
+      console.warn("[gate]", e instanceof Error ? e.message : e);
+      return { gate: null, events: [] as GameEvent[] };
+    }),
+    computeAwakening(userId, tz),
+  ]);
+  const awaken = await awakeningEvents(userId, awakening).catch(() => [] as GameEvent[]);
+  return {
+    profile,
+    quests: quests.filter((q) => q.sourceType !== GATE_SOURCE).map(toGameQuest),
+    dungeon,
+    gate: gateRes.gate,
+    awakening,
+    events: [...events, ...gateRes.events, ...awaken],
+  };
 }
 
 export async function getProfile(userId: string): Promise<GameProfile> {
@@ -495,6 +522,7 @@ export async function setQuestCompleted(userId: string, questId: string, complet
   const quest = await prisma.quest.findFirst({ where: { id: questId, userId } });
   if (!quest) throw new Error("Missão não encontrada");
   if (quest.sourceType === "system") throw new Error("A missão do Sistema se completa sozinha.");
+  if (quest.sourceType === GATE_SOURCE) throw new Error("Portões se fecham pelo próprio objetivo.");
 
   if (quest.sourceType === "habit" && quest.sourceId) {
     const { toggleToday } = await import("../modules/habits.service.js");
@@ -528,8 +556,10 @@ export async function onHabitToggled(userId: string, habitId: string, checked: b
     await ensureDailyQuests(userId, tz);
   }
   const quest = await prisma.quest.findFirst({ where: { userId, day: today, sourceType: "habit", sourceId: habitId } });
-  if (!quest) return { xpGained: 0, events: [], profile: await computeProfile(userId, tz) };
-  return checked ? completeQuestCore(userId, quest, tz) : revokeQuestCore(userId, quest, tz);
+  const promo = checked ? await shadowPromotion(userId, habitId).catch(() => [] as GameEvent[]) : [];
+  if (!quest) return { xpGained: 0, events: promo, profile: await computeProfile(userId, tz) };
+  const out = checked ? await completeQuestCore(userId, quest, tz) : await revokeQuestCore(userId, quest, tz);
+  return { ...out, events: [...out.events, ...promo] };
 }
 
 /** Gancho: status de tarefa mudou (concluída ou reaberta). */

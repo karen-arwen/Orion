@@ -203,6 +203,10 @@ model User {
   tasteConsents        TasteConsent[]
   tasteItems           TasteItem[]
   ownedLists           SharedList[]          @relation("SharedListOwner")
+  lifeBosses           LifeBoss[]            @relation("LifeBossOwner")
+  lifeBossAllies       LifeBoss[]            @relation("LifeBossAlly")
+  duelsSent            Duel[]                @relation("DuelChallenger")
+  duelsReceived        Duel[]                @relation("DuelOpponent")
   listMembers          SharedListMember[]
   preferences          UserPreference[]
   projects             Project[]
@@ -624,6 +628,7 @@ model Habit {
   streak     Int        @default(0)
   bestStreak Int        @default(0)
   archivedAt DateTime?
+  shadowName String? // NEXUS: nome da sombra (exército)
   createdAt  DateTime   @default(now())
   updatedAt  DateTime   @updatedAt
   user       User       @relation(fields: [userId], references: [id], onDelete: Cascade)
@@ -1563,4 +1568,44 @@ model SharedListItem {
   list      SharedList @relation(fields: [listId], references: [id], onDelete: Cascade)
 
   @@index([listId])
+}
+
+// ── NEXUS · chefes da vida real e duelos ─────────────────────────
+
+model LifeBoss {
+  id         String    @id @default(cuid())
+  userId     String
+  allyId     String?
+  name       String
+  epithet    String    @default("")
+  icon       String    @default("☠")
+  stat       String    @default("vontade")
+  steps      Json // [{id, text, done, doneAt, doneBy}]
+  deadline   DateTime?
+  defeatedAt DateTime?
+  createdAt  DateTime  @default(now())
+  updatedAt  DateTime  @updatedAt
+  user       User      @relation("LifeBossOwner", fields: [userId], references: [id], onDelete: Cascade)
+  ally       User?     @relation("LifeBossAlly", fields: [allyId], references: [id], onDelete: SetNull)
+
+  @@index([userId])
+  @@index([allyId])
+}
+
+model Duel {
+  id           String   @id @default(cuid())
+  challengerId String
+  opponentId   String
+  stat         String?
+  startDay     String
+  endDay       String
+  status       String   @default("pending") // pending | active | done | declined
+  winnerId     String?
+  stake        Int      @default(100)
+  createdAt    DateTime @default(now())
+  challenger   User     @relation("DuelChallenger", fields: [challengerId], references: [id], onDelete: Cascade)
+  opponent     User     @relation("DuelOpponent", fields: [opponentId], references: [id], onDelete: Cascade)
+
+  @@index([challengerId])
+  @@index([opponentId])
 }

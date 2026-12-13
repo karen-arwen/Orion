@@ -28,7 +28,7 @@ function matchValue(value: unknown, cond: unknown): boolean {
 
 export function createFakePrisma() {
   const tables: Record<string, Row[]> = {
-    quest: [], xPEvent: [], achievement: [], habit: [], habitLog: [], task: [], userProfile: [],
+    quest: [], xPEvent: [], achievement: [], habit: [], habitLog: [], task: [], userProfile: [], userPreference: [],
   };
 
   function matches(table: string, row: Row, where: Where = {}): boolean {
@@ -56,6 +56,7 @@ export function createFakePrisma() {
     quest: [["userId", "day", "sourceType", "sourceId"]],
     achievement: [["userId", "slug"]],
     habitLog: [["habitId", "date"]],
+    userPreference: [["userId", "key", "layer"]],
   };
 
   function violatesUnique(table: string, data: Row): boolean {
@@ -116,6 +117,11 @@ export function createFakePrisma() {
         const i = rows().findIndex((r) => matches(table, r, args.where));
         const [r] = rows().splice(i, 1);
         return r;
+      },
+      upsert: async (args: { where: Where; update: Record<string, unknown>; create: Record<string, unknown> }) => {
+        const row = rows().find((r) => matches(table, r, args.where));
+        if (row) { Object.assign(row, args.update); return row; }
+        return insert(table, args.create);
       },
       deleteMany: async (args: { where: Where }) => {
         const before = rows().length;

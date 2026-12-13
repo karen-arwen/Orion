@@ -9,6 +9,8 @@ import {
   weeklyStats,
 } from "../../modules/focus.service.js";
 
+import { rewardFocus } from "../../game/seasons.js";
+
 export const focusRouter: Router = Router();
 
 const startSchema = z.object({
@@ -34,7 +36,8 @@ focusRouter.post("/:id/complete", async (req: Request, res: Response, next: Next
     if (!req.user) throw new ApiError(401, "UNAUTHENTICATED", "Sessão necessária.");
     const id = z.string().min(1).parse(req.params.id);
     const result = await completeSession(req.user.id, id);
-    res.json({ ok: true, data: result });
+    const game = await rewardFocus(req.user.id, id, result.actualMinutes).catch(() => null);
+    res.json({ ok: true, data: result, ...(game && { game }) });
   } catch (err) {
     next(err);
   }

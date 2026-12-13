@@ -132,7 +132,193 @@ export type GameEvent =
   | { kind: "achievement"; achievement: GameAchievement }
   | { kind: "streak"; days: number }
   | { kind: "boss_defeated"; boss: string; reward: number }
-  | { kind: "raid_cleared"; reward: number };
+  | { kind: "raid_cleared"; reward: number }
+  | { kind: "gate_open"; gate: GameGate }
+  | { kind: "gate_cleared"; gate: GameGate }
+  | { kind: "awakening"; awakening: Awakening; first: boolean }
+  | { kind: "shadow_risen"; shadow: ShadowSoldier }
+  | { kind: "life_boss_defeated"; boss: string; reward: number }
+  | { kind: "duel_result"; won: boolean | null; opponent: string; reward: number };
+
+// ── Portões surpresa ─────────────────────────────────────────────
+
+export type GateStatus = "open" | "cleared" | "closed";
+
+export interface GameGate {
+  id: string;
+  day: string;
+  rank: HunterRank;
+  /** vermelho: mais raro, janela curta, recompensa dobrada */
+  red: boolean;
+  name: string;
+  flavor: string;
+  objective:
+    | { kind: "stat"; stat: StatKey; count: number; progress: number; text: string }
+    | { kind: "feat"; stat: StatKey; text: string };
+  /** minutos desde 00:00 no fuso do usuário */
+  opensAt: number;
+  closesAt: number;
+  /** ISO do fechamento, para contagem regressiva no cliente */
+  closesAtIso: string;
+  xp: number;
+  status: GateStatus;
+}
+
+// ── Despertar (classe pelo comportamento real) ───────────────────
+
+export interface AwakeningTrait {
+  label: string;
+  evidence: string;
+}
+
+export interface Awakening {
+  awakened: boolean;
+  /** 0..1 até despertar */
+  progress: number;
+  requirement: string;
+  key: string;
+  name: string;
+  sigil: string;
+  motto: string;
+  rhythm: string;
+  domain: StatKey;
+  traits: AwakeningTrait[];
+}
+
+// ── Exército de sombras (hábitos) ────────────────────────────────
+
+export type ShadowGrade = "dormente" | "soldado" | "cavaleiro" | "elite" | "comandante" | "marechal";
+
+export interface ShadowAbility {
+  name: string;
+  description: string;
+  unlocked: boolean;
+  requires: number;
+}
+
+export interface ShadowSoldier {
+  habitId: string;
+  habitName: string;
+  name: string;
+  epithet: string;
+  stat: StatKey;
+  grade: ShadowGrade;
+  gradeLabel: string;
+  logs: number;
+  nextAt: number | null;
+  streak: number;
+  /** bônus de XP no ritual, 0..0.4 */
+  bonus: number;
+  abilities: ShadowAbility[];
+  sigil: string;
+}
+
+export interface ShadowArmy {
+  soldiers: ShadowSoldier[];
+  power: number;
+  risen: number;
+}
+
+// ── Chefes da vida real e duelos ─────────────────────────────────
+
+export interface LifeBossStep {
+  id: string;
+  text: string;
+  done: boolean;
+  doneAt: string | null;
+  doneBy: string | null;
+}
+
+export interface LifeBoss {
+  id: string;
+  name: string;
+  epithet: string;
+  icon: string;
+  stat: StatKey;
+  hp: number;
+  damage: number;
+  phase: 1 | 2 | 3;
+  steps: LifeBossStep[];
+  deadline: string | null;
+  status: "alive" | "defeated" | "escaped";
+  reward: number;
+  owner: { id: string; name: string };
+  ally: { id: string; name: string } | null;
+  isOwner: boolean;
+  createdAt: string;
+}
+
+export interface Duel {
+  id: string;
+  stat: StatKey | null;
+  startDay: string;
+  endDay: string;
+  status: "pending" | "active" | "done" | "declined";
+  me: { score: number };
+  rival: { id: string; name: string; score: number };
+  iChallenged: boolean;
+  winnerId: string | null;
+  stake: number;
+}
+
+// ── Temporada, pet, finanças, replay ─────────────────────────────
+
+export interface Season {
+  id: string;
+  number: number;
+  name: string;
+  motif: string;
+  start: string;
+  end: string;
+  daysLeft: number;
+  xp: number;
+  tier: number;
+  maxTier: number;
+  xpPerTier: number;
+  rewards: Array<{ tier: number; label: string; kind: "aura" | "title" | "frame"; value: string; unlocked: boolean }>;
+}
+
+export interface LumiPet {
+  name: string;
+  species: string;
+  stage: 0 | 1 | 2 | 3 | 4;
+  stageLabel: string;
+  /** 0..1 */
+  satiety: number;
+  mood: "radiante" | "contente" | "sonolento" | "saudoso";
+  activeDays: number;
+  nextStageAt: number | null;
+  line: string;
+}
+
+export interface FinanceGame {
+  noSpendStreak: number;
+  noSpendDaysMonth: number;
+  vaults: Array<{ id: string; name: string; target: number; current: number; pct: number; milestones: number[] }>;
+  budgetsOk: number;
+  budgetsTotal: number;
+  xpThisMonth: number;
+  events: GameEvent[];
+}
+
+export interface MonthReplay {
+  month: string;
+  chapter: number;
+  title: string;
+  xp: number;
+  quests: number;
+  activeDays: number;
+  bestDay: { day: string; xp: number } | null;
+  topStat: StatKey | null;
+  levelFrom: number;
+  levelTo: number;
+  rank: HunterRank;
+  gates: number;
+  bosses: number;
+  achievements: string[];
+  daily: number[];
+  logline: string;
+}
 
 /** Resultado de qualquer ação que mexe no jogo. */
 export interface GameOutcome {
@@ -145,6 +331,8 @@ export interface GameBoard {
   profile: GameProfile;
   quests: GameQuest[];
   dungeon: GameDungeon;
+  gate?: GameGate | null;
+  awakening?: Awakening;
 }
 
 // ── Resumo semanal da Lumi ───────────────────────────────────────

@@ -3,6 +3,7 @@ import { redis } from "../db/redis.js";
 import { sendPushNotification } from "../modules/push.service.js";
 import { getProfile } from "./game.service.js";
 import { runWeeklyForUser } from "./weekly.js";
+import { ensureGate, fmtMinutes } from "./gates.js";
 
 /* ═══════════════════════════════════════════════════════════════════
    NEXUS · Lumi não abandona
@@ -134,6 +135,28 @@ export async function runCompanionForUser(userId: string, tz: string): Promise<N
   return nudge.kind;
 }
 
+/** Portão abriu: avisa uma vez (respeita o "não me chame" e o silêncio da noite). */
+export async function runGateAlertForUser(userId: string, tz: string): Promise<boolean> {
+  const enabled = await prisma.userPreference.findFirst({ where: { userId, key: "lumi_nudges" } });
+  if (enabled?.value === "off") return false;
+  const { hour } = localParts(tz);
+  if (hour < 8 || hour >= 22) return false;
+  const profile = await getProfile(userId);
+  const { gate } = await ensureGate(userId, tz, profile.rank, new Date(), false);
+  if (!gate || gate.status !== "open") return false;
+  const k = `gate:push:${gate.id}`;
+  if (await redis.exists(k)) return false;
+  await redis.set(k, "1", "EX", 86_400);
+  await sendPushNotification(userId, {
+    title: `[ Sistema ] Portão ${gate.rank}${gate.red ? " vermelho" : ""} aberto`,
+    body: `${gate.name}. Fecha às ${fmtMinutes(gate.closesAt)}. ${gate.objective.text}.`,
+    url: "/m/quest#portao",
+    tag: `gate-${gate.day}`,
+    module: "quest",
+  });
+  return true;
+}
+
 export async function runCompanionForAll(): Promise<{ scanned: number; sent: number }> {
   const users = await prisma.user.findMany({ select: { id: true, profile: { select: { timezone: true } } } });
   let sent = 0;
@@ -145,6 +168,11 @@ export async function runCompanionForAll(): Promise<{ scanned: number; sent: num
       return null;
     });
     if (r) sent++;
+    const g = await runGateAlertForUser(u.id, tz).catch((e) => {
+      console.warn(`[gate] ${u.id}:`, (e as Error).message);
+      return false;
+    });
+    if (g) sent++;
   }
   return { scanned: users.length, sent };
 }

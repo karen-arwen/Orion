@@ -11,6 +11,12 @@ vi.mock("../src/db/prisma.js", () => ({
   get prisma() { return fake.current!.prisma; },
 }));
 vi.mock("../src/config/env.js", () => ({ env: { ANTHROPIC_API_KEY: "test" } }));
+// portões dependem da hora do dia: testados à parte (gates.test.ts)
+vi.mock("../src/game/gates.js", async (orig) => ({
+  ...(await orig<typeof import("../src/game/gates.js")>()),
+  ensureGate: async () => ({ gate: null, events: [] }),
+  checkGateProgress: async () => [],
+}));
 
 const { getBoard, onHabitToggled, onTaskStatusChanged, setQuestCompleted, computeProfile } =
   await import("../src/game/game.service.js");
