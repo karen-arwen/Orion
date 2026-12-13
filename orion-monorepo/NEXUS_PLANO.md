@@ -60,3 +60,28 @@ IA proativa). O NEXUS entra por cima: uma camada de jogo e um visual novo.
 
 Pendências conhecidas: 129 erros de `tsc` antigos na API; outros serviços (momentum, habit-intelligence)
 ainda usam a data em UTC nos logs de hábito.
+
+## Rodada "jarvis" (12/12/2026) — branch `nexus/jarvis`
+Entrou (API + web, publicado no mesmo link):
+1. **Portões surpresa** — em ~55% dos dias abre um portão numa hora escondida (9h–17h30), rank perto do seu;
+   vermelho é raro, fecha em 90–120 min e paga o dobro. Objetivo de atributo fecha sozinho; feito real a pessoa
+   confirma. Janela [ Sistema ] na abertura e no selo; push da Lumi quando abre (`gates.ts`).
+2. **Mapa da vida** (`/m/mapa`) — 6 regiões × 5 territórios, conquistados em 11/15/25/40/60 do atributo.
+3. **Despertar** — classe pelo comportamento real de 30 dias (ritmo + domínio + estilo), com evidência (`awakening.ts`).
+4. **Lumi** — voz própria por faixa de rank e contexto (`lib/lumiVoice.ts`), frases ao tocar, formas novas por rank
+   e auras da temporada.
+5. **Exército de sombras** (`/m/sombras`) — hábito se ergue no 7º check-in; patentes dão +10% a +40% de XP no ritual.
+6. **Chefes da vida real e duelos** (`/m/chefes`) — chefe em golpes, luta em dupla; duelo de 7 dias entre amigos.
+7. **Trilha sonora viva** (WebAudio, sem arquivos) e **Replay do mês** (`/m/replay`, capa estilo manhwa, PNG).
+8. **Modo foco** (`/m/foco`, dá XP), **Brasa** (pet), **temporadas** trimestrais (30 degraus), **Cofre**
+   (`/m/cofre`, dias sem gasto e metas viram XP), **widget** (`/w` + atalhos no ícone do app).
+
+Migration `4_nexus_jarvis` (Habit.shadowName, LifeBoss, Duel). Testes: 101/101.
+
+Pendências que dependem de você:
+- `ANTHROPIC_API_KEY` no Railway ainda inválida: a Lumi conversando e o recap com IA seguem no texto pronto.
+- Widget de verdade na tela inicial (Android/iOS) só com app nativo (APK ficou fora desta rodada). Hoje: `/w` e
+  atalhos ao segurar o ícone do PWA.
+- Deploy da API é manual (`railway up` na pasta `orion-monorepo`): o serviço não está ligado ao GitHub.
+  Vale ligar em Settings → Source para cada push subir sozinho.
+- O Railway avisa que `railway.json` (config as code) deixa de valer em 01/01/2027: migrar com `railway config migrate`.
